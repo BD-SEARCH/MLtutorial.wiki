@@ -22,6 +22,8 @@ Classification(SVM, kNN, Decision Tree 등), Regression, Clustering(K-Means 등)
 
 # 수학/과학
 
+Numpy는 인공지능 뿐만 아니라 수학/과학/공학에서 널리 쓰이므로 사용법을 꼭 알아 두는 것이 좋음.
+
 ## Scipy, Numpy
 공식 홈 페이지: https://scipy.org/
 
@@ -54,9 +56,53 @@ Pillow로 이미지를 로딩하면 RGB 값을 배열을 통해 접근할 수 �
 
 # 텍스트 처리
 
-
 ## gensim
 
 공식 홈 페이지: https://radimrehurek.com/gensim/
 
 자연어 처리에 많이 사용되는 라이브러리. 단어를 벡터 공간에 나타내는 Vector Embedding, 글의 주제를 추출하는 Topic Embedding 기능을 제공한다.  단순히 단어를 벡터로 변환하는 것 뿐만 아니라 단어 간의 유사성 추출, 문장에서의 주제어 추출 등 다양한 처리가 가능하다. 자연어 처리는 Tensorflow보다 사용하기 쉽다.
+
+## KoLNPy
+
+공식 홈 페이지: https://konlpy-ko.readthedocs.io/
+
+한국어 형태소 분석기. 형태소와 품사 태깅이 주 기능이다. 
+
+# 네트워크, 인터넷 등
+
+## Requests
+
+공식 홈 페이지: http://docs.python-requests.org/en/master/
+
+Python으로 손쉽게 http/https 통신을 할 수 있게 도와 주는 라이브러리. 사용하기 쉬움
+
+## BeautifulSoup
+
+공식 홈 페이지: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
+
+html 문서를 파싱하는 라이브러리. 매우 사용하기 쉬움. 내부적으로 Python 내장 라이브러리인 html.parser, 혹은 외부 라이브러리인 lxml이나 html5lib에 의존한다. 내부적으로 lxml을 사용하도록 지정하는 것이 가장 빠르다. 사용하기는 쉽지만 오버헤드가 커서 대량의 문서를 파싱하기에는 느리다. 속도가 중요하면 lxml을 가져다가 쓸 필요성이 있다.
+
+## lxml
+
+공식 홈 페이지: https://lxml.de/
+
+html/xml 문서를 파싱하는 라이브러리. 기본적으로 xml을 파싱하는 라이브러리라서 html을 파싱하는 방법은 잘 정리가 되어 있지 않다. 홈페이지의 튜토리얼은 xml 문서를 해석하는 것이기 때문에 html 문서로 따라하면 파싱 오류가 발생한다. Xpath나 CSS 선택자를 이용해 파싱된 트리를 접근한다. 
+
+* [lxml 사용법 예제](https://godoftyping.wordpress.com/2017/07/02/python-lxml-%EC%82%AC%EC%9A%A9%EB%B2%95/)
+* [lxml 사용법 - xpath를 중심으로](https://i5on9i.blogspot.com/2017/03/lxml.html)
+
+# 호환성
+
+## Six
+
+공식 홈 페이지: https://pythonhosted.org/six/
+
+Python2와 Python3 간의 차이점을 wrapping해주는 라이브러리. Python2/Python3인지 아닌지 알려주는 변수를 제공한다. Python 버전별로 미묘하게 다른 부분을 six 라이브러리를 통해 호출하도록 해 준다. 제공하는 기능이 많은 것은 아니지만 라이브러리가 가벼워서 Python2/3을 모두 지원할 때 많이 쓰이는 라이브러리 중 하나이다.
+
+## Python-Future
+
+공식 홈 페이지: http://python-future.org
+
+Python3으로 작성된 코드를 약간의 변경만으로 Python2에서도 구동할 수 있게 해 주는 라이브러리. Python3에서만 지원하는 기능을 쓴 것이 아니라면 간단한 라이브러리 import와 몇몇 함수 실행, 간단한 소스 코드 변경만으로도 Python3 코드가 Python2에서도 돌아간다. 물론 이 작업이 적은 것은 아니기 때문에 Python 2/3에서만 돌아가는 코드를 두 버전 모두에서 돌아갈 수 있는 도구도 제공한다. 이미 소스 코드가 방대해서 불가피한 경우를 제외하면 Six를 쓰는 것이 더 좋다. 나중에 Python2 지원을 끊고 Python3만 지원하게 소스 코드를 바꾸려면 python-future 라이브러리가 사용된 부분을 수동으로 전부 지워야 한다.
+
+라이브러리 문서 중 [Cheat Sheet: Writing Python 2-3 compatible code](http://python-future.org/compatible_idioms.html)는 참고할 만 하다.
