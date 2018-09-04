@@ -4,12 +4,17 @@
 ## Tensorflow
 공식 홈 페이지: https://www.tensorflow.org/
 
-딥러닝에 가장 많이 쓰이는 라이브러리. Keras API나 scikit-learn 호환 API도 제공한다.
+딥러닝에 가장 많이 쓰이는 라이브러리. 인공신경망 뿐만 아니라 회귀 분석과 같은 다른 기계학습 기법도 지원한다. Keras API나 scikit-learn 호환 API도 제공한다. 데이터 저장은 Tensorflow 고유의 개념인 tensor(값을 담고 있는 배열 비슷한 것, 텐서라고 읽음)나 Numpy Array를 사용한다.
+
+CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 GPU(CUDA)를 사용하려면 tensorflow gpu 버전을 설치해야 한다. 기본 버전은 AVX(SSE, SSE2 포함) 명령어까지 지원하고 더 빠른 AVX2는 지원하지 않는다. gpu 버전은 설치하기 조금 까다롭다. 딥러닝을 빠르게 하려면 GPU를 사용해서 학습을 해야 한다. 그러나 불가피하게 CPU 버전만 사용할 수 있을 때가 있다. 자신의 CPU가 가진 모든 어셈블리 명령어를 사용하도록 컴파일하거나, 그렇게 컴파일된 바이너리를 받아서 설치하면 속도가 올라간다. 예를 들어 인텔 Haswell CPU는 SSE/SSE2/AVX/AVX2를 지원하는데 기본 바이너리는 AVX2를 지원하지 않는다. AVX2도 지원하는 바이너리를 설치하면 학습 속도가 20% 정도 올라간다.(학습 조건에 따라 다를 수 있음)
+
 
 ## Keras
 공식 홈 페이지: https://keras.io/
 
-딥러닝 모델을 직관적으로 설계할 수 있게 해 주는 라이브러리. High-Level API를 제공하기 때문에 모듈화가 잘 되어 있고 사용하기 쉽다. 내부적으로 Tensorflow나 Theano 등의 딥러닝 전용 엔진으로 구동된다.
+딥러닝 모델을 직관적으로 설계할 수 있게 해 주는 라이브러리. High-Level API를 제공하기 때문에 모듈화가 잘 되어 있고 사용하기 쉽다. 빠르게 모델을 설계할 때 사용하면 좋다. 내부적으로 Tensorflow나 Theano 등의 딥러닝 전용 엔진으로 구동된다.
+
+입력, 출력이 하나이고 간단한 모델은 [Sequantial model](https://keras.io/getting-started/sequential-model-guide/), 입력/출력이 여러개이거나 한 layer를 나눴다가 붙였다가 하는 등 복잡한 모델은 [Functional model](https://keras.io/getting-started/functional-api-guide/)을 사용할 수 있다. Functional model이 Sequantial model보다는 어렵지만 tensorflow를 keras api 없이 쓰는 것 보다는 쉽다.
 
 참고 가능한 자료
 * [Tensorflow의 Keras 튜토리얼](https://www.tensorflow.org/tutorials/keras/)이미지 분류, 텍스트 분류, 회귀분석 등 
@@ -18,7 +23,7 @@
 ## Scikit-Learn  
 공식 홈 페이지: http://scikit-learn.org/
 
-Classification(SVM, kNN, Decision Tree 등), Regression, Clustering(K-Means 등)을 비롯하여 주요 머신러닝 기법들이 전부 구현되어 있는 라이브러리. 간단한 인공신경망도 구현되어 있다. Tensorflow 등장 이전에 가장 많이 쓰였던 기계학습 라이브러리로 tensorflow에도 scikit-learn과 호환되는 API를 제공한다.
+Classification(SVM, kNN, Decision Tree 등), Regression, Clustering(K-Means 등)을 비롯하여 주요 머신러닝 기법들이 전부 구현되어 있는 라이브러리. 간단한 인공신경망도 구현되어 있지만 인공신경망은 tensorflow나 keras 이용을 추천한다. Tensorflow 등장 이전에 가장 많이 쓰였던 기계학습 라이브러리로 tensorflow에도 scikit-learn과 호환되는 API를 제공한다.
 
 # 수학/과학
 
@@ -60,7 +65,7 @@ Pillow로 이미지를 로딩하면 RGB 값을 배열을 통해 접근할 수 �
 
 공식 홈 페이지: https://radimrehurek.com/gensim/
 
-자연어 처리에 많이 사용되는 라이브러리. 단어를 벡터 공간에 나타내는 Vector Embedding, 글의 주제를 추출하는 Topic Embedding 기능을 제공한다.  단순히 단어를 벡터로 변환하는 것 뿐만 아니라 단어 간의 유사성 추출, 문장에서의 주제어 추출 등 다양한 처리가 가능하다. 자연어 처리는 Tensorflow보다 사용하기 쉽다.
+자연어 처리에 많이 사용되는 라이브러리. 단어를 벡터 공간에 나타내는 Vector Embedding, 글의 주제를 추출하는 Topic Embedding 기능을 제공한다. 단순히 단어를 벡터로 변환하는 것 뿐만 아니라 단어 간의 유사성 추출, 문장에서의 주제어 추출 등 다양한 처리가 가능하다. 자연어 처리는 Tensorflow보다 사용하기 쉽다.
 
 ## KoLNPy
 
@@ -80,13 +85,15 @@ Python으로 손쉽게 http/https 통신을 할 수 있게 도와 주는 라이�
 
 공식 홈 페이지: https://www.crummy.com/software/BeautifulSoup/bs4/doc/
 
-html 문서를 파싱하는 라이브러리. 매우 사용하기 쉬움. 내부적으로 Python 내장 라이브러리인 html.parser, 혹은 외부 라이브러리인 lxml이나 html5lib에 의존한다. 내부적으로 lxml을 사용하도록 지정하는 것이 가장 빠르다. 사용하기는 쉽지만 오버헤드가 커서 대량의 문서를 파싱하기에는 느리다. 속도가 중요하면 lxml을 가져다가 쓸 필요성이 있다.
+html 문서를 파싱하는 라이브러리. 매우 사용하기 쉬움. 내부적으로 Python 내장 라이브러리인 html.parser, 혹은 외부 라이브러리인 lxml이나 html5lib에 의존한다. 사용하기는 쉽지만 오버헤드가 커서 대량의 문서를 파싱하기에는 느리다. 내부적으로 lxml을 사용하도록 지정하는 것이 가장 빠르지만 직접 lxml을 쓰는 것 보다는 훨씬 느리다.
 
 ## lxml
 
 공식 홈 페이지: https://lxml.de/
 
-html/xml 문서를 파싱하는 라이브러리. 기본적으로 xml을 파싱하는 라이브러리라서 html을 파싱하는 방법은 잘 정리가 되어 있지 않다. 홈페이지의 튜토리얼은 xml 문서를 해석하는 것이기 때문에 html 문서로 따라하면 파싱 오류가 발생한다. Xpath나 CSS 선택자를 이용해 파싱된 트리를 접근한다. 
+html/xml 문서를 파싱하는 라이브러리. 속도가 매우 빠른 것이 특징으로, lxml을 써도 더 빠른 속도가 필요하다면 Regualr Expression이나 단순 스트링 매칭 같이 다른 방법을 찾아 보아야 한다.
+
+기본적으로 xml을 파싱하는 라이브러리라서 html을 파싱하는 방법은 잘 정리가 되어 있지 않다. 홈페이지의 튜토리얼은 xml 문서를 해석하는 것이기 때문에 html 문서로 따라하면 파싱 오류가 발생한다. Xpath나 CSS 선택자를 이용해 파싱된 트리를 접근한다. 
 
 * [lxml 사용법 예제](https://godoftyping.wordpress.com/2017/07/02/python-lxml-%EC%82%AC%EC%9A%A9%EB%B2%95/)
 * [lxml 사용법 - xpath를 중심으로](https://i5on9i.blogspot.com/2017/03/lxml.html)
@@ -103,6 +110,8 @@ Python2와 Python3 간의 차이점을 wrapping해주는 라이브러리. Python
 
 공식 홈 페이지: http://python-future.org
 
-Python3으로 작성된 코드를 약간의 변경만으로 Python2에서도 구동할 수 있게 해 주는 라이브러리. Python3에서만 지원하는 기능을 쓴 것이 아니라면 간단한 라이브러리 import와 몇몇 함수 실행, 간단한 소스 코드 변경만으로도 Python3 코드가 Python2에서도 돌아간다. 물론 이 작업이 적은 것은 아니기 때문에 Python 2/3에서만 돌아가는 코드를 두 버전 모두에서 돌아갈 수 있는 도구도 제공한다. 이미 소스 코드가 방대해서 불가피한 경우를 제외하면 Six를 쓰는 것이 더 좋다. 나중에 Python2 지원을 끊고 Python3만 지원하게 소스 코드를 바꾸려면 python-future 라이브러리가 사용된 부분을 수동으로 전부 지워야 한다.
+Python3으로 작성된 코드를 약간의 변경만으로 Python2에서도 구동할 수 있게 해 주는 라이브러리. Python3에서만 지원하는 기능을 쓴 것이 아니라면 간단한 라이브러리 import와 몇몇 함수 실행, 간단한 소스 코드 변경만으로도 Python3 코드가 Python2에서도 돌아간다. 물론 이 작업이 적은 것은 아니기 때문에 Python 2/3에서만 돌아가는 코드를 두 버전 모두에서 돌아갈 수 있는 도구도 제공한다.
+
+이미 소스 코드가 방대해서 불가피한 경우를 제외하면 Six를 쓰는 것이 더 좋다. 나중에 Python2 지원을 끊고 Python3만 지원하게 소스 코드를 바꾸려면 python-future 라이브러리가 사용된 부분을 수동으로 전부 지워야 한다.
 
 라이브러리 문서 중 [Cheat Sheet: Writing Python 2-3 compatible code](http://python-future.org/compatible_idioms.html)는 참고할 만 하다.
