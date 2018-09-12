@@ -6,7 +6,7 @@
 
 딥러닝에 가장 많이 쓰이는 라이브러리. 인공신경망 뿐만 아니라 회귀 분석과 같은 다른 기계학습 기법도 지원한다. Keras API나 scikit-learn 호환 API도 제공한다. 데이터 저장은 Tensorflow 고유의 개념인 tensor(값을 담고 있는 배열 비슷한 것, 텐서라고 읽음)나 Numpy Array를 사용한다.
 
-CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 GPU(CUDA)를 사용하려면 tensorflow gpu 버전을 설치해야 한다. 기본 버전은 AVX(SSE, SSE2 포함) 명령어까지 지원하고 더 빠른 AVX2는 지원하지 않는다. gpu 버전은 설치하기 조금 까다롭다. 딥러닝을 빠르게 하려면 GPU를 사용해서 학습을 해야 한다. 그러나 불가피하게 CPU 버전만 사용할 수 있을 때가 있다. 자신의 CPU가 가진 모든 어셈블리 명령어를 사용하도록 컴파일하거나, 그렇게 컴파일된 바이너리를 받아서 설치하면 속도가 올라간다. 예를 들어 인텔 Haswell CPU는 SSE/SSE2/AVX/AVX2를 지원하는데 기본 바이너리는 AVX2를 지원하지 않는다. AVX2도 지원하는 바이너리를 설치하면 학습 속도가 20% 정도 올라간다.(학습 조건에 따라 다를 수 있음)
+CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 GPU(CUDA)를 사용하려면 tensorflow gpu 버전을 설치해야 한다. 기본 버전은 AVX(SSE, SSE2 포함) 명령어까지 지원하고 더 빠른 AVX2는 지원하지 않는다. gpu 버전은 설치하기 조금 까다롭다. 딥러닝을 빠르게 하려면 GPU를 사용해서 학습을 해야 한다. CPU 사용시 자신의 CPU가 가진 모든 어셈블리 명령어를 사용하도록 컴파일된 바이너리를 사용하면 속도가 올라간다. 예를 들어 인텔 Haswell CPU는 SSE/SSE2/AVX/AVX2를 지원하는데 기본 바이너리는 AVX2를 지원하지 않는다. AVX2도 지원하는 바이너리를 설치하면 학습 속도가 20% 정도 올라간다.(학습 조건에 따라 다를 수 있음)
 
 
 ## Keras
@@ -43,6 +43,9 @@ Numpy는 인공지능 뿐만 아니라 수학/과학/공학에서 널리 쓰이�
 
 이 중에서 특히 Numpy가 많이 쓰인다. Tensorflow나 Scikit-Learn 등 기계학습 라이브러리에서도 행렬 입출력을 위해 Numpy를 사용한다. 단순히 숫자를 담고 있는 배열일 경우 Numpy를 쓰면 Python List보다 속도도 빠르고 기능도 많아 편리하다.
 
+Matplotlib는 도표를 그릴 때 많이 사용한다. 데이터를 CSV로 내보낸 뒤 MS Excel로 읽어서 그래프를 그려 분석할 수도 있지만, Python만으로도 비슷한 일을 할 수 있다.
+
+
 # 이미지 처리
 
 ## OpenCV
@@ -59,6 +62,21 @@ Python에서 다양한 이미지를 다룰 수 있게 해 주는 라이브러리
 
 Pillow로 이미지를 로딩하면 RGB 값을 배열을 통해 접근할 수 있다. 이미지를 로딩해서 RGB 값을 추출할 때 많이 사용한다. 그래서 다른 인공지능 라이브러리 등이 내부적으로 Pillow를 사용하는 경우가 많다.
 
+# DB, 데이터 처리
+
+## SQLite3
+
+공식 문서: https://docs.python.org/3/library/sqlite3.html
+
+Python에 내장된 sqlite API. 여러 사용자나 세션이 동시 접근하지 않는다면 SQLite도 느리지 않다. 동시 접근시 제약이 많기는 하지만 SQL을 사용하는 DB 중에서 가장 가볍고 가장 사용하기 쉽다.
+
+## Elasticsearch
+
+Elasticsearch (서버) 홈 페이지: https://www.elastic.co/kr/
+Python 라이브러리 홈 페이지: https://elasticsearch-py.readthedocs.io/en/master/
+
+대용량 데이터를 다룰 때 적합한 프로그램. 
+
 # 텍스트 처리
 
 ## gensim
@@ -71,9 +89,10 @@ Pillow로 이미지를 로딩하면 RGB 값을 배열을 통해 접근할 수 �
 
 공식 홈 페이지: https://konlpy-ko.readthedocs.io/
 
-한국어 형태소 분석기. 형태소와 품사 태깅이 주 기능이다. 
+한국어 형태소 분석기. 형태소와 품사 태깅이 주 기능이다. 내부적으로 여러 형태소 분석기(Hannanum, 꼬꼬마, 코모란 등)를 backend로 사용한다. 사용시 Java가 필요함. 형태소를 잘못 나누거나 품사 태깅을 잘못 할 수 있기 때문에 형태소 분석기의 결과를 100% 의존하는 것은 위험하다.
 
-# 네트워크, 인터넷 등
+
+# 네트워크, 인터넷, 웹 등
 
 ## Requests
 
@@ -91,14 +110,23 @@ html 문서를 파싱하는 라이브러리. 매우 사용하기 쉬움. 내부�
 
 공식 홈 페이지: https://lxml.de/
 
-html/xml 문서를 파싱하는 라이브러리. 속도가 매우 빠른 것이 특징으로, lxml을 써도 더 빠른 속도가 필요하다면 Regualr Expression이나 단순 스트링 매칭 같이 다른 방법을 찾아 보아야 한다.
+html/xml 문서를 파싱하는 라이브러리로 속도가 매우 빠르다. lxml을 써도 느리다면 파싱을 통해 처리하면 안 된다. Regualr Expression이나 단순 스트링 매칭 같이 다른 방법을 찾아 보아야 한다.
 
 기본적으로 xml을 파싱하는 라이브러리라서 html을 파싱하는 방법은 잘 정리가 되어 있지 않다. 홈페이지의 튜토리얼은 xml 문서를 해석하는 것이기 때문에 html 문서로 따라하면 파싱 오류가 발생한다. Xpath나 CSS 선택자를 이용해 파싱된 트리를 접근한다. 
 
 * [lxml 사용법 예제](https://godoftyping.wordpress.com/2017/07/02/python-lxml-%EC%82%AC%EC%9A%A9%EB%B2%95/)
 * [lxml 사용법 - xpath를 중심으로](https://i5on9i.blogspot.com/2017/03/lxml.html)
 
-# 호환성
+## Flask
+
+공식 홈 페이지: http://flask.pocoo.org/
+
+간단하게 웹 서버를 만들기 편리한 라이브러리. Django보다 기능이 적어서 배우기 쉽다. [빠르게 시작하기](https://flask-docs-kr.readthedocs.io/ko/latest/quickstart.html) 튜토리얼을 따라하면 쉽게 flask 사용 방법을 익힐 수 있다. HTML로 된 웹 사이트를 만들 수도 있고 JSON이나 XML을 반환하는 API 서버를 만들 수도 있다.
+
+간단하게 웹 페이지를 예쁘게 꾸미고 싶다면 [Bootstrap](https://getbootstrap.com/) CSS 프레임워크를 사용하는 것이 좋다. 반응형 프레임워크라서 페이지 하나만 만들면 데스크톱/모바일에 모두 대응한다. 이 프레임워크를 이용하면 기본적인 웹 디자인, 버튼, 메뉴 등 기본적인 컴포넌트와 디자인을 제공한다. [Customize](https://getbootstrap.com/docs/4.1/getting-started/theming/)를 하면 디자인도 바꿀 수 있다.
+
+
+# 기타
 
 ## Six
 
@@ -112,6 +140,12 @@ Python2와 Python3 간의 차이점을 wrapping해주는 라이브러리. Python
 
 Python3으로 작성된 코드를 약간의 변경만으로 Python2에서도 구동할 수 있게 해 주는 라이브러리. Python3에서만 지원하는 기능을 쓴 것이 아니라면 간단한 라이브러리 import와 몇몇 함수 실행, 간단한 소스 코드 변경만으로도 Python3 코드가 Python2에서도 돌아간다. 물론 이 작업이 적은 것은 아니기 때문에 Python 2/3에서만 돌아가는 코드를 두 버전 모두에서 돌아갈 수 있는 도구도 제공한다.
 
-이미 소스 코드가 방대해서 불가피한 경우를 제외하면 Six를 쓰는 것이 더 좋다. 나중에 Python2 지원을 끊고 Python3만 지원하게 소스 코드를 바꾸려면 python-future 라이브러리가 사용된 부분을 수동으로 전부 지워야 한다.
+이미 소스 코드가 방대해서 불가피한 경우를 제외하면 Six를 쓰는 것이 더 좋다. 나중에 Python2 지원을 끊고 Python3만 지원하게 소스 코드를 바꾸려면 python-future 라이브러리가 사용된 부분을 수동으로 전부 지워야 한다. 일부 문법이 Python3과 미묘하게 달라서 단순히 라이브러리 import만 지우면 동작하지 않을 수도 있다.
 
 라이브러리 문서 중 [Cheat Sheet: Writing Python 2-3 compatible code](http://python-future.org/compatible_idioms.html)는 참고할 만 하다.
+
+## Cython
+
+공식 홈 페이지: http://cython.org/
+
+Python 코드 중 일부를 C 코드로 변환한 뒤, 컴파일해서 돌리는 라이브러리이다. 연산이 많은 코드라면 기존 Python 코드에 Type 지정 등 약간의 수정만으로 10배 이상의 성능 향상을 이끌어낼 수 있다. 수정 없이 그대로 Cython으로 컴파일하면 성능 향상이 그리 크지 않다. Python으로 코드를 만들었는데 속도가 너무 느리다면 선택할 만한 선택지이다.
