@@ -8,7 +8,6 @@
 
 CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 GPU(CUDA)를 사용하려면 tensorflow gpu 버전을 설치해야 한다. 기본 버전은 AVX(SSE, SSE2 포함) 명령어까지 지원하고 더 빠른 AVX2는 지원하지 않는다. gpu 버전은 설치하기 조금 까다롭다. 딥러닝을 빠르게 하려면 GPU를 사용해서 학습을 해야 한다. CPU 사용시 자신의 CPU가 가진 모든 어셈블리 명령어를 사용하도록 컴파일된 바이너리를 사용하면 속도가 올라간다. 예를 들어 인텔 Haswell CPU는 SSE/SSE2/AVX/AVX2를 지원하는데 기본 바이너리는 AVX2를 지원하지 않는다. AVX2도 지원하는 바이너리를 설치하면 학습 속도가 20% 정도 올라간다.(학습 조건에 따라 다를 수 있음)
 
-
 ## Keras
 공식 홈 페이지: https://keras.io/
 
@@ -19,6 +18,12 @@ CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 
 참고 가능한 자료
 * [Tensorflow의 Keras 튜토리얼](https://www.tensorflow.org/tutorials/keras/)이미지 분류, 텍스트 분류, 회귀분석 등 
 * [(블록과 함께하는) 파이썬 딥러닝 “케라스” 기초](https://tykimos.github.io/lecture/)
+
+## PyTorch
+
+공식 홈 페이지: https://pytorch.org/
+
+직관적으로 딥러닝 모델을 만들 수 있는 라이브러리. [Facebook Open Source](https://opensource.fb.com/) 후원으로 개발 중이다. 아직 정식 버전(1.0)이 나오지 않아서 API가 바뀔 수도 있음.
 
 ## Scikit-Learn  
 공식 홈 페이지: http://scikit-learn.org/
