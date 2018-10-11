@@ -1,12 +1,12 @@
-1. [Python 라이브러리 정리](https://github.com/BD-SEARCH/MLtutorial/wiki/Python-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%A0%95%EB%A6%AC)
+0. [Python 라이브러리 정리](https://github.com/BD-SEARCH/MLtutorial/wiki/Python-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%A0%95%EB%A6%AC)
 
-2. [기계학습이란?](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%EC%9D%B4%EB%9E%80%3F)
+1. [기계학습이란?](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%EC%9D%B4%EB%9E%80%3F)
 
-3. [기계 학습이 할 수 있는 것](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84-%ED%95%99%EC%8A%B5%EC%9D%B4-%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EA%B2%83)
+2. [기계 학습이 할 수 있는 것](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84-%ED%95%99%EC%8A%B5%EC%9D%B4-%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EA%B2%83)
 
-4. [딥러닝 기본 개념](https://github.com/BD-SEARCH/MLtutorial/wiki/%EB%94%A5%EB%9F%AC%EB%8B%9D-%EA%B8%B0%EB%B3%B8-%EA%B0%9C%EB%85%90)
+3. [딥러닝 기본 개념](https://github.com/BD-SEARCH/MLtutorial/wiki/%EB%94%A5%EB%9F%AC%EB%8B%9D-%EA%B8%B0%EB%B3%B8-%EA%B0%9C%EB%85%90)
 - [인공지능으로 텍스트 다루기](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9C%BC%EB%A1%9C-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EB%8B%A4%EB%A3%A8%EA%B8%B0)
 - [인공지능으로 이미지 분석하기](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B6%84%EC%84%9D%ED%95%98%EA%B8%B0)
 
-5. [조금 어려운 딥러닝](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%A1%B0%EA%B8%88-%EC%96%B4%EB%A0%A4%EC%9A%B4-%EB%94%A5%EB%9F%AC%EB%8B%9D)
+4. [조금 어려운 딥러닝](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%A1%B0%EA%B8%88-%EC%96%B4%EB%A0%A4%EC%9A%B4-%EB%94%A5%EB%9F%AC%EB%8B%9D)
 - [게임에서의 강화학습](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B2%8C%EC%9E%84%EC%97%90%EC%84%9C%EC%9D%98-%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5)
