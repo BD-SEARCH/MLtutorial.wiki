@@ -130,8 +130,26 @@ html/xml 문서를 파싱하는 라이브러리로 속도가 매우 빠르다. l
 
 간단하게 웹 페이지를 예쁘게 꾸미고 싶다면 [Bootstrap](https://getbootstrap.com/) CSS 프레임워크를 사용하는 것이 좋다. 반응형 프레임워크라서 페이지 하나만 만들면 데스크톱/모바일에 모두 대응한다. 이 프레임워크를 이용하면 기본적인 웹 디자인, 버튼, 메뉴 등 기본적인 컴포넌트와 디자인을 제공한다. [Customize](https://getbootstrap.com/docs/4.1/getting-started/theming/)를 하면 디자인도 바꿀 수 있다.
 
+## Scrapy
+
+홈페이지: https://scrapy.org/
+
+Python으로 웹 크롤링을 하기 위한 프레임워크.
+
 
 # 기타
+
+## pip
+
+공식 홈 페이지: https://pip.pypa.io/en/stable/
+
+Python에서 라이브러리를 설치할 때 사용하는 프로그램이다. Python을 설치하면 기본적으로 pip도 설치된다. 혹시 pip이 설치가 안 되어 있다면 [Pip 설치 방법](https://pip.pypa.io/en/stable/installing/)을 참고하여 설치할 수 있다.
+
+## Anaconda
+
+공식 홈 페이지: https://www.anaconda.com/download/
+
+Python으로 수학/과학/데이터 분석 등을 할 때 필요한 모든 라이브러리를 모아 둔 Python distribution.
 
 ## Six
 
