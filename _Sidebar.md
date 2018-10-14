@@ -1,6 +1,6 @@
 0. [Python 라이브러리 정리](https://github.com/BD-SEARCH/MLtutorial/wiki/Python-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%A0%95%EB%A6%AC)
 
-1. [기계학습이란?](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84%ED%95%99%EC%8A%B5%EC%9D%B4%EB%9E%80%3F)
+1. [기계학습이란?](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84-%ED%95%99%EC%8A%B5%EC%9D%B4%EB%9E%80%3F)
 
 2. [기계 학습이 할 수 있는 것](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B8%B0%EA%B3%84-%ED%95%99%EC%8A%B5%EC%9D%B4-%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EA%B2%83)
 
