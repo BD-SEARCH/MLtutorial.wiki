@@ -88,7 +88,7 @@ Python 라이브러리 홈 페이지: https://elasticsearch-py.readthedocs.io/en
 
 공식 홈 페이지 : http://www.nltk.org/
 
-Natural Language Toolkit 패키지. 교육용으로 개발된 자연어 처리 및 문서 분석용 파이썬 패키지이다. 말뭉치 생성, 토큰 생성, 형태소 분석, 품사 태깅 등의 기능을 제공한다. 
+Natural Language Toolkit 패키지. 교육용으로 개발된 자연어 처리 및 문서 분석용 파이썬 패키지이다. 말뭉치 생성, 토큰 생성, 형태소 분석, 품사 태깅(POS tagging) 등의 기능을 제공한다. 
 
 ## gensim
 
