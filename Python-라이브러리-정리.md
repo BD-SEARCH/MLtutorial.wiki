@@ -84,6 +84,12 @@ Python 라이브러리 홈 페이지: https://elasticsearch-py.readthedocs.io/en
 
 # 텍스트 처리
 
+## nltk
+
+공식 홈 페이지 : http://www.nltk.org/
+
+Natural Language Toolkit 패키지. 교육용으로 개발된 자연어 처리 및 문서 분석용 파이썬 패키지이다. 말뭉치 생성, 토큰 생성, 형태소 분석, 품사 태깅 등의 기능을 제공한다. 
+
 ## gensim
 
 공식 홈 페이지: https://radimrehurek.com/gensim/
@@ -96,6 +102,23 @@ Python 라이브러리 홈 페이지: https://elasticsearch-py.readthedocs.io/en
 
 한국어 형태소 분석기. 형태소와 품사 태깅이 주 기능이다. 내부적으로 여러 형태소 분석기(Hannanum, 꼬꼬마, 코모란 등)를 backend로 사용한다. 사용시 Java가 필요함. 형태소를 잘못 나누거나 품사 태깅을 잘못 할 수 있기 때문에 형태소 분석기의 결과를 100% 의존하는 것은 위험하다.
 
+## Afinn
+
+공식 홈 페이지 : https://pypi.org/project/afinn/
+
+영어 단어들의 긍정, 부정적인 정도를 -5 ~ +5 의 정수로 나타내는 감정 분석 라이브러리. 문장의 점수를 매길 때는 해당 문장 내의 모든 단어의 감정 분석 결과를 합하여 산출한다. 
+
+단점
+* Afinn으로 점수화 할 수 있는 모든 단어를 찾는 find_all 함수가 모든 알파벳을 소문자로 바꾸기 때문에 대문자 이모티콘을 인식할 수 없다. (T_T : t_t)
+* negation(not bad), 대문자 강조(COOOOL), sentiment intensity 정도를 조절하는 단어(very, kind of)를 인식할 수 없다.
+* emoji 😄 를 인식할 수 없다.
+* 따로 추가는 가능하지만 그것을 일일이 다 대조하긴 어렵다.
+
+## VaderSentiment
+
+공식 홈 페이지 : https://pypi.org/project/vaderSentiment/
+
+영어 단어들의 긍정, 부정적인 정도를 -1 ~ +1 의 정수로 나타내는 감정 분석 라이브러리. Afinn의 단점을 커버한다. 
 
 # 네트워크, 인터넷, 웹 등
 
