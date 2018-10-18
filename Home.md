@@ -1,4 +1,4 @@
-Welcome to the MLtutorial wiki!
+어서와 머신러닝은 처음이지?
 
 * [[딥러닝 기본 개념]]
 
