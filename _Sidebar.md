@@ -1,4 +1,4 @@
-- [해보면 좋을 프로젝트들]9https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%95%B4%EB%B3%B4%EB%A9%B4-%EC%A2%8B%EC%9D%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EB%93%A4)
+- [해보면 좋을 프로젝트들](https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%95%B4%EB%B3%B4%EB%A9%B4-%EC%A2%8B%EC%9D%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EB%93%A4)
 
 0. [Python 라이브러리 정리](https://github.com/BD-SEARCH/MLtutorial/wiki/Python-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%A0%95%EB%A6%AC)
 
