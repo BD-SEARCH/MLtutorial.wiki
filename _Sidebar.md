@@ -11,5 +11,6 @@
 4. [조금 어려운 딥러닝](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%A1%B0%EA%B8%88-%EC%96%B4%EB%A0%A4%EC%9A%B4-%EB%94%A5%EB%9F%AC%EB%8B%9D)
 - [인공지능으로 이미지 분석하기](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B6%84%EC%84%9D%ED%95%98%EA%B8%B0)
 - [인공지능으로 텍스트 다루기](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9C%BC%EB%A1%9C-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EB%8B%A4%EB%A3%A8%EA%B8%B0)
+- [Word2vec 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/Word2Vec-%EB%A7%8C%EB%93%A4%EC%96%B4-%EB%B3%B4%EA%B8%B0)
 - [클러스터링 파헤치기](https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%EB%A7%81-%ED%8C%8C%ED%97%A4%EC%B9%98%EA%B8%B0)
 - [게임에서의 강화학습](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B2%8C%EC%9E%84%EC%97%90%EC%84%9C%EC%9D%98-%EA%B0%95%ED%99%94%ED%95%99%EC%8A%B5)
