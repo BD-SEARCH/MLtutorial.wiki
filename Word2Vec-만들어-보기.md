@@ -8,15 +8,15 @@ Python을 이용해 한국어 Word2Vec을 만들어 봅시다. 대략적인 과�
 
 * Python 2.7, 3.3 이상
 * python의 pip으로 필요한 라이브러리 설치
-** python -m pip install gensim konlpy
+  * python -m pip install gensim konlpy
 
 # 한국어로 된 글 모으기
 
 웹 상에서 손쉽게 구할 수 있는 한국어로 된 글은 아래와 같습니다.
 
 * Wikipedia: https://dumps.wikimedia.org/
-** pages-articles.xml.bz2 파일을 받으시면 됩니다.
-** (참고) 한국어판: https://dumps.wikimedia.org/kowiki/latest/kowiki-latest-pages-articles.xml.bz2
+  * pages-articles.xml.bz2 파일을 받으시면 됩니다.
+  * (참고) 한국어판: https://dumps.wikimedia.org/kowiki/latest/kowiki-latest-pages-articles.xml.bz2
 * 나무위키: https://namu.wiki/w/%EB%82%98%EB%AC%B4%EC%9C%84%ED%82%A4:%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%20%EB%8D%A4%ED%94%84
 * 기타 등등..
 
@@ -117,6 +117,10 @@ if __name__ == '__main__':
 
 # Word2Vec 만들기
 
+같은 디렉토리에서 아래 script를 실행시키면 word2vec이 만들어집니다.
+
+아래 script는 http://blog.theeluwin.kr/post/146591096133/%ED%95%9C%EA%B5%AD%EC%96%B4-word2vec 를 참고하여 만들었습니다.
+
 ```Python
 # -*- coding: utf-8 -*-
 
@@ -124,9 +128,6 @@ import multiprocessing
 import os
 
 import gensim
-
-
-# http://blog.theeluwin.kr/post/146591096133/%ED%95%9C%EA%B5%AD%EC%96%B4-word2vec
 
 class SentenceLoader(object):
     def __init__(self, source_dir):
@@ -153,13 +154,22 @@ config = {
     'workers': multiprocessing.cpu_count(),
 }
 
-model = gensim.models.Word2Vec(**config)
-print('word2vec object created')
-model.build_vocab(sentences_vocab)
-print('build vocab finished')
+model = gensim.models.Word2Vec(**config) # Word2vec 모델 생성
+model.build_vocab(sentences_vocab) # corpus 개수를 셈
 print('model.corpus_count: {}'.format(model.corpus_count))
-model.train(sentences_train, total_examples=model.corpus_count, epochs=5)
-print('train model finished')
-model.save('model')
-print('finish!')
+model.train(sentences_train, total_examples=model.corpus_count, epochs=config['iter']) # Word2Vec training
+model.save('model') # 모델을 'model' 파일에 저장
+```
+
+# Word2Vec 사용하기
+
+```Python
+from gensim.models import Word2Vec
+
+# 모델 로딩
+model = Word2Vec.load('model')
+
+print(model.vw['컴퓨터']) # 컴퓨터의 word vector 출력
+print(model.most_similar(positive=['서울', '일본'], negative=['한국']))
+# "서울 - 한국 + 일본" vector와 가장 가까운 단어 출력
 ```
