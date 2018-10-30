@@ -58,8 +58,9 @@ Matplotlib는 도표를 그릴 때 많이 사용한다. 데이터를 CSV로 내�
 공식 홈 페이지: https://opencv.org/
 
 * [맥에서 설치하기](https://www.pyimagesearch.com/2018/08/17/install-opencv-4-on-macos/) : 엄청 오래걸린다. 마음의 준비 필요
+* [OpenCV 한국어 강좌](https://blog.naver.com/PostView.nhn?blogId=samsjang&logNo=220498694383&categoryNo=66&isShowPopularPosts=false)
 
-컴퓨터 비전에 사용되는 수많은 수식이나 기능을 구현해 놓은 라이브러리이다. 색 공간 변환(RGB, YCbCr 등)이나 물체 트래킹, 이미지 필터 적용 등 수많은 기능이 구현되어 있다. 간단하게 이미지의 윤곽선을 뽑아내거나 색을 반전시키는 등 이미지 편집 소프트웨어에서 지원하는 필터는 거의 다 제공한다. C++으로 된 라이브러리이나 C, Python, Java 등에서 사용할 수도 있다.
+컴퓨터 비전에 사용되는 수많은 수식이나 기능을 구현해 놓은 라이브러리이다. 색 공간 변환(RGB, YCbCr 등)이나 간단한 머신러닝 알고리즘, 물체 트래킹, 이미지 필터 적용 등 수많은 기능이 구현되어 있다. 간단하게 이미지의 윤곽선을 뽑아내거나 색을 반전시키는 등 이미지 편집 소프트웨어에서 지원하는 필터는 거의 다 제공한다. C++으로 된 라이브러리이나 C, Python, Java 등에서 사용할 수도 있다.
 
 ## Pillow
 
