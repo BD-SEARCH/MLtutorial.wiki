@@ -1,3 +1,5 @@
+폭풍수정예정...
+
 # 목표
 
 * CNN으로 간단한 학습 모델을 만들어 training set, test set 을 통해 evaluate해본다.
