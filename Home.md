@@ -61,6 +61,8 @@
 ## 3. [[ 딥러닝 기본 개념 ]]
 (여기 순서 조금 수정 필요할듯)
 
+##### 딥러닝의 난관 3가지
+
 ##### 딥러닝 기본 개념
 - Fully-Connected Neural Network
   - Layer의 구조
@@ -93,6 +95,7 @@
 - ResNet
 
 ##### 재미있는 논문/프로젝트 소개
+- Image Segmentation
 - Colorization
 - Style Transfer for Anime Sketches with Enhanced Residual U-net and Auxiliary Classifier GAN
 
@@ -102,7 +105,7 @@
 - Language Model
 - TF-IDF
 - Naive Bayes Classifier
-- Word Embedding
+- Embedding
   - One-hot Encoding
   - Word Embedding model
   - Word2Vec
@@ -120,6 +123,14 @@
 ##### 한국어 자연어 처리
 - 주의점
 - 한국어 말뭉치
+
+## - [[ Word2Vec 만들어 보기 ]]
+- 한국어로 된 글 모으기
+- 전처리
+- word2vec 만들기
+- word2vec 사용하기
+
+## - [[ CNN 만들기 ]]
 
 ## - [[ 클러스터링 파헤치기 ]]
 
