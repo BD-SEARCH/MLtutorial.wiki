@@ -76,7 +76,7 @@ ImageDataGenerator와 flow_from_directory를 사용해 generator 각각 생성.
 
   * 첫번째 인자 : 이미지 경로
   * target_size=(x,y) : 패치 이미지 크기를 설정한다. 원본 이미지와 상관 없이 target_size에 맞춰 수정된다.
-  * batch_size : 배치 크기를 조정한다.
+  * batch_size : 한번에 사용하는 training data의 수
   * class_mode : 분류 방식. 
     * categorical : 2차원 one-hot 부호화된 라벨 반환
     * binary : 1차원 이진 라벨 반환
