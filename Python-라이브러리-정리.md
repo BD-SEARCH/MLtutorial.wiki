@@ -30,6 +30,17 @@ CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 
 
 Classification(SVM, kNN, Decision Tree 등), Regression, Clustering(K-Means 등)을 비롯하여 주요 머신러닝 기법들이 전부 구현되어 있는 라이브러리. 딥러닝이 아닌 Machine Learning을 다룰 때 추천하는 라이브러리이다. 간단한 인공신경망도 구현되어 있지만 인공신경망은 tensorflow나 keras 이용을 추천한다. Tensorflow 등장 이전에는 Python 머신러닝 라이브러리 중에서 가장 많이 쓰였다. 이 영향으로 tensorflow에서도 scikit-learn 형식의 API를 지원한다.
 
+## GluonCV
+
+홈페이지: https://gluon-cv.mxnet.io/
+
+컴퓨터 비전에 관한 딥러닝 모델을 제공하는 라이브러리. 다음과 같은 pre-trained model을 제공한다.
+
+* Image Classification
+* Object Detection
+* Semantic Segmentation
+* Instance Segmentation
+
 # 수학/과학
 
 Numpy는 인공지능 뿐만 아니라 수학/과학/공학에서 널리 쓰이므로 사용법을 꼭 알아 두는 것이 좋음.
