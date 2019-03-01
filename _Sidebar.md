@@ -2,7 +2,7 @@
 
 [<들으면 좋은 강의들>](https://github.com/BD-SEARCH/MLtutorial/wiki/%EB%93%A4%EC%9C%BC%EB%A9%B4-%EC%A2%8B%EC%9D%80-%EA%B0%95%EC%9D%98%EB%93%A4)
 
-[<위치시키기 애매한 자료들>](https://github.com/BD-SEARCH/MLtutorial/wiki/-%EC%9C%84%EC%B9%98%EC%8B%9C%ED%82%A4%EA%B8%B0-%EC%95%A0%EB%A7%A4%ED%95%9C-%EC%9E%90%EB%A3%8C%EB%93%A4-)
+[<위치시키기 애매한 자료들>](https://github.com/BD-SEARCH/MLtutorial/wiki/-%EC%9C%84%EC%B9%98%EC%8B%9C%ED%82%A4%EA%B8%B0-%EC%95%A0%EB%A7%A4%ED%95%9C-%EC%9E%90%EB%A3%8C%EB%93%A4)
 
 0. [Python 라이브러리 정리](https://github.com/BD-SEARCH/MLtutorial/wiki/Python-%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC-%EC%A0%95%EB%A6%AC)
 
