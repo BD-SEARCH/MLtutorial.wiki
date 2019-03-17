@@ -17,10 +17,10 @@
 
 ## Layer
 
-* DNN
-* [RNN/LSTM/GRU](../RNN)
-* [CNN](../CNN)
-* [U-Net](../U-Net)
+* [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
+* [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutorialRNN)
+* [CNN](https://github.com/BD-SEARCH/MLtutorialCNN)
+* [U-Net](https://github.com/BD-SEARCH/MLtutorialU-Net)
 
 ## Optimizer
 
