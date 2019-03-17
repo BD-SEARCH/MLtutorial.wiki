@@ -84,7 +84,7 @@
 
 # 활용
 
-## [[NLP]]
+## [[Natural Language Processing]]
 
 * [[개체명 인식]]
 * [[텍스트 분류]]
