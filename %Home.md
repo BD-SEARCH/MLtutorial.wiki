@@ -18,9 +18,9 @@
 ## [Layer](https://github.com/BD-SEARCH/MLtutorial/wiki/Layer)
 
 * [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
-* [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutoria/lRNN)
-* [CNN](https://github.com/BD-SEARCH/MLtutoria/lCNN)
-* [U-Net](https://github.com/BD-SEARCH/MLtutorial/U-Net)
+* [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutorial/wiki/RNN)
+* [CNN](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN)
+* [U-Net](https://github.com/BD-SEARCH/MLtutorial/wiki/U-Net)
 
 ## Optimizer
 
