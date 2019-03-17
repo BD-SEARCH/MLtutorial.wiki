@@ -20,7 +20,7 @@
 * [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
 * [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutorial/wiki/RNN)
 * [CNN](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN)
-** [https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+    * [CNN 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 * [U-Net](https://github.com/BD-SEARCH/MLtutorial/wiki/U-Net)
 
 ## Optimizer
@@ -40,7 +40,7 @@
 ## Embedding
 
 * [Text Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Text-Embedding)
-** [Word2Vec 만들어 보기](Word2Vec 만들어 보기)
+    * [Word2Vec 만들어 보기](Word2Vec 만들어 보기)
 * [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image-Embedding)
 
 # [Machine Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/Machine-Learning)
@@ -58,19 +58,20 @@
 
 ## Reinforcement Learning
 
-* Q-learning
-* Deep Q-learning
+* [Q-learning](https://github.com/BD-SEARCH/MLtutorial/wiki/Q-learning)
+* [Deep Q-learning](https://github.com/BD-SEARCH/MLtutorial/wiki/Deep-Q-learning)
 
 # 기법
 
 ## Layer
 
-* Attention Network
-* Self-Organized Map
+* [Attention Network](https://github.com/BD-SEARCH/MLtutorial/wiki/Attention-Network)
+* [Self-Organized Map](https://github.com/BD-SEARCH/MLtutorial/wiki/Self-Organized-Map)
 
 ## Network
 
-* One-Shot Learning
+* [One-Shot Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/One-Shot Learning)
+
 
 # 활용
 
