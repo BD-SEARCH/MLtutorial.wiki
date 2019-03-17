@@ -60,7 +60,7 @@
 
 ## Unsupervised Learning
 * [[Clustering]]
-* [[AutoEncoder/VAE]]
+* [[AutoEncoder/VAE|Autoencoder]]
 * [[GAN]]
 
 ## Reinforcement Learning
