@@ -45,3 +45,6 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 * [CNN으로 문장 분류하기](https://ratsgo.github.io/natural%20language%20processing/2017/03/19/CNN/)
 * [TextCNN 2D Convolution](https://www.kaggle.com/yekenot/textcnn-2d-convolution): TextCNN 구현 예제
 
+# Example
+
+* [CNN 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
