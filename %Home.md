@@ -6,7 +6,7 @@
 * 최대 우도 추정
 
 ## 간단한 ML
-* [Naive Bayes(https://github.com/BD-SEARCH/MLtutorial/wiki/Naive-Bayes)
+* [Naive Bayes](https://github.com/BD-SEARCH/MLtutorial/wiki/Naive-Bayes)
 
 ## 인공신경망
 
