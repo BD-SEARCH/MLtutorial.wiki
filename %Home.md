@@ -30,10 +30,10 @@
 
 ## Tuning
 
-* Overfitting
+* [Overfitting](https://github.com/BD-SEARCH/MLtutorial/wiki/Overfitting)
 * Hyperparameter
 * Batch Normalization
-* Dropout
+* [Dropout](https://github.com/BD-SEARCH/MLtutorial/wiki/Dropout)
 
 ## Embedding
 
