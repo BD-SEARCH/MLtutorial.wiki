@@ -11,9 +11,9 @@
 
 ## 인공신경망
 
-* [Perceptron](../Perceptron)
-* [Backpropagation](../Backpropagation)
-* [Activation Function](../Activation-Function)
+* [Perceptron](https://github.com/BD-SEARCH/MLtutorial/wiki/Perceptron)
+* [Backpropagation](https://github.com/BD-SEARCH/MLtutorial/wiki/Backpropagation)
+* [Activation Function](https://github.com/BD-SEARCH/MLtutorial/wiki/Activation-Function)
 
 ## Layer
 
@@ -37,8 +37,8 @@
 
 ## Embedding
 
-* [Text Embedding](../Text-Embedding)
-* [Image Embedding](../Image Embedding)
+* [Text Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Text-Embedding)
+* [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image Embedding)
 
 # Machine Learning
 
@@ -50,8 +50,8 @@
 ## Unsupervised Learning
 
 * Clustering
-* [AutoEncoder/VAE](../Autoencoder)
-* [GAN](../GAN)
+* [AutoEncoder/VAE](https://github.com/BD-SEARCH/MLtutorial/wiki/Autoencoder)
+* [GAN](https://github.com/BD-SEARCH/MLtutorial/wiki/GAN)
 
 ## Reinforcement Learning
 
