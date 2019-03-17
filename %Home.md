@@ -11,15 +11,16 @@
 
 ## 인공신경망
 
-* Perceptron
-* Backpropagation
-* Activation Function
+* [Perceptron](../Perceptron)
+* [Backpropagation](../Backpropagation)
+* [Activation Function](../Activation-Function)
 
 ## Layer
 
 * DNN
-* RNN/LSTM/GRU
-* CNN
+* [RNN/LSTM/GRU](../RNN)
+* [CNN](../CNN)
+* [U-Net](../U-Net)
 
 ## Optimizer
 
@@ -36,8 +37,8 @@
 
 ## Embedding
 
-* Text Embedding
-* Image Embedding
+* [Text Embedding](../Text-Embedding)
+* [Image Embedding](../Image Embedding)
 
 # Machine Learning
 
@@ -49,8 +50,8 @@
 ## Unsupervised Learning
 
 * Clustering
-* AutoEncoder/VAE
-* GAN
+* [AutoEncoder/VAE](../Autoencoder)
+* [GAN](../GAN)
 
 ## Reinforcement Learning
 
