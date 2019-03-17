@@ -41,7 +41,7 @@
 * [Text Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Text-Embedding)
 * [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image-Embedding)
 
-# Machine Learning
+# [Machine Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/Machine-Learning)
 
 ## Supervised Learning
 
