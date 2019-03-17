@@ -1,4 +1,4 @@
-# 개념
+# [개념](https://github.com/BD-SEARCH/MLtutorial/wiki/%EA%B0%9C%EB%85%90)
 
 ## 통계
 
@@ -15,7 +15,7 @@
 * [Backpropagation](https://github.com/BD-SEARCH/MLtutorial/wiki/Backpropagation)
 * [Activation Function](https://github.com/BD-SEARCH/MLtutorial/wiki/Activation-Function)
 
-## Layer
+## [Layer](https://github.com/BD-SEARCH/MLtutorial/wiki/Layer)
 
 * [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
 * [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutoria/lRNN)
@@ -72,13 +72,17 @@
 
 # 활용
 
-## NLP
+## [NLP](https://github.com/BD-SEARCH/MLtutorial/wiki/Natural-Language-Processing)
 
 * 개체명 인식
 * 텍스트 분류
 * ...
 
-## 이미지
+### 관련 개념
+
+* [한국어 문법 짚고 넘어가기](https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4-%EB%AC%B8%EB%B2%95-%EC%A7%9A%EA%B3%A0-%EB%84%98%EC%96%B4%EA%B0%80%EA%B8%B0)
+
+## [Image Processing](https://github.com/BD-SEARCH/MLtutorial/wiki/%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9C%BC%EB%A1%9C-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B6%84%EC%84%9D%ED%95%98%EA%B8%B0)
 
 * 이미지 분류
 * Image Retrieval
