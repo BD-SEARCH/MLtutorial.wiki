@@ -18,38 +18,39 @@
 ## Layer
 
 * [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
-* [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutorialRNN)
-* [CNN](https://github.com/BD-SEARCH/MLtutorialCNN)
-* [U-Net](https://github.com/BD-SEARCH/MLtutorialU-Net)
+* [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutoria/lRNN)
+* [CNN](https://github.com/BD-SEARCH/MLtutoria/lCNN)
+* [U-Net](https://github.com/BD-SEARCH/MLtutorial/U-Net)
 
 ## Optimizer
 
-* Loss Function
-* Optimizer
-* Initializer
+* [Loss Function](https://github.com/BD-SEARCH/MLtutorial/wiki/Loss-Function)
+* [Optimizer](https://github.com/BD-SEARCH/MLtutorial/wiki/Optimizer)
+* [Initializer](https://github.com/BD-SEARCH/MLtutorial/wiki/Initializer)
+
 
 ## Tuning
 
 * [Overfitting](https://github.com/BD-SEARCH/MLtutorial/wiki/Overfitting)
-* Hyperparameter
-* Batch Normalization
+* [Hyperparameter](https://github.com/BD-SEARCH/MLtutorial/wiki/Hyperparameter)
+* [Batch Normalization](https://github.com/BD-SEARCH/MLtutorial/wiki/Batch-Normalization)
 * [Dropout](https://github.com/BD-SEARCH/MLtutorial/wiki/Dropout)
 
 ## Embedding
 
 * [Text Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Text-Embedding)
-* [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image Embedding)
+* [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image-Embedding)
 
 # Machine Learning
 
 ## Supervised Learning
 
-* Regression
-* Classification
+* [Regression](https://github.com/BD-SEARCH/MLtutorial/wiki/Regression)
+* [Classification](https://github.com/BD-SEARCH/MLtutorial/wiki/Classification)
+
 
 ## Unsupervised Learning
-
-* Clustering
+* [Clustering](https://github.com/BD-SEARCH/MLtutorial/wiki/Clustering)
 * [AutoEncoder/VAE](https://github.com/BD-SEARCH/MLtutorial/wiki/Autoencoder)
 * [GAN](https://github.com/BD-SEARCH/MLtutorial/wiki/GAN)
 
