@@ -6,8 +6,7 @@
 * 최대 우도 추정
 
 ## 간단한 ML
-
-* Naive Bayes
+* [Naive Bayes(https://github.com/BD-SEARCH/MLtutorial/wiki/Naive-Bayes)
 
 ## 인공신경망
 
@@ -40,7 +39,7 @@
 ## Embedding
 
 * [Text Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Text-Embedding)
-    * [Word2Vec 만들어 보기](Word2Vec 만들어 보기)
+    * [Word2Vec 만들어 보기](https://github.com/BD-SEARCH/MLtutorial/wiki/Word2Vec-%EB%A7%8C%EB%93%A4%EC%96%B4-%EB%B3%B4%EA%B8%B0)
 * [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image-Embedding)
 
 # [Machine Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/Machine-Learning)
@@ -70,7 +69,7 @@
 
 ## Network
 
-* [One-Shot Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/One-Shot Learning)
+* [One-Shot Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/One-Shot-Learning)
 
 
 # 활용
