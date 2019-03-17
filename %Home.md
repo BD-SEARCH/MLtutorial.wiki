@@ -20,6 +20,7 @@
 * [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
 * [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutorial/wiki/RNN)
 * [CNN](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN)
+** [https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 * [U-Net](https://github.com/BD-SEARCH/MLtutorial/wiki/U-Net)
 
 ## Optimizer
@@ -39,6 +40,7 @@
 ## Embedding
 
 * [Text Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Text-Embedding)
+** [Word2Vec 만들어 보기](Word2Vec 만들어 보기)
 * [Image Embedding](https://github.com/BD-SEARCH/MLtutorial/wiki/Image-Embedding)
 
 # [Machine Learning](https://github.com/BD-SEARCH/MLtutorial/wiki/Machine-Learning)
