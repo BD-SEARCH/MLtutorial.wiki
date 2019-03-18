@@ -47,8 +47,11 @@
 ## Embedding
 
 * [[Text Embedding]]
-    * [[Word2Vec 만들어 보기]]
+    * [[Word2Vec]]
+        * [[Word2Vec 만들어 보기]]
+    * [[FastText]]
 * [[Image Embedding]]
+
 
 # [[Machine Learning]]
 
@@ -86,6 +89,7 @@
 
 ## [[Natural Language Processing]]
 
+* [[TextCNN]]
 * [[개체명 인식]]
 * [[텍스트 분류]]
 * ...
@@ -97,11 +101,12 @@
 ## [[Image Processing]]
 
 * [[이미지 분류]]
+    * [[VGG]], [ResNet]], ...
 * [[Image Retrieval]]
 * [[이미지 with GAN]]
 
 
-공부 : [[모두의 머신러닝]]
+공부 : [모두의 머신러닝](https://hunkim.github.io/ml/)
 
 ```
 소 부 해 공 영 아
