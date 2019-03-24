@@ -13,7 +13,7 @@
 
 : 목표값이 제시된 데이터가 학습 데이터로 주어진다.
 
-- [[Classification]](분류): 데이터를 label에 따라 나누는 방법
+- [[Classification]]\(분류\): 데이터를 label에 따라 나누는 방법
   - Binary classification(예/아니오)
   - multi label classification(개/고양이/소..)
 - [[Regression]] : feature을 토대로 값을 측정. 결과는 연속된 그래프로 나온다.
@@ -23,7 +23,7 @@
 
 : 목표값이 제시되지 않은 데이터가 학습 데이터로 주어진다. 데이터의 숨겨진 특징(Hidden feature)이나 구조를 발견하는 데에 사용된다.
 
-- [[Clustering]](군집화): label이 주어지지 않은 데이터를, 일정한 개수의 cluster(군집)으로 모으는 방법
+- [[Clustering]]\(군집화\): label이 주어지지 않은 데이터를, 일정한 개수의 cluster(군집)으로 모으는 방법
 - [[Autoencoder]]: 데이터를 내부 표현으로 바꾸는 Encoder, 내부 표현을 데이터로 바꾸는 Decoder로 구성된 모델. 내부 표현을 인코딩된 값으로 활용 가능하다.
 
 ### 3. Reinforcement learning
