@@ -51,7 +51,7 @@
         * [[Word2Vec 만들어 보기]]
     * [[FastText]]
 * [[Image Embedding]]
-
+* [[Joint Embedding]]
 
 # [[Machine Learning]]
 
