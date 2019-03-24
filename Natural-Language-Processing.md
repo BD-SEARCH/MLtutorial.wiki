@@ -101,7 +101,7 @@ seq2seq를 활용해 기계 학습 시스템을 tensorflow를 이용해 만들 �
 
 # 한국어 자연어 처리
 
-[한국어 문법 짚고 넘어가기](https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4-%EB%AC%B8%EB%B2%95-%EC%A7%9A%EA%B3%A0-%EB%84%98%EC%96%B4%EA%B0%80%EA%B8%B0)
+* 한국어 문법 짚고 넘어가기: [link](https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4-%EB%AC%B8%EB%B2%95-%EC%A7%9A%EA%B3%A0-%EB%84%98%EC%96%B4%EA%B0%80%EA%B8%B0)
 
 ## 주의점
 
