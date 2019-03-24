@@ -1,9 +1,11 @@
 
-# Activation Function
+# Activation Function (활성화 함수)
 - Perceptron의 출력값을 변형시키는 역할. Perceptron의 출력을 비선형으로 변환하기 위해 사용.
 - input값 **x**와 weight **W**를 곱하고 bias **b**를 더한뒤 씌워주는 활성 함수. <img width="106" alt="2018-11-06 1 07 13" src="https://user-images.githubusercontent.com/13168096/48042460-e8c71180-e1c4-11e8-888e-ecd8d69dc31b.png">
 
-- **선형 함수를 사용하면** 여러 층으로 된 모델을 **하나의 층**만으로도 나타낼 수 있어서 레이어를 여러 층 쌓은 것을 무용지물로 만든다.
+- **선형 함수를 사용하면** 안 되는 이유
+  - 여러 층으로 된 모델을 **하나의 층**만으로도 나타낼 수 있어서 레이어를 여러 층 쌓은 것을 무용지물로 만든다.
+  - Activation Function이 선형 함수이면, 레이어를 여러 층 쌓은 것을 행렬의 곱으로 나타낼 수 있다. 행렬을 곱한 값은 하나의 행렬로 나타낼 수 있다. 그러므로 레이어가 여러 층 쌓여 있더라도, 하나의 레이어로 나타낼 수 있는 것이다.
 - vanishing gradient : back propagation(틀린정도를 미분한 것을 전달)에서 레이어가 깊을 수록 업데이트가 사라지면서, underfitting 발생
 
 ## 자주 쓰이는 활성화 함수
@@ -21,7 +23,7 @@
 * ELU : 0 이상이면 입력값을 그대로, 0 보다 작으면 a(e^x-1)를 출력한다.
 
 
-## 활성화 함수의 선택 요령
+## Activation Function의 선택 요령
 
 * ReLU
   * 무난한 선택. 특히 계층이 깊을 때.
