@@ -32,7 +32,7 @@
 * [딥러닝 기반 자연어처리 기법의 최근 연구 동향](https://ratsgo.github.io/natural%20language%20processing/2017/08/16/deepNLP/): 2017년 8월 기준.
 * [Cosine Similarity - 코사인 유사도](http://euriion.com/?p=548)
 
-# Word2Vec
+## Word2Vec
 
 단어를 하나의 벡터로 임베딩하는 방법 중 하나이다. 임의의 차원(128차원 등)을 가진 벡터 공간의 한 점이 하나의 단어를 의미한다. 한 단어가 있을 때 주변에 나온 단어와의 거리를 좁히고, 주변에 안 나온 단어와의 거리는 넓히는 방식으로 학습한다.
 
@@ -41,7 +41,7 @@
 * [Word2Vec의 학습 방식](https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/03/30/word2vec/)
 * [단어들의 벡터 표현 (텐서플로우 문서 한글 번역본)](https://tensorflowkorea.gitbooks.io/tensorflow-kr/content/g3doc/tutorials/word2vec/)
 
-#### 한국어 Word2Vec
+### 한국어 Word2Vec
 
 word2vector는 bin 형식이나 tsv 형식으로 되어 있다. gensim 라이브러리를 이용해서 쉽게 로딩할 수 있다.
 
@@ -95,6 +95,22 @@ array([-0.06324194, -0.6008734 , -0.26231512,  1.3287116 , -0.32701576,
 
 * [Doc2Vec 시작하기](http://www.engear.net/wp/doc2vec-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/)
 * [Word / Document embedding (Word2Vec / Doc2Vec) ](https://lovit.github.io/nlp/representation/2018/03/26/word_doc_embedding/)
+
+# Sent2Vec
+
+* 문장 하나를 하나의 벡터로 임베딩하는 방법
+* 학습 방법
+  * CBOW를 변형하여 Context를 학습한다.
+    * Window Size를 문장 전체로 고정: 문장 전체의 의미를 살리기 위해 문장의 모든 n-gram을 조합하여 학습하므로
+    * Subsampling을 사용하지 않음: 중요한 n-gram 쌍 생성을 방해할 수 있기 때문에. 
+  * 변형된 CBOW를 사용하여 문자 n-gram 쌍, 단어 n-gram 쌍을 Context로 하여 학습한다. 여기서 n-gram은 일반적인 n-gram이 아니라, bi-gram의 최대 거리를 의미한다. 단, 한글에선 조합 가능한 문자 수 특성상 문자 n-gram은 사용하지 않는다.
+  * Sent2Vec을 구할 땐 가능한 모든 Context 벡터의 평균을 내어 구한다.
+* 문장을 Sent2Vec으로 바꾸고, Sent2Vec 간의 코사인 유사도를 구하면 문장 간의 유사도를 구할 수 있다.
+
+
+
+관련 논문
+* [Sent2Vec 문장 임베딩을 통한 한국어 유사 문장 판별 구현](http://docs.likejazz.com/paper/kaonpark-sent2vec-2018.pdf)
 
 # 문자 단위 인코딩
 
