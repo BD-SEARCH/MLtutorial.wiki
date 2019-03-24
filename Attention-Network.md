@@ -94,6 +94,7 @@ output_attention_mul = merge([inputs, a_probs], name='attention_mul', mode='mul'
 
 * Input Matrix를 Transpose하는 이유
   *  "각각의 Sequence의 벡터 y_i에 W_y Matrix를 내적한 값을 더한다."를 Dense layer로 구현하기 위해.
+  * 두 Matrix의 차원의 의미를 동일하게 맞추기 위해
   * y_i를 전체로 모은 Y Matrix와 M_y Matrix를 내적한다고 생각하면 된다.
   * Dense layer 하나를, 학습해야 할 Matrix로 생각하면 이해할 수 있다.
 
