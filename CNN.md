@@ -37,13 +37,6 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 - Convolution과 MaxPooling(생략 가능)을 반복하면 반복할수록 추상적인 특징이 남는다. 
 - 제일 마지막에 추상화가 끝난 데이터를 Fully Connected Layer에 넣어 판단하는 경우가 많다.
 
-# TextCNN
-
-이미지 분석에만 사용하던 CNN을 **텍스트 분석**에도 사용할 수 있게 만든 Model이다. 문장의 단어 하나를 하나의 vector로 나타낸 뒤 순서대로 위에서 아래로 나열한다. filter의 폭은 단어 vector 크기인 n, 높이는 한 번에 보고 싶은 단어 수로 해서 특징을 추출하는 구조이다.
-
-* [TextCNN 논문](http://emnlp2014.org/papers/pdf/EMNLP2014181.pdf)
-* [CNN으로 문장 분류하기](https://ratsgo.github.io/natural%20language%20processing/2017/03/19/CNN/)
-* [TextCNN 2D Convolution](https://www.kaggle.com/yekenot/textcnn-2d-convolution): TextCNN 구현 예제
 
 # Example
 
