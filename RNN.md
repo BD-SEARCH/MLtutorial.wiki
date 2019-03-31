@@ -32,6 +32,8 @@ Unfold 형태로 바라본 RNN
   - 기준 길이보다 오래된 값은 반영하지 않도록 한다
 - 해결 방법
   - LSTM, GRU : RNN의 구조를 변형하여 문제 해결 ([link](http://solarisailab.com/archives/1667))
+  - Bidirectional Recurrent Neural Networks (BRNNs): 데이터를 RNN 모델에 넣을 때 정방향/역방향의 두 방향으로 넣는다.
+    - [Bidirectional Recurrent Neural Networks (BRNNs) 소개 – 양방향 Recurrent Neural Networks(RNNs)](http://solarisailab.com/archives/1515)
 
 ## RNN을 이용한 다양한 입출력
 
