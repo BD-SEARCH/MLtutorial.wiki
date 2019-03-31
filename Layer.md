@@ -1,9 +1,8 @@
 
-* [DNN](https://github.com/BD-SEARCH/MLtutorial/wiki/DNN)
-* [RNN/LSTM/GRU](https://github.com/BD-SEARCH/MLtutoria/lRNN)
-* [CNN](https://github.com/BD-SEARCH/MLtutoria/lCNN)
-* [U-Net](https://github.com/BD-SEARCH/MLtutorial/U-Net)
-
+* [[DNN]]
+* [[RNN/LSTM/GRU|RNN]]
+* [[CNN]]
+* [[U-Net]]
 
 # 데이터별 Layer 선택
 * snapshot성 데이터 : 이미지, 영상, 바둑 -> CNN
