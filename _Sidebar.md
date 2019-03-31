@@ -16,7 +16,7 @@
 * [[Activation Function]]
 ### [[Layer]]
 * [[DNN]]
-* [[RNN/LSTM/GRU]]
+* [[RNN/LSTM/GRU|RNN]]
 * [[CNN]]
   * [[CNN 만들기]]
 * [[U-Net]]
