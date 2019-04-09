@@ -19,6 +19,7 @@
 * [[RNN/LSTM/GRU|RNN]]
 * [[CNN]]
   * [[CNN 만들기]]
+  * [[CNN model]]
 * [[U-Net]]
 ### Optimizer
 * [[Loss Function]]
