@@ -28,6 +28,7 @@
 * [[RNN/LSTM/GRU|RNN]]
 * [[CNN]]
     * [[CNN 만들기]]
+    * [[CNN model]]
 * [[U-Net]]
 
 ## Optimizer
@@ -103,7 +104,7 @@
 ## [[Image Processing]]
 
 * [[이미지 분류]]
-    * [[VGG]], [ResNet]], ...
+    * [[VGG]], [[ResNet]], ...
 * [[Image Retrieval]]
 * [[이미지 with GAN]]
 
