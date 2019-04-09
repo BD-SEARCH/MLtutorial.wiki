@@ -38,6 +38,18 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 - 제일 마지막에 추상화가 끝난 데이터를 Fully Connected Layer에 넣어 판단하는 경우가 많다.
 
 
+## (5) One-by-One(1X1) Convolution
+
+- Channel 수를 조절하기 위한 Convolution
+- 높은 차원을 낮은 차원으로 축소하는 Dimension Reduction에 사용 가능
+  - 차원 수가 줄어들면 불필요한 feature가 사라자는 효과를 가진다.
+  - 파라미터 수를 줄여 연상량을 감소시킬 수 있다.
+  - 비선형성을 증가시킬 수 있다.
+- 많은 featute 중에서 꼭 필요한 feature를 남기기 위해 사용한다고 볼 수 있음
+- 근처의 데이터는 보지 않고 자기 자신의 데이터만 보기 때문에 패턴 인식에 사용하지는 않음
+ 
+
+
 # Example
 
 * [CNN 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
