@@ -40,6 +40,7 @@
 * [Word2Vec 관련 이론 정리](https://shuuki4.wordpress.com/2016/01/27/word2vec-%EA%B4%80%EB%A0%A8-%EC%9D%B4%EB%A1%A0-%EC%A0%95%EB%A6%AC/)
 * [Word2Vec의 학습 방식](https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/03/30/word2vec/)
 * [단어들의 벡터 표현 (텐서플로우 문서 한글 번역본)](https://tensorflowkorea.gitbooks.io/tensorflow-kr/content/g3doc/tutorials/word2vec/)
+* The backpropagation algorithm for Word2Vec : [link](http://www.claudiobellei.com/2018/01/06/backprop-word2vec/)
 
 ### 한국어 Word2Vec
 
