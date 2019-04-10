@@ -1,6 +1,6 @@
 # 1. Word2vec의 필요성
 
-NLP (Natural Language Processing, 자연어처리) : 컴퓨터가 인간이 사용하는 언어를 이해하고 분석할 수 있게 ㅎ는 분야
+NLP (Natural Language Processing, 자연어처리) : 컴퓨터가 인간이 사용하는 언어를 이해하고 분석할 수 있게 하는 분야
 
 ex) 'Naive Bayes'를 사용한 스팸 메일 분류기
 
