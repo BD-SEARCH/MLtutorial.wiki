@@ -15,6 +15,7 @@
 
 ## 간단한 ML
 * [[Naive Bayes]]
+* [[Language Model]]
 
 ## 인공신경망
 
