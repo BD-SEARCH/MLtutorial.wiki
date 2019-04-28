@@ -1,45 +1,47 @@
 ! 편집예정
 
 
-# 0. Todo
-- AlexNet
-- (ZFNet)
-- GoogleNet
-  - inception module
-- VGGNet
-- ResNet
+# 0. List
+1) AlexNet
 
-ILSVRC에서 2012-2015까지, 모델이 등장하면서 혁명적이었던 이유 / 대표적 특징을 살펴본다.
+2) GoogleNet (inception module)
+
+3) VGGNet
+
+4) ResNet
+
+2012-2015의 ILSVRC(ImageNet Large-Scale Visual Recognition Callenge)에서, 각 모델이 등장함으로써 끼친 영향 및 모델의 대표적 특징을 살펴본다.
 
 # 1. AlexNet
 
-## 1) AlexNet?
+## 1) AlexNet의 등장
 
 ### a. AlexNet이란?
 
-- 영상 DB기반으로 한 ILSVRC (ImageNet Large-Scale Visual Recognition Callenge) 2012에서 우승
+- 영상 DB기반으로 한 ILSVRC 2012에서 우승
 - 논문의 제 1저자 Alex
-- 그들이 개발한 CNN구조를 AlexNet
+- 그들이 개발한 CNN구조를 AlexNet이라 부른다
 
 ### b. AlexNet의 효과?
 
-- ILSVRC의 결과에서 보면 다른 것들에 비해 혼자 15% 대로 압도적 성능
-- 이후 대회에서는 모두 AlexNet을 기준으로. 2013년부터는 이보다 더 좋은 결과들 나옴
+- ILSVRC의 결과에서 보면 다른 것들에 비해 혼자 15% 대로 압도적 성능을 보임
+- 이후 대회에서는 모두 AlexNet을 기준으로 함. 2013년부터는 이보다 더 좋은 결과들 나옴
 
 ### c. AlexNet의 의의
 
+<img width="636" alt="스크린샷 2019-04-28 오후 9 02 13" src="https://user-images.githubusercontent.com/13168096/56864054-eb2e5980-69f8-11e9-8cfa-5264cfb871c4.png">
+
 - GPU를 사용 -> 이후 CNN구조 설계시 GPU사용이 대세가 됨
   - 알파고도 1920개의 CPU, 280개 GPU를 병렬적으로 사용
+- ReLU, overlapped pooling, response normalization, drop 사용
 
-
-
-    사실 이 전에 LeNet5라는 것이 존재.
-    
-    여기서는 2개의 GPU를 기반으로 한 병렬 구조
+사실 이 전에 LeNet5라는 것이 등장했다. 2개의 GPU를 기반으로 한 병렬 구조를 갖는다.
 
 ## 2) AlexNet
 
 ### a. 개요
+
+<img width="651" alt="스크린샷 2019-04-28 오후 9 04 03" src="https://user-images.githubusercontent.com/13168096/56864087-406a6b00-69f9-11e9-960c-af6b9822d6d5.png">
 
 - 5개의 conv
 - 3개의 fully connect
@@ -54,24 +56,23 @@ ILSVRC에서 2012-2015까지, 모델이 등장하면서 혁명적이었던 이�
 
 ### b. 모델의 구조
 
-- input : 227*227*3 (영상) - 매우 큰 편
-- conv1 layer kernel : 11*11*3 - 큰 편
+- input : 227\*227\*3 (영상) - 매우 큰 편
+- conv1 layer kernel : 11\*11\*3 - 큰 편
 - stride 4
 
-### c. 중간에 질문 들어온다면
+>  Q. 논문 이미지에는 224로 적혀있다. -> 오타이다
+>
+> - 출력 크기 =  { ([입력크기]-[커널사이즈]+[제로패딩*2]) /2 } + 1 = 출력크기
+>
+> - 224를 넣으면 55가 나올 수가 없고 227을 넣어야 55로 떨어짐
+>
+> - caffe에 기본 제공돼있는 AlexNet 모델의 경우 입력값 227
 
-Q. 논문 이미지에는 224로 적혀있는데 왜 227이냐?
+1 레이어에만 패딩이 없고 나머지는 있다
 
-출력 크기 =  { ([입력크기]-[커널사이즈]+[제로패딩*2]) /2 } + 1 = 출력크기
+if 가로 224\*224\*
 
-224를 넣으면 55가 나올 수가 없고 227을 넣어야 55로 떨어짐
-
-- caffe에 기본 제공돼있는 AlexNet 모델의 경우 입력값 227
-- 1 레이어에만 패딩이 없고 나머지는 있다
-
-if 가로 224*224
-
-커널 11*11
+*커널 11\*11
 
 stride 4
 
@@ -100,14 +101,14 @@ n 필터 : 4(N-1) + 1 ~ 4(N-1) + 11
     input 32*32 conv레이어는 모두 5*5kernel. 인풋이 흑백이라 depth 1
     이게 conv를 거치면서  depth증가하게 됨
 
-- 근데 AlexNet에서는 227*227*3 으로 매우 큼
-- conv1에서는 kernel 11*11*3 인 큰 reception field  사용
-- stride 4라서, 96개의 feature-map 을 생성하기 때문에 결과는 55*55*96 (48 두개)
+- 근데 AlexNet에서는 227\*227\*3 으로 매우 큼
+- conv1에서는 kernel 11\*11\*3 인 큰 reception field  사용
+- stride 4라서, 96개의 feature-map 을 생성하기 때문에 결과는 55\*55\*96 (48 두개)
 - 즉
-  - conv1 layer는 55*55*96 = 290,400개 뉴런
-  - 각 커널은 11*11*3 = 363개의 weight + 1개의 bias = 한개의 커널당 364개 파라미터
-  - 커널이 96개이므로 364*96 = 35,000 개 쯤
-  - 커넥션은 290,400 * 364 = 1억개 쯤.. 
+  - conv1 layer는 55\*55\*96 = 290,400개 뉴런
+  - 각 커널은 11\*11\*3 = 363개의 weight + 1개의 bias = 한개의 커널당 364개 파라미터
+  - 커널이 96개이므로 364\*96 = 35,000 개 쯤
+  - 커넥션은 290,400 \* 364 = 1억개 쯤.. 
 - conv1 한번 했을 뿐인데 1억개 이상의 conv생성
 - conv1에서는 maxpooling하지 않음. 대신  stride를 4로 했기 때문에 (연산 수 줄이기 위해) pooling한 것처럼 영상의 크기 작아져 있었다.
 
@@ -115,13 +116,13 @@ n 필터 : 4(N-1) + 1 ~ 4(N-1) + 11
 
 kernel : 5*5*48
 
-layer 55 * 55 * 48
+layer 55 \* 55 \* 48
 
 stride ?
 
 max pooling!
 
-결과 : 27 * 27 * 128(256)
+결과 : 27 \* 27 \* 128(256)
 
 ### e. conv3
 
@@ -147,7 +148,7 @@ sigmoid, tanh쓸 때보다 학습속도 6배
   - average pooling보다 연산량이 더 많다
   - LeNet5에서는 average pooling. AlexNet에서는 max pooling
   - AlexNet
-    - pooling : stride2, window 3*3
+    - pooling : stride2, window 3\*3
 
 ### c. Local response normalization
 
@@ -164,9 +165,9 @@ sigmoid, tanh쓸 때보다 학습속도 6배
 - 데이터 양 늘리기
 - 작은 연산으로 학습 데이터 늘리는 2가지 방법
 - GPU가 이전 이미지를 학습 하는 중에, CPU에서는 이미지를 늘려 디스크에 저장 X
-  - ILSVRC 인풋은 256*256 -> 224*224(??? 227 아니고?)
+  - ILSVRC 인풋은 256\*256 -> 224\*224(??? 227 아니고?)
   - 그렇게 1장의 학습 영상에서부터 2048개의 영상 얻음
-  - test시에는 5개의 224*224(!!!!!), 수평 반전 가지고 10개로부터 softmax
+  - test시에는 5개의 224\*224(!!!!!), 수평 반전 가지고 10개로부터 softmax
 - 각 학습 영상으로부터 RGB채널의 값을 변화
   - PCA라는 분석을 했다. 평균 0, 표준편차 0.1갖는 랜덤변수 곱해서 원래 픽셀값에 더해주는 방식
   - 다양한 영상 얻는다
@@ -187,19 +188,19 @@ AlexNet으로 인해 연구자들은 GPU로 관심 돌림
 
     ZFNet
     생략쓰바갈쓰...일단........
-    
+
     - 빨리빨리..
     - CNN의 구조 결정하는 가장 적합한 하이퍼파라미터 설정을 찾는건 어려운 일
     - AlexNet 같은 경우 2개의 GPU로 학습하는 데 일주일 이상 소요
     - 이를 해결하기 위해 Visualizing기법으로 해결
     - 즉, ZFNet은 CNN구조를 가리키는 것이 아닌, CNN을 더 잘 이해할 수 있게 하는 기법
-    
+
     1) visualizing
-    
+
     - CNN의 중간 layer에서 feature의 activity가 어떻게 동작하는지를 알아야 한다
     - 이 activity를 이미지 공간에 mapping시키는 기법
 
-# 4. GoogLeNet(2014)
+# 2. GoogLeNet(2014)
 
 - 2014 ILSVRC는 구글의 GoogLeNet이 우승. 근소하게 옥스퍼드의 VGGNet이 2위
 - 2014부터 CNN구조에 큰 변화
@@ -371,7 +372,7 @@ n*n -> 1*n / n*1 로 바꿀 수 있으며 n이 커질수록 파라미터 절감 
 - 큰 filter갖는 conv kernel을 인수분해해서 작은 크기를 갖는 conv로 대체하면 free parameter의 개수가 줄면서 연산량 절감을 가져옴
 - 큰 필터를 균일한 크기의 3*3로 표현하는건 VGG의 핵심 아이디어
 
-# 4. VGGNet
+# 3. VGGNet
 
 2014 ILSVRC에서 GoogLeNet과 근소한 차이로 2위를 차지한 옥스포드의 VGGNet
 
@@ -440,7 +441,7 @@ training할 때, test할 때 데이터를 어떻게 준비했는지는 생략
 
 이미지넷일 경우 vgg16, vgg19비슷
 
-# 6. ResNet
+# 4. ResNet
 
 Residual learning
 
@@ -456,7 +457,7 @@ short connection, identity mapping
 
 - vanishing/exploding gradient 문제
   - CNN에서 parameter update를 할 때 gradient값이 너무 크거나 작은 값으로 되어 더 움직이지 않아 
-학습 효과가 없어지거나 속도가 아주 느려지는 문제
+    학습 효과가 없어지거나 속도가 아주 느려지는 문제
   - 이를 해결하기 위해 batch normalization, 파라미터 초기값 설정 등 여러가지 시도
   - 하지만 레이어가 많아지면 잘 해결되지 않음
 - 학습의 어려움
