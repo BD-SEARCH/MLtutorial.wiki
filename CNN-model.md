@@ -1,6 +1,3 @@
-! 편집예정
-
-
 # 0. List
 1) AlexNet
 
@@ -449,6 +446,8 @@ short connection, identity mapping
 
 ### b. ResNet team의 trial
 
+<img width="572" alt="스크린샷 2019-04-28 오후 10 26 18" src="https://user-images.githubusercontent.com/13168096/56865052-a8727e80-6a04-11e9-9c11-a2ee5ca371d6.png">
+
 - 56layer, 20layer 봐도 오히려 56layer가 더 오류 발생이 높음
   - 원래 레이어가 딥해지면 더 에러율이 낮아야하는거 아니었나!
   - 문제있다! 해결하자!
@@ -459,6 +458,8 @@ short connection, identity mapping
 
 ### a. how to
 
+<img width="209" alt="스크린샷 2019-04-28 오후 10 27 19" src="https://user-images.githubusercontent.com/13168096/56865078-cc35c480-6a04-11e9-8f8d-497074354021.png">
+
 기존 CNN : input x -> layer -> layer -> H(x) 를 얻는다
 
 기존 뉴럴넷에서는 H(x) (output), y (target)의 차를 최소로 하는 방향으로 학습
@@ -466,11 +467,17 @@ short connection, identity mapping
 - 여러층의 non-linear function이 identity mapping이 되도록 학습시키는 것이 쉽지 않다
 - H(x) = x가 되도록 학습할 것
 
+<img width="223" alt="스크린샷 2019-04-28 오후 10 27 32" src="https://user-images.githubusercontent.com/13168096/56865081-d8ba1d00-6a04-11e9-8776-9718788758a3.png">
+
 만약 목표를 H(x)-x. 즉 output - input 을 얻게 학습을 하게 된다면 layer는 H(x)-x를 얻도록 학습이 되어야 한다.
+
+<img width="394" alt="스크린샷 2019-04-28 오후 10 27 39" src="https://user-images.githubusercontent.com/13168096/56865082-d952b380-6a04-11e9-968e-859c344a5545.png">
 
 새로운 output F(x) = H(x)-x 라면, H(x) = F(x)+x가 된다. 즉 F(x)+x를 H(x)에 근사
 
 그렇게해서 변한 CNN구조가 residual learning의 기본이 된다
+
+<img width="570" alt="스크린샷 2019-04-28 오후 10 29 02" src="https://user-images.githubusercontent.com/13168096/56865095-099a5200-6a05-11e9-8178-488c2a744f10.png">
 
 	F(x)를 학습한다는 것은, H(x)에서 x를 뺀 '나머지'(residual)를 학습한다는 것
 
@@ -490,12 +497,14 @@ short connection, identity mapping
 ### b. info
 
 - ILSVRC 2015 우승 3.57%
-- 2014의 GoogLeNet보다 성능 두배. 망의 깊이 7배 이상
+- 2014의 GoogLeNet보다 성능 두배. 망의 깊이 7배 이상 : 152layers
   - 2016년에 역전당함
 
 ## 3) ResNet
 
 ### a. 구조
+
+<img width="649" alt="스크린샷 2019-04-28 오후 10 29 54" src="https://user-images.githubusercontent.com/13168096/56865103-28004d80-6a05-11e9-9409-a2a9d498f965.png">
 
 - ResNet 설계시엔
   - 대부분 conv layer : 3*3 kernel
@@ -507,6 +516,11 @@ short connection, identity mapping
   - feature-map 크기가 절반으로 작아지면 / 연산량 균형 위해 filter 수를 두배 늘린다.
     - feature-map 크기 줄일 땐 pooling사용하는 대신 conv때 stride 2배
   - 이렇게 하면 망의 깊이는 VGG보다 깊지만, filter수 줄이고 복잡도 낮춰서 연산량 줄임
+
+<img width="628" alt="스크린샷 2019-04-28 오후 10 30 37" src="https://user-images.githubusercontent.com/13168096/56865117-423a2b80-6a05-11e9-90ce-aae75206908b.png">
+
+<img width="493" alt="스크린샷 2019-04-28 오후 10 30 33" src="https://user-images.githubusercontent.com/13168096/56865116-40706800-6a05-11e9-8193-1c06c9833e07.png">
+
 - 34layer의 plain network, residual network 비교
   - residual은 2conv마다 shortcut connection
   - residual이 더 결과 좋고 residual은 34layer가 18layer보다 더 좋은 결과 (top-1 error기준)
@@ -514,13 +528,16 @@ short connection, identity mapping
     - plain18, resnet18에서 보면 비슷해보이지만 resnet이 더 빨리 수렴
   - ResNet이 plain보다 더 수렴 속도가 빨랐다 (더 좋은 결과, 더 빠른 결과)
 - 하지만 50, 101, 152layer에서는 구조 조금 더 바꾼다
+  - <img width="489" alt="스크린샷 2019-04-28 오후 10 31 40" src="https://user-images.githubusercontent.com/13168096/56865132-6c8be900-6a05-11e9-8861-70af2df959cc.png">
   - 3\*3 -> 1\*1, 3\*3, 1\*1 : 병목처럼.
     - 차원을 줄였다가 다시 shortcur connection위해 원복
   - 연산시간을 줄이기 위해
   - 1*1 쓰는건 dimension줄이기 위해
-  - 3\*3 후 다시 1\*1은 dimension을 확대(??)시키기 위한 결과
+  - 3\*3 후 다시 1\*1은 dimension을 확대시키기 위한 결과
 
 ### b. 결과
+
+<img width="610" alt="스크린샷 2019-04-28 오후 10 31 45" src="https://user-images.githubusercontent.com/13168096/56865133-6d247f80-6a05-11e9-9509-256e74cea2ec.png">
 
 - 152라는 아주 깊게 레이어를 짜도 좋은 결과.
 - 이렇게 깊어도 결과 잘 얻을 수 있다
@@ -530,19 +547,4 @@ short connection, identity mapping
 - CIFAR데이터 (32*32 작은 영상 데이터)에서 쓰려고 좀 더 발전
 - 1000레이어 넘기도 함
   - CIFAR영상크기 작기때문에 feature map크기 조정. filter개수 조정
-- 이모든건 classification!
-
-## 4) 2016의 ResNet
-
-2015땐 대회때문에 시간 제한.
-
-pre-activation적용한 ResNet
-
-- x(l+1) = f(h(xl) + F(xl))
-  - xl : input / x(l+1) : output
-  - h(x) : shortcut
-  - F(x) : H(x) - h(x)
-    - H(x) : 원래꺼
-  - f(x) : ReLU
-- 원랜 h(x)는 shortcut connection이었지만, 실제로는 identity 함수와 residual함수의 합을 더하고 ReLU를 수행하기 때문에 저런식으로 표현해줘야 한다
-- 이 shortcut connection (h(x))이 어떤 경우에 가장 좋은 결과를 얻을 수 있는지 
+- 이모든건 classification이다
