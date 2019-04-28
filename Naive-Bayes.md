@@ -37,4 +37,16 @@ reference
 ![](https://wikimedia.org/api/rest_v1/media/math/render/svg/87c061fe1c7430a5201eef3fa50f9d00eac78810)
 
 * 사전확률과 우도확률을 알 때 사후확률을 계산하는 방법.
-* P(A|B): 조건부 확률.
+* P(A|B)를 알고 있을 때, 관계가 정반대인 P(B|A)를 계산하기 위한 방법
+* Bayes Theorem의 통시적 해석
+  * 데이터 D의 관점에서 보았을 때 가설 H의 확률을 수정해준다. 새로운 데이터가 들어올 때마가 가설에 대한 확률이 달라진다.
+  * P(A|B): 사후 확률. 데이터를 확인한 이후 가설의 확률
+  * P(A): 사전 확률. 데이터를 보기 전 가설의 확률
+  * P(B|A): likelihood. 데이터가 가설에 포함될 확률
+  * P(B): 한정 상수. 어떤 가설에든 포함되는 데이터의 비율.
+
+
+reference
+
+* https://johngrib.github.io/wiki/Bayes-theorem/
+* https://m.blog.naver.com/PostView.nhn?blogId=mykepzzang&logNo=220834940797
