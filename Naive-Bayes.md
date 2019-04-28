@@ -53,7 +53,10 @@ reference
     * P(A): 1%. 전체 인구의 1%가 X 병에 걸렸다.
     * P(B): 검사에서 양성이 나올 확률. P(A) X P(B|A) + P(~A) X P(B|~A) --> X라는 병에 걸렸으면서 검사에서 양성이 나올 확률 + X라는 에 안 걸렸으면서 검사에서 양성이 나올 확률.
     * P(B|A): 99%. 검사 결과의 신뢰도는 99%이다.
-  * P(A|B) = P(B|A)P(A)/P(B) = 0.99*0.01/(0.99*0.01+0.01*0.99) = 0.5
+  * P(A|B)<br />
+= P(B|A)P(A)/P(B)<br />
+= 0.99 X  0.01/(0.99 X 0.01 + 0.01 X 0.99)<br />
+= 0.5
 
 reference
 
@@ -78,3 +81,4 @@ reference
 
 ![image](https://user-images.githubusercontent.com/22881216/56864403-d6ec5b80-69fc-11e9-91fb-9df669b938b9.png)
 
+### Language Model
