@@ -265,6 +265,9 @@ GoogLeNet에서도 inception모듈을 **9개 사용**하기 때문에 개념적�
 
 ### d. 구글의 inception
 
+<img width="508" alt="스크린샷 2019-04-28 오후 10 05 58" src="https://user-images.githubusercontent.com/13168096/56864803-d6a28f00-6a01-11e9-8aa7-a70133494548.png">
+<img width="499" alt="스크린샷 2019-04-28 오후 10 06 07" src="https://user-images.githubusercontent.com/13168096/56864804-d73b2580-6a01-11e9-898e-1a8befa12238.png">
+
 - 원래 버젼
   - 1\*1, 3\*3, 5\*5 conv, 3\*3 max pooling 
     - 3\*3, 5\*5는 많은 연산 필요
@@ -277,6 +280,8 @@ GoogLeNet에서도 inception모듈을 **9개 사용**하기 때문에 개념적�
 - 이 inception을 통해 NIN구조를 갖는 deep CNN구현이 가능해졌다
 
 ## 3) GoogLeNet
+
+<img width="642" alt="스크린샷 2019-04-28 오후 10 08 00" src="https://user-images.githubusercontent.com/13168096/56864824-18cbd080-6a02-11e9-8365-c33c40878048.png">
 
 ### a. 구조
 
@@ -292,23 +297,25 @@ GoogLeNet에서도 inception모듈을 **9개 사용**하기 때문에 개념적�
 - 녹색 : 기타 function
 - 위의 숫자 : 각 단계에서 얻는 feature map의 수
 
-표
+<img width="597" alt="스크린샷 2019-04-28 오후 10 11 21" src="https://user-images.githubusercontent.com/13168096/56864863-9263be80-6a02-11e9-84d4-f45d1164be28.png">
 
 - patch size/stride : kernel 크기, stride
 - output size : 얻는 feature map의 크기 및 개수 n*n*x = x개의 feature map. n*n 필터
 - depth : 연속적 conv layer
-- #1*1 : 1*1 conv. 이걸 수행한 후 얻는 feature map 수
-- #3*3 reduce: 3*3 conv 앞에있는 1*1 conv
-- #3*3: 1*1에 의해 줄어든 feature map에 3*3 적용
-- pool/proj : max pooling, max-pooling뒤의 1*1 conv. 
+- 1\*1 : 1\*1 conv. 이걸 수행한 후 얻는 feature map 수*
+- 3\*3 reduce: 3\*3 conv 앞에있는 1\*1 conv
+- 3\*3: 1\*1에 의해 줄어든 feature map에 3\*3 적용
+- pool/proj : max pooling, max-pooling뒤의 1\*1 conv. 
 - params : 해당 layer에있는 free parameter의 수
 - ops : 연산의 수. feature map의 수와 입출력 feature map의 크기에 비례
 
-3*3 보다 5*5를 통해 얻는 feature-map의 개수가 작은 이유는 5*5가 더 많은 연산량 필요하기 때문
+3\*3 보다 5\*5를 통해 얻는 feature-map의 개수가 작은 이유는 5\*5가 더 많은 연산량 필요하기 때문
 
-인풋 이미지의 크기가 이미 줄어든 상황에서는 3*3에서 얻는게 5*5보다 많기 때문
+인풋 이미지의 크기가 이미 줄어든 상황에서는 3\*3에서 얻는게 5\*5보다 많기 때문
 
 ### b. Auxiliary classifier (엌질리어리~)
+
+<img width="635" alt="스크린샷 2019-04-28 오후 10 10 38" src="https://user-images.githubusercontent.com/13168096/56864858-7a8c3a80-6a02-11e9-9f10-27c64af8baca.png">
 
 deep해지면서 생기는 큰 문제 : vanishing gradient
 
@@ -321,6 +328,8 @@ deep해지면서 생기는 큰 문제 : vanishing gradient
     - 더 깊어질수록 가능성이 커짐
 - 이를 해결하기 위해 Auxiliary classifier 2군데 사용 : vanishing gradient 피함
 
+<img width="647" alt="스크린샷 2019-04-28 오후 10 12 19" src="https://user-images.githubusercontent.com/13168096/56864872-b6270480-6a02-11e9-8e34-3cc659218742.png">
+
 training deeper convolutional networks with deep supervision 논문 참고 (여기선 supervision이라 부름)
 
 - X4에 auxiliary classifier넣고 그 아웃풋으로부터 backpropagation결과를 결합
@@ -328,52 +337,55 @@ training deeper convolutional networks with deep supervision 논문 참고 (여�
 - -> 2015년 논문에서 이게 regularizer와 같은 역할
 - 이게 batch-normalization되거나 dropout있으면 더 좋은 결과나온다는게 후에 나옴
 
-학습할 때만 Auxiliary classifier넣고, 학습 후 DNN쓸 때는 제거!
+학습할 때만 Auxiliary classifier넣고, 학습 후 DNN쓸 때는 제거한다
 
 ### c. 인수분해 (factorizing)
 
-5*5 conv는 2단의 3*3conv로 구현 가능
+<img width="626" alt="스크린샷 2019-04-28 오후 10 14 55" src="https://user-images.githubusercontent.com/13168096/56864913-1027ca00-6a03-11e9-9ea5-ec06c502a915.png">
 
-free parameter 수 : 25 -> 9+9=18 : 절감
+5\*5 conv는 2단의 3\*3conv로 구현 가능하다. free parameter 수는 25에서 (9+9)18로 절감된다. 이와같이 대칭을 이용하지 않고 row / column 방향으로 인수분해도 가능하다. 즉, 3\*3 -> 1\*3 / 3\*1로 분해하는 것.
 
-이와같이 대칭을 이용하지 않고 row / column 방향으로 인수분해도 가능
+n\*n -> 1\*n / n\*1 로 바꿀 수 있으며 n이 커질수록 파라미터 절감 커진다
 
-즉, 3*3 -> 1*3 / 3*1로 분해
-
-n*n -> 1*n / n*1 로 바꿀 수 있으며 n이 커질수록 파라미터 절감 커진다
-
-그림에서 n=3이면 인셉셜 모듈과 동일
+그림에서 n=3이면 인셉셜 모듈과 동일해진다.
 
 한마디로
 
 - auxiliary classifier의 역할
 - 큰 filter갖는 conv kernel을 인수분해해서 작은 크기를 갖는 conv로 대체하면 free parameter의 개수가 줄면서 연산량 절감을 가져옴
-- 큰 필터를 균일한 크기의 3*3로 표현하는건 VGG의 핵심 아이디어
+- 큰 필터를 균일한 크기의 3\*3로 표현하는건 VGG의 핵심 아이디어
 
 # 3. VGGNet
 
-2014 ILSVRC에서 GoogLeNet과 근소한 차이로 2위를 차지한 옥스포드의 VGGNet
+<img width="508" alt="스크린샷 2019-04-28 오후 10 18 22" src="https://user-images.githubusercontent.com/13168096/56864965-8d533f00-6a03-11e9-8e53-4ed3239da9a0.png">
 
-구조적으로는 GoogLeNet보다 훨씬 간단한 구조를 가지고 있어 이해가 쉽고 변형해보기도 쉬워 더 많이 사용
+* 2014 ILSVRC에서 GoogLeNet과 근소한 차이로 2위를 차지한 옥스포드의 VGGNet
 
-실제로 inceptionV2, V3에서도 VGGNet꺼 일부 사용 중
+* 구조적으로는 GoogLeNet보다 훨씬 간단한 구조를 가지고 있어 이해가 쉽고 변형해보기도 쉬워 더 많이 사용
+
+* 실제로 inceptionV2, V3에서도 VGGNet꺼 일부 사용 중
 
 ## 1) 구조
 
-AlexNet과 매우 유사
+AlexNet과 매우 유사하다.
 
 ### a. 층 보기
 
+<img width="583" alt="스크린샷 2019-04-28 오후 10 21 37" src="https://user-images.githubusercontent.com/13168096/56865008-ffc41f00-6a03-11e9-9290-83ca552e37f5.png">
+
 CNN은 보통 conv다음 pooling이 오는데 여기서는 3*3인 필터를 여러개 쌓는 구조 선택
 
-- 3*3 2개 : 5*5 conv
-- 3*3 3개 : 7*7 conv
+- 3\*3 2개 : 5\*5 conv
+- 3\*3 3개 : 7\*7 conv
 - 이렇게 함으로 인해 파라미터 수 줄고 학습 속도가 빨라짐
   - 레이어 수도 많아지므로 -> 여러번 비선형 처리를 하므로 non-linearity가 증가. 더 좋은 feature추출 가능
-  - 채널 개수 C일 때, 7*7 : 7^2*C^2 // 3*3 3번 : 3*(3^2*C^2)
+  - 채널 개수 C일 때, 7\*7 : 7^2*C^2 // 3\*3 3번 : 3*(3^2*C^2)
+  - <img width="512" alt="스크린샷 2019-04-28 오후 10 22 27" src="https://user-images.githubusercontent.com/13168096/56865018-208c7480-6a04-11e9-9e39-a11152e9cfa7.png">
 - 실제로도 이렇게하는게 더 빠르다 (top-1 error에서 7%정도 상승)
 
 ### b. 표
+
+<img width="440" alt="스크린샷 2019-04-28 오후 10 23 08" src="https://user-images.githubusercontent.com/13168096/56865024-369a3500-6a04-11e9-8c39-88c995aeaac1.png">
 
 레이어 수에 따라 이름이 붙는다
 
@@ -395,10 +407,10 @@ ILSVRC2012에서는 16레이어 이상은 별 도움 안되었다
 ## 2) 특징
 
 - 작은 필터 크기의 conv연산 (3*3)
-  - AlexNet은 11*11 GoogLeNet은 7*7
+  - AlexNet은 11\*11 GoogLeNet은 7\*7
 - A-LRN에서는 LRN을 사용하고 이지만, 다른 모델에서는 사용 
   - 별 효과가 없다고 판단
-- 1*1이 없는건 아님
+- 1\*1이 없는건 아님
   - GoogLeNet이나 NIN처럼 차원 줄이기보다는 ReLU로 non-linearity확보 위함
 - 11레이어를 먼저 학습 후 그 결과를 더 깊은 레이어의 파라미터 초기화에 이용 후 학습 (보충필요)
   - GoogLeNet에서는 auxiliary classifier로 해결
@@ -412,12 +424,6 @@ ILSVRC2012에서는 16레이어 이상은 별 도움 안되었다
 ## 3) 의의
 
 3*3 kernel사용했음에도 불구하고 좋은 성과
-
-## 4) 기타
-
-training할 때, test할 때 데이터를 어떻게 준비했는지는 생략
-
-이미지넷일 경우 vgg16, vgg19비슷
 
 # 4. ResNet
 
@@ -508,11 +514,11 @@ short connection, identity mapping
     - plain18, resnet18에서 보면 비슷해보이지만 resnet이 더 빨리 수렴
   - ResNet이 plain보다 더 수렴 속도가 빨랐다 (더 좋은 결과, 더 빠른 결과)
 - 하지만 50, 101, 152layer에서는 구조 조금 더 바꾼다
-  - 3*3 -> 1*1, 3*3, 1*1 : 병목처럼.
+  - 3\*3 -> 1\*1, 3\*3, 1\*1 : 병목처럼.
     - 차원을 줄였다가 다시 shortcur connection위해 원복
   - 연산시간을 줄이기 위해
   - 1*1 쓰는건 dimension줄이기 위해
-  - 3*3 후 다시 1*1은 dimension을 확대(??)시키기 위한 결과
+  - 3\*3 후 다시 1\*1은 dimension을 확대(??)시키기 위한 결과
 
 ### b. 결과
 
