@@ -67,39 +67,32 @@
 > - 224를 넣으면 55가 나올 수가 없고 227을 넣어야 55로 떨어짐
 >
 > - caffe에 기본 제공돼있는 AlexNet 모델의 경우 입력값 227
+>
+> <증명>
+>
+> - if 가로 224\*224\*3
+> - 커널 11\*11\*3
+> - stride 4
+>
+> 1 필터 : 1 ~ 11
+>
+> 2 필터 : 5 ~ 15
+>
+> 3 필터 : 9 ~ 19
+>
+> ..
+>
+> n 필터 : 4(N-1) + 1 ~ 4(N-1) + 11
+>
+> if 총 55개의 필터 : 217 ~ 227
 
-1 레이어에만 패딩이 없고 나머지는 있다
 
-if 가로 224\*224\*
-
-*커널 11\*11
-
-stride 4
-
-1 필터 : 1 ~ 11
-
-2 필터 : 5 ~ 15
-
-3 필터 : 9 ~ 19
-
-..
-
-n 필터 : 4(N-1) + 1 ~ 4(N-1) + 11
-
-- 총 55개의 필터
-  - 217 ~ 227
-- 근데 ZFNet이후는 7*7 에다가 stride 4을 사용 (어느 블로그에선 7이라하지만 오타로 보임)
-  - 그럴 경우
-  - 1 ~ 7
-  - 4(N-1)+1 ~ 4(N-1)+7
-  - 마지막 픽셀 좌표 224 (아님ㅎ223)
-  - field 3만큼 작기 때문에 영상 크기도 224
 
 ### d. conv1
 
     이것말고 이전에 LeNet이라는 것이 있었다
     input 32*32 conv레이어는 모두 5*5kernel. 인풋이 흑백이라 depth 1
-    이게 conv를 거치면서  depth증가하게 됨
+    이게 conv를 거치면서 depth증가하게 됨
 
 - 근데 AlexNet에서는 227\*227\*3 으로 매우 큼
 - conv1에서는 kernel 11\*11\*3 인 큰 reception field  사용
@@ -126,6 +119,8 @@ max pooling!
 
 ### e. conv3
 
+<img width="653" alt="스크린샷 2019-04-28 오후 9 28 40" src="https://user-images.githubusercontent.com/13168096/56864371-9bea2800-69fc-11e9-811a-236344ea871c.png">
+
 GPU1 , GPU2의 결과를 모두 섞음
 
 ## 3) AlexNet의 성능 향상을 위한 고려
@@ -135,11 +130,8 @@ GPU1 , GPU2의 결과를 모두 섞음
 
 ### a. ReLU
 
-AlexNet처럼 망의 크기가 큰 경우는 속도에 치명석 영향
-
-여기서 ReLU사용
-
-sigmoid, tanh쓸 때보다 학습속도 6배
+* AlexNet처럼 망의 크기가 큰 경우는 속도에 치명적 영향을 끼침
+* ReLU를 쓰면 sigmoid, tanh쓸 때보다 학습속도 6배 상승
 
 ### b. overlapped pooling
 
@@ -147,30 +139,32 @@ sigmoid, tanh쓸 때보다 학습속도 6배
 - max pooling : window내의 픽셀 중 최대값
   - average pooling보다 연산량이 더 많다
   - LeNet5에서는 average pooling. AlexNet에서는 max pooling
-  - AlexNet
-    - pooling : stride2, window 3\*3
+
+AlexNet에서는 max pooling 사용
+
+- pooling : stride2, window 3\*3
 
 ### c. Local response normalization
 
-- overfitting 피하기 위해 normalization 수행
-- ReLU를 쓰면 input의 normaization 필요없는게 특징
-- 하지만 output에선 입력에 비례하여 그대로 증가
-- conv1, conv2 output에서는 ReLU사용
-- max pooling 전에는 response normalization
+- overfitting 피하기 위해 normalization 수행한다.
 - 같은 위치에서의 response를 인접한 다른 커널들의 결과와 비교해서 강한 자극만 전달될 수 있게 하는 원리
-- 여기선 LRN이 필요하다고 주장하지만, 2년후 vgg에서는 LRN은 필요없다해서 거의 사용 안함
+- ReLU를 쓰면 input의 normaization 필요없는게 특징이다.
+- conv1, conv2 output에서는 ReLU사용
+- max pooling 전에 response normalization을 사용한다
+
+AlexNet에서는 LRN이 필요하다고 주장하지만, 2년후 vgg에서는 LRN은 필요없다해서 거의 사용하지 않는다.
 
 ### d. overfitting 해결 - data augmentation
 
-- 데이터 양 늘리기
+- overfitting을 해결하기 위해서는 데이터 양을 늘리는 방법이 있다.
 - 작은 연산으로 학습 데이터 늘리는 2가지 방법
-- GPU가 이전 이미지를 학습 하는 중에, CPU에서는 이미지를 늘려 디스크에 저장 X
-  - ILSVRC 인풋은 256\*256 -> 224\*224(??? 227 아니고?)
-  - 그렇게 1장의 학습 영상에서부터 2048개의 영상 얻음
-  - test시에는 5개의 224\*224(!!!!!), 수평 반전 가지고 10개로부터 softmax
-- 각 학습 영상으로부터 RGB채널의 값을 변화
-  - PCA라는 분석을 했다. 평균 0, 표준편차 0.1갖는 랜덤변수 곱해서 원래 픽셀값에 더해주는 방식
-  - 다양한 영상 얻는다
+  - GPU가 이전 이미지를 학습 하는 중에, CPU에서는 이미지를 늘려 디스크에 저장 X
+    - ILSVRC 인풋은 256\*256 -> 227\*227
+    - 그렇게 1장의 학습 영상에서부터 2048개의 영상 얻음
+    - test시에는 5개의 227\*227, 수평 반전 가지고 10개로부터 softmax
+  - 각 학습 영상으로부터 RGB채널의 값을 변화
+    - PCA라는 분석을 했다. 평균 0, 표준편차 0.1갖는 랜덤변수 곱해서 원래 픽셀값에 더해주는 방식
+    - 다양한 영상 얻는다
 
 ### e. overfitting 해결 - dropout
 
@@ -178,37 +172,26 @@ sigmoid, tanh쓸 때보다 학습속도 6배
 
 ## 4) 영향
 
+<img width="559" alt="스크린샷 2019-04-28 오후 9 54 58" src="https://user-images.githubusercontent.com/13168096/56864675-4b74c980-6a00-11e9-9a02-7797a9b3631c.png">
+
 AlexNet으로 인해 연구자들은 GPU로 관심 돌림
 
 2012년에는 AlexNet설계자만 GPU사용. 2013, 2014에는 대부분 GPU사용 (표 참고)
 
 - GPU왜 필요? 연산량 때문
-  - CPU 14일 -> GPU 1일
-  - CPU 3개월 -> GPU 일주일
-
-    ZFNet
-    생략쓰바갈쓰...일단........
-
-    - 빨리빨리..
-    - CNN의 구조 결정하는 가장 적합한 하이퍼파라미터 설정을 찾는건 어려운 일
-    - AlexNet 같은 경우 2개의 GPU로 학습하는 데 일주일 이상 소요
-    - 이를 해결하기 위해 Visualizing기법으로 해결
-    - 즉, ZFNet은 CNN구조를 가리키는 것이 아닌, CNN을 더 잘 이해할 수 있게 하는 기법
-
-    1) visualizing
-
-    - CNN의 중간 layer에서 feature의 activity가 어떻게 동작하는지를 알아야 한다
-    - 이 activity를 이미지 공간에 mapping시키는 기법
+  - CPU 14일 -> GPU 1일 / CPU 3개월 -> GPU 일주일
 
 # 2. GoogLeNet(2014)
 
-- 2014 ILSVRC는 구글의 GoogLeNet이 우승. 근소하게 옥스퍼드의 VGGNet이 2위
+- 2014 ILSVRC에서 구글의 GoogLeNet이 우승. 근소하게 옥스퍼드의 VGGNet이 2위
 - 2014부터 CNN구조에 큰 변화
-- 이전에는 10layer 깊이. 2014부터는 deep해졌다
+  - 이전에는 10layer 깊이. 2014부터는 deep해졌다
 - GoogLeNet, VGGNet은 AlexNet에서부터 변화를 모색. 
   - CNN을통한 학습이 더 커짐
 
 ## 1) deeper
+
+<img width="502" alt="스크린샷 2019-04-28 오후 9 58 09" src="https://user-images.githubusercontent.com/13168096/56864725-ba522280-6a00-11e9-9576-7a6b5c04e30a.png">
 
 ### a. deep
 
@@ -244,14 +227,9 @@ CNN의 성능을 향상시키는 가장 직관적인 방법 : 망의 크기를 �
 
 ## 2) Inception 개요
 
-- 힘들어ㅓㅓㅓㅓㅓㅓㅓ
-- 그 인셉션 맞음
-- 인셉션 영화(2010)
-
 ### a. 개략
 
-- 1*1 conv를 사용하여 차원을 줄이고 : reduce dimension
-  - -> 망이 깊어졌을 때 연산량이 늘어나는 문제 해결
+- 1*1 conv를 사용하여 차원을 줄이고 (reduce dimension) 망이 깊어졌을 때 연산량이 늘어나는 문제 해결
 - GoogLeNet의 등장! <- 여기에 inception모듈이라는 것이 들어감
 - 이후 inception이란 이름으로 논문 발표 : inception의 여러 버전 중 하나가 googLeNet
 - AlexNet과의 비교
@@ -277,25 +255,25 @@ CNN의 성능을 향상시키는 가장 직관적인 방법 : 망의 크기를 �
 
 NIN에서는 망을 깊게 하기 위해 mlpconv layer를 여러개 쌓기 때문이며, 네트워크 안에 네트워크가 있다
 
-GoogLeNet에서도 inception모듈을 9개 사용하기 때문에 개념적으로는 NIN과 비슷
+GoogLeNet에서도 inception모듈을 **9개 사용**하기 때문에 개념적으로는 NIN과 비슷
 
-### c. 1*1 convolution (부연설명 필요)
+### c. 1*1 convolution
 
-- 사용 이유 : 차원 줄이기 위해
+- 차원을 줄이기 위한 목적
 - 여러개의 feature map으로부터 비슷한 성질들을 묶어낼 수 있고 -> feature-map의 수를 줄일 수 있다 -> 연산량 줄인다 -> 망을 더 깊게할 여유가 생긴다
 - 논문에서는 1-layer fully-connected neural network라고 하는데 방식이 같기 때문
 
 ### d. 구글의 inception
 
 - 원래 버젼
-  - 1*1, 3*3, 5*5 conv, 3*3 max pooling 
-    - 3*3, 5*5는 많은 연산 필요
+  - 1\*1, 3\*3, 5\*5 conv, 3\*3 max pooling 
+    - 3\*3, 5\*5는 많은 연산 필요
 - 나중 버젼
-  - 3*3, 5*5 앞에 1*1 conv를 아래에 두고 1*1를 통해 차원 줄이면 여러 scale확보하면서도 연산 균형 맞춤
+  - 3\*3, 5\*5 앞에 1\*1 conv를 아래에 두고 1\*1를 통해 차원 줄이면 여러 scale확보하면서도 연산 균형 맞춤
   - GoogLeNet이 22레이어까지 갈 수 있는 것도 이 덕분
 - 이것이 인셉션 모듈
-- 1*1, 3*3, 5*5 (파랑)을 가지고 다양한 scale의 feature를 추출하는게 가능해짐
-- 1*1 conv를 통해 (노랑) 연산량 감소 -> 망 깊이, 넓이 증가 가능!
+- 1\*1, 3\*3, 5\*5 (파랑)을 가지고 다양한 scale의 feature를 추출하는게 가능해짐
+- 1\*1 conv를 통해 (노랑) 연산량 감소 -> 망 깊이, 넓이 증가 가능!
 - 이 inception을 통해 NIN구조를 갖는 deep CNN구현이 가능해졌다
 
 ## 3) GoogLeNet
