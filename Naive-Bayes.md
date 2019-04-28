@@ -81,6 +81,11 @@ reference
 
 ![image](https://user-images.githubusercontent.com/22881216/56864403-d6ec5b80-69fc-11e9-91fb-9df669b938b9.png)
 
+* Naive Bayes Classifier의 한계
+  * 확률을 계산한 결과가 0이 나오는 경우가 너무 빈번하다. 모든 속성에 대한 class likelihood를 곱한다는 특성 때문에, 한 속성이라도 class likelihood가 0이 되면 결과 확률이 무조건 0이 된다.
+    * class likelihood가 0이 되는 것을 방지하기 위해, 분자에 prior probabilty X bias를, 분모에 bias를 더해준다. bias가 클수록 prior probability를 더 신뢰하는 효과가 있다.
+  * 종속성이 매우 높은 데이터가 주어지는 경우, 결과가 바람직하다고 확신할 수 없다. Naive Bayes는 데이터 간에 종속성이 없다고 가정하기 때문이다.
+
 ### Example: Spam filter
 
 * Naive Bayes classifier를 스팸 필터링에 사용해 보자.
@@ -91,3 +96,6 @@ reference
 * P(ham|"급전 대출 상담") = P(ham) * 0.01 * 0.05 * 0.02 = 0.00001 P(ham)
 * P(ham) = P(spam)이라고 가정하면, "급전 대출 상담"이 스팸일 가능성이 더 크다.
   * P("급전 대출 상담")은 spam, ham인 경우 모두 같으므로 생략한다.
+
+### Reference
+* https://arkainoh.blogspot.com/2018/07/nbc.html
