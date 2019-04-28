@@ -59,3 +59,22 @@ reference
 
 * https://johngrib.github.io/wiki/Bayes-theorem/
 * https://m.blog.naver.com/PostView.nhn?blogId=mykepzzang&logNo=220834940797
+
+
+## Naive Bayes Classifier
+
+* Bayes Theorem에서 사건 A와 B가 독립이 아니더라도, 독립이라 가정하고 Bayes Theorem을 이용하여 classification 수행
+  * 스팸 문서 필터링 등 간단한 classification에 자주 사용된다.
+* Naive Bayes는 독립된 n개의 feature가 있을 때, C 사건일 확률을 구하는 확률 모델로 볼 수 있다.
+![image](https://user-images.githubusercontent.com/22881216/56864200-a3a8cd00-69fa-11e9-8323-0fe3bdcea946.png)
+* Bayes Theorem을 이용하여 위 식은 아래와 같이 줄일 수 있다.
+
+![image](https://user-images.githubusercontent.com/22881216/56864326-2aaa7500-69fc-11e9-9e42-d24f1b11dd82.png)
+![image](https://user-images.githubusercontent.com/22881216/56864330-31d18300-69fc-11e9-8720-2392f136bafe.png)
+* posterior: 특정 개체 x가 특정 그룹 c에 속할 확률값
+* prior: 특정 그룹 c가 발현할 확률(Class Prior PRobability) 
+* likelihood: 특정 그룹 c에 대하여, 특정 개체 x가 거기에 속할 조건부 확률이자 likelihood. (셀 수 있는 사건에 대해선 probability distribution function과 likelihood가 동일)
+* evidence: 특정 개체가 발생할 확률, predictor prior probability. 모든 그룹에 대해 동일하기 때문에 classification 할 때는 무시하기도 함.
+
+![image](https://user-images.githubusercontent.com/22881216/56864403-d6ec5b80-69fc-11e9-91fb-9df669b938b9.png)
+
