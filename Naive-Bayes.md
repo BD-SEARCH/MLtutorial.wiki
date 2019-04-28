@@ -81,4 +81,13 @@ reference
 
 ![image](https://user-images.githubusercontent.com/22881216/56864403-d6ec5b80-69fc-11e9-91fb-9df669b938b9.png)
 
-### Language Model
+### Example: Spam filter
+
+* Naive Bayes classifier를 스팸 필터링에 사용해 보자.
+* 예시 문장: "급전 대출 상담"
+  * P(급전|스팸) = 0.1, P(대출|스팸) = 0.2, P(상담|스팸) = 0.1
+  * P(급전|HAM) = 0.01, P(대출|ham) = 0.05, P(상담|ham) = 0.2
+* P(스팸|"급전 대출 상담") = P(스팸)P(급전|스팸)P(대출|스팸)P(상담|스팸) = P(스팸) * 0.1 * 0.2 * 0.1 = 0.002 P(스팸)
+* P(ham|"급전 대출 상담") = P(ham) * 0.01 * 0.05 * 0.02 = 0.00001 P(ham)
+* P(ham) = P(spam)이라고 가정하면, "급전 대출 상담"이 스팸일 가능성이 더 크다.
+  * P("급전 대출 상담")은 spam, ham인 경우 모두 같으므로 생략한다.
