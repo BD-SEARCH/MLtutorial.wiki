@@ -6,7 +6,7 @@
 
 ![image](https://user-images.githubusercontent.com/13168096/59564245-50104280-907f-11e9-8da2-bd4ca322916f.png)
 - 가중치와 편향
-    - `y = 0 (if b + w_1*x_1 + w_2*x_2 <= 0), 1 (if b + w_1*x_1 + w_2*x_2 >  1)`
+![image](https://user-images.githubusercontent.com/22881216/59564700-f448b800-9084-11e9-925f-667cc0766962.png)
     - 가중치: `w_1, w_2, ...`
         - 각 입력 신호가 결과에 주는 영향력(중요도)를 조절하는 매개변수
     - 편향: `b (-θ)`
@@ -14,8 +14,7 @@
 
 ## 단순 논리 회로
 ex) 입력이 두 개인 퍼셉트론으로 단순 논리 회로 구하기
-
-`y = 0 (if b + w_1*x_1 + w_2*x_2 <= 0), 1 (if b + w_1*x_1 + w_2*x_2 > 0)`
+![image](https://user-images.githubusercontent.com/22881216/59564689-b51a6700-9084-11e9-8c89-52a4c7a38f71.png)
   - AND: `(w_1, x_1, θ) == (0.5, 0.5, 0.7)`
   - OR: `(w_1, x_1, θ) == (0.5, 0.5, 0.3)`
   - NAND: `(w_1, x_1, θ) == (-0.5, -0.5, -0.7)`
