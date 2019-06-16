@@ -11,4 +11,16 @@
 
 * K-nearest neighbor classification
 
-새로운 데이터가 들어오면 **트레이닝 된 데이터에서** 가장 비슷한 것을 찾아 그것의 레이블을 중용해서 분류하는 것
+- 새로운 데이터가 주어지면, **트레이닝 된 데이터 중에서** 가장 가까운 k개의 이웃의 정보로 새로운 데이터를 예측하는 방법.
+- Lazy Model, Instance-based Learning: 모델을 별도로 학습하지 않고, 새로운 데이터와 기존 데이터의 거리를 재서 이웃을 뽑는다. (반대되는 개념: Model-based Learning)
+    - 분류: 가장 가까운 k개의 데이터 중, 가장 비중이 큰 label을 따라간다. 
+    - 회귀: 가장 가까운 k개의 데이터 값의 평균값이 예측값.
+
+하이퍼파라미터 (hyper-parameter)
+- k: 탐색할 이웃 수
+    - 너무 작으면 지역적 특성을 과하게 반영(overfitting), 너무 크면 모델이 과하게 단순해짐(underfitting).
+    - 데이터의 특성에 따라 적절하게 조절해야 함.
+- 거리 측정 방법: Euclidean Distance, Manhattan Distance, ...
+
+reference
+- https://ratsgo.github.io/machine%20learning/2017/04/17/KNN/
