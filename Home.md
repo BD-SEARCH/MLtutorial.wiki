@@ -17,10 +17,9 @@
 * [[Naive Bayes]]
 * [[Language Model]]
 
-## 인공신경망
+## [[인공신경망]]
 
 * [[Perceptron]]
-* [[Neural Network]]
 * [[Backpropagation]]
 * [[Activation Function]]
 
