@@ -33,6 +33,22 @@
 
 * precision과 recall에 대한 평균에 가중치를 주는 것
 
+### a. Macro & micro average
+
+![image](https://user-images.githubusercontent.com/13168096/61343222-f5d5ed80-a887-11e9-92f5-8962c1a80d58.png)
+
+* macro average
+  * 클래스 별 f1 score에 가중치를 주지 않는다.
+  * 클래스의 크기에 상관 없이 모든 클래스를 같은 비중으로 다룬다
+  * ![image](https://user-images.githubusercontent.com/13168096/61343230-fbcbce80-a887-11e9-8c5d-0b874f0ddc51.png)
+    * (학교의 각 반 성적)
+* micro average
+  * 모든 클래스의 FP, FN, TP, TN의 총 수를 센 후 precision, recall, f1 score를 수치로 계산
+  * 전체적인 성능을 나타낸다
+  * ![image](https://user-images.githubusercontent.com/13168096/61343236-01c1af80-a888-11e9-99b6-e597ad76da9e.png)
+    * (전체 학생들의 성적)
+* 각 샘플을 똑같이 간주한다면 micro average, 각 클래스를 동일한 비중으로 고려하면 macro average 사
+
 ## 03. Edit distance
 
 * 두 문자열의 유사도를 판단
