@@ -138,4 +138,4 @@ encoder과 decoder는 여러개를 사용해서 다중으로 연산한다
 
 # reference
 
-- [youtube 10min deep learning](https://www.youtube.com/watch?v=3dFNjYQagZc&t=305s)
+- [youtube : 10min deep learning](https://www.youtube.com/watch?v=3dFNjYQagZc&t=305s)
