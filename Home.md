@@ -80,6 +80,7 @@
 ## Layer
 
 * [[Attention Network]]
+* [[Transformer]]
 * [[Self-Organized Map]]
 
 ## Network
