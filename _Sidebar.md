@@ -51,6 +51,7 @@
 ## 기법
 ### Layer
 * [[Attention Network]]
+* [[Transformer]]
 * [[Self-Organized Map]]
 ### Network
 * [[One-Shot Learning]]
