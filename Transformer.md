@@ -135,3 +135,7 @@ encoder과 decoder는 여러개를 사용해서 다중으로 연산한다
 - ResNet에 적용된 기법
 - 원래의 x와 layer를 거친 f(x)를 더함
 - gradient vanishing 문제 해결 (레이어를 더 깊게 쌓을 수 있게 함)
+
+# reference
+
+- [youtube 10min deep learning](https://www.youtube.com/watch?v=3dFNjYQagZc&t=305s)
