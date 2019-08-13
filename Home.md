@@ -79,6 +79,7 @@
 
 ## Layer
 
+* [[Fine tuning]]
 * [[Attention Network]]
 * [[Transformer]]
 * [[Self-Organized Map]]
