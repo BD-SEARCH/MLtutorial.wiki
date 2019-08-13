@@ -50,6 +50,7 @@
 * [[게임에서의 강화학습]]
 ## 기법
 ### Layer
+* [[Fine tuning]]
 * [[Attention Network]]
 * [[Transformer]]
 * [[Self-Organized Map]]
