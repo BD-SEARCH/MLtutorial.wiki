@@ -93,6 +93,30 @@ AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sp
 
 ### 06. VAE : Variational AutoEncoder
 
+#### VAE?
+
+* 2014년 D.Kingma, M.Wlling이 [Auto-Encoding Variational Bayes](https://arxiv.org/pdf/1312.6114v10.pdf)에서 제안한 AutoEncoder의 한 종류.
+* 다른 AutoEncoder과의 차이점
+  * probabilistic AutoEncoder이다 : training이 끝난 후에도 output이 부분적으로 우연에 의해 결정된다.
+  * Generative AutoEncoder이다 : 학습 데이터셋에서 샘플링 된 것과 같은 새로운 샘플을 생성할 수 있다.
+
+#### VAE의 구조
+
+![image](https://user-images.githubusercontent.com/13168096/64005974-537a7c80-cb4c-11e9-963f-0e17660de101.png)
+
+* VAE의 coding layer의 차별성
+  * 주어진 input에 의해 바로 coding을 만드는 것이 아니다.
+  * Encoder : 평균 코딩 ![image](https://user-images.githubusercontent.com/13168096/64006295-00ed9000-cb4d-11e9-86af-937bd2f93f8f.png)와 표준편차 코딩 ![image](https://user-images.githubusercontent.com/13168096/64006326-12369c80-cb4d-11e9-80ca-52af98cf9bd4.png)을 만듦
+  * 실제 코딩은 평균이 ![image](https://user-images.githubusercontent.com/13168096/64006295-00ed9000-cb4d-11e9-86af-937bd2f93f8f.png), 표준편차가 ![image](https://user-images.githubusercontent.com/13168096/64006326-12369c80-cb4d-11e9-80ca-52af98cf9bd4.png)인 가우시안 분포에서 랜덤하게 샘플링됨
+  * 이렇게 샘플링 된 코딩을 Decoder가 원본 입력으로 재구성하게 됨
+  * VAE는 마치 가우시안 분포에서 샘플링된 것처럼 보이는 코딩을 만드는 경향이 있다. 
+    * 학습하는 동안 손실함수가 코딩을 가우시안 샘플들의 집합처럼 보이는 형태를 가진 coding space/latent space로 이동시키기 때문
+  * 그러므로, VAE는 학습이 끝난 후 새로운 샘플을 가우시안 분포로부터 랜덤한 코딩을 샘플링 해 디코딩 해서 생성할 수 있다.
+* VAE의 손실함수
+  * Reconstruction loss : AutoEncoder가 입력을 재구성하도록 만드는 일반적인 손실함수.
+  * Latent loss : 가우시안 분포에서 샘플링된 것 같은 코딩을 가지도록 오토인코더를 제어.
+
+
 # Reference
 
 EXCELSIOR-JH의 블로그 : [link](https://excelsior-cjh.tistory.com/187)
