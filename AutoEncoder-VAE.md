@@ -45,25 +45,53 @@ AutoEncoder가 N개의 층을 가지고 있고 ![image](https://user-images.gith
 > 단계2. 두 번째 AutoEncoder가 첫 번째 hidden layer(Hidden1)의 출력을 재구성하도록 학습
 > 단계3. 단계 1-2의 AutoEncoder를 합쳐 최종적으로 하나의 Stacked-AutoEncoder를 구현
 
-### Stacked AutoEncoder를 이용한 비지도 사전 학습
+### 03. Stacked AutoEncoder를 이용한 비지도 사전 학습
 
 ![image](https://user-images.githubusercontent.com/13168096/63751804-051a7300-c8eb-11e9-9a7d-5f4c6ac54397.png)
 
 대부분이 label되지 않은 dataset이 있을 때, 전체 데이터를 사용해 Stacked-AutoEncoder를 학습시킨다. 그 후 AutoEncoder의 하위 layer를 재사용해 classification과 같은 문제를 해결하기 위한 신경망을 만들고 label된 데이터를 사용해 학습시킬 수 있다.
 
 
-### Denosing AutoEncoder
+### 04. Denosing AutoEncoder
 
 ![image](https://user-images.githubusercontent.com/13168096/63751840-182d4300-c8eb-11e9-9209-700dfa9fe1d8.png)
 
 AutoEncoder가 의미있는 feature를 학습하도록 제약을 주는 다른 방법은 input에 noise를 추가하고 noise가 없는 원본 input을 재구성하도록 학습시키는 것. noise는 input에 Gaussian noise를 추가하거나 dropout처럼 랜덤하게 input node를 꺼서 발생시킨다.
 
 
-### Sparse AutoEncoder
+### 05. Sparse AutoEncoder
+
+AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sparsity)**이 있다.
+* loss function에 적절한 항을 추가하여 AutoEncoder가 가운데 층(coding layer)에서 활성화되는 뉴런 수를 감소시킨다.
+* ex) coding layer에서 평균 5% 뉴런만 활성화되면 AutoEncoder는 5%만의 뉴런을 조합해 input을 재구성 해야하기 때문에 더 유용한 feature를 추출한다.
+* Sparse-AutoEncoder 만들기
+  * training 시 coding layer의 실제 sparse 정도를 측정
+    * 전체 학습 batch에 대해 coding layer의 평균적인 활성화를 계산
+    * 각 뉴런에 대한 평균 활성화 정도를 계산하여 구한다
+    * batch는 너무 작지 않게 설정
+  * 손실 함수에 sparsity loss를 추가하여 뉴런이 크게 활성화 되지 않도록 규제한다
+    * ex) 한 뉴런의 평균 활성화 0.3 / 목표 sparsity 0.1이면 이 뉴런은 **덜** 활성화 되어야 함
+  * Sparse-AutoEncoder에서는 KL-divergense를 사용. sparsity loss를 구한다
+
+#### KLD : KL-Divergense (Kullback-Leibler divergense)
+
+![image](https://user-images.githubusercontent.com/13168096/64005480-7bb5ab80-cb4b-11e9-85af-7e50369f166a.png)
+
+* 두 확률 분포의 차이를 계산하는 데 사용하는 함수.
+* 딥러닝 모델을 만들 때 학습 데이터세스이 분포 P(x)와 모델이 추정한 데이터의 분포 Q(x) 간의 차이를 KLD를 활용해 구할 수 있다.
+
+![image](https://user-images.githubusercontent.com/13168096/64005685-d3541700-cb4b-11e9-9fd5-bb8cbf4a8288.png)
+
+* Sparse-AutoEncoder에서는 coding layer에서 뉴런이 활성화 될 목표 확률 p와 실제 확률 q(학습 batch에 대한 평균 활성화) 사이의 발산을 측정한다.
+
+![image](https://user-images.githubusercontent.com/13168096/64005702-d9e28e80-cb4b-11e9-8192-eb67a91ebbdd.png)
+
+* 이 식을 사용해 coding layer의 각 뉴런에 대해 sparsity loss를 구하고 이 loss를 모두 합한 뒤 sparsity weight hyperparameter를 곱하여 손실 함수의 결과에 더해준다.
+
+![image](https://user-images.githubusercontent.com/13168096/64005712-dfd86f80-cb4b-11e9-88f1-8eb683ec2316.png)
 
 
-
-
+### 06. VAE : Variational AutoEncoder
 
 # Reference
 
