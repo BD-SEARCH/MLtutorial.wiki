@@ -31,19 +31,21 @@
 상류에서 들어온 값에다가 미분값을 곱한 값을 하류로 보낸다.
 
 - Relu
+  - ![image](https://user-images.githubusercontent.com/22881216/61182762-d154f800-a672-11e9-8cce-1c3ee0438403.png)
   - ![image](https://user-images.githubusercontent.com/13168096/64485415-9a0e5c00-d25b-11e9-87c5-80c17d5bc279.png)
-  - y = x ( x > 0), 0 (x <= 0)
   - 미분값: 1 ( x > 0), 0 ( x <= 0)
   - 즉, 순전파 때의 입력인 x가 0보다 크면 상류의 값을 그대로 하류로 흘린다. 그러나 x가 0 이하이면 역전파 때는 하류로 신호를 보내지 않는다.
 
 - Sigmoid
+  - ![image](https://user-images.githubusercontent.com/22881216/61182688-cf3e6980-a671-11e9-98b9-2f228ea79186.png)
   - ![image](https://user-images.githubusercontent.com/13168096/64485415-9a0e5c00-d25b-11e9-87c5-80c17d5bc279.png)
-  - y = 1 / (1 + exp(-x))
   - 미분값: (1 / (1 + exp(-x))^2) * exp(-x) = y(1-y)
   - 따라서 순전파의 값 y만을 이용해, 순전파 값에 y(1-y)를 곱해서 하류로 신호를 보낸다.
 
 
 ### 2) Affine 계층
+
+![image](https://user-images.githubusercontent.com/22881216/61182688-cf3e6980-a671-11e9-98b9-2f228ea79186.png)
 
 신경망의 순전파 때 수행하는 행렬의 곱을 affine transformation(어파인 변환)이라고 한다. 
 
@@ -59,8 +61,8 @@ X, W, B 행렬 중에서 W, B는 내부에서 사용하는 파라미터이다. X
 
 - softmax layer를 통과한 뒤 cross-entropy-error를 계산하는 계층이다.
 - 역전파 값은 `(모델 출력값) - (label 값)`이다. 
-    - 따라서 모델 출력과 label이 일치하면 1, 완전 불일치하면 0이다. 불일치하는 정도가 클수록 역전파 값의 절대값이 커져 더 많은 정도로 학습을 수행하게 된다.
-    - cross entropy를 이용했기 때문에 역전파 값이 위와 같이 간단하게 나오게 된다. 마찬가지로 항등 함수와 MSE loss를 이용해도 이와 같은 값이 나오게 된다.
+  - 따라서 모델 출력과 label이 일치하면 1, 완전 불일치하면 0이다. 불일치하는 정도가 클수록 역전파 값의 절대값이 커져 더 많은 정도로 학습을 수행하게 된다.
+  - cross entropy를 이용했기 때문에 역전파 값이 위와 같이 간단하게 나오게 된다. 마찬가지로 항등 함수와 MSE loss를 이용해도 이와 같은 값이 나오게 된다.
 
 ## 03. 구현
 
