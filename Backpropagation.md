@@ -59,6 +59,10 @@ X, W, B 행렬 중에서 W, B는 내부에서 사용하는 파라미터이다. X
 
 ### 3) softmax-with-Loss
 
+![image](https://user-images.githubusercontent.com/22881216/61182688-cf3e6980-a671-11e9-98b9-2f228ea79186.png)
+
+![image](https://user-images.githubusercontent.com/22881216/61182688-cf3e6980-a671-11e9-98b9-2f228ea79186.png)
+
 - softmax layer를 통과한 뒤 cross-entropy-error를 계산하는 계층이다.
 - 역전파 값은 `(모델 출력값) - (label 값)`이다. 
   - 따라서 모델 출력과 label이 일치하면 1, 완전 불일치하면 0이다. 불일치하는 정도가 클수록 역전파 값의 절대값이 커져 더 많은 정도로 학습을 수행하게 된다.
