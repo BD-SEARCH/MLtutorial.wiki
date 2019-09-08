@@ -11,7 +11,7 @@
 * [[최대 우도 추정]]
 ### 간단한 ML
 * [[Naive Bayes]]
-### 인공신경망
+### [[인공신경망]]
 * [[Perceptron]]
 * [[Backpropagation]]
 * [[Activation Function]]
