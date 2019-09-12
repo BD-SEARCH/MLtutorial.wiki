@@ -67,6 +67,8 @@ noise는 **input에 Gaussian noise를 추가하거나** dropout처럼 **랜덤�
 
 ### 05. Sparse AutoEncoder
 
+<img width="480" alt="스크린샷 2019-09-12 오후 10 00 16" src="https://user-images.githubusercontent.com/13168096/64786182-da960e80-d5a8-11e9-83d6-1061a5109066.png">
+
 AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sparsity)** 이 있다.
 * loss function에 적절한 항을 추가하여 AutoEncoder가 가운데 층(coding layer)에서 활성화되는 뉴런 수를 감소시킨다.
   * ex) coding layer에서 평균 5% 뉴런만 활성화되면 AutoEncoder는 5%만의 뉴런을 조합해 input을 재구성 해야하기 때문에 더 유용한 feature를 추출한다.
@@ -78,13 +80,14 @@ AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sp
   * 손실 함수에 sparsity loss를 추가하여 뉴런이 크게 활성화 되지 않도록 규제한다
     * ex) 한 뉴런의 평균 활성화 0.3 / 목표 sparsity 0.1이면 이 뉴런은 **덜** 활성화 되어야 함
   * Sparse-AutoEncoder에서는 KL-divergense를 사용. sparsity loss를 구한다
+* unsupervised learning이다.
 
 #### KLD : KL-Divergense (Kullback-Leibler divergense)
 
 ![image](https://user-images.githubusercontent.com/13168096/64005480-7bb5ab80-cb4b-11e9-85af-7e50369f166a.png)
 
 * 두 확률 분포의 차이를 계산하는 데 사용하는 함수.
-* 딥러닝 모델을 만들 때 학습 데이터세스이 분포 P(x)와 모델이 추정한 데이터의 분포 Q(x) 간의 차이를 KLD를 활용해 구할 수 있다.
+* 딥러닝 모델을 만들 때 학습 데이터셋의 분포 P(x)와 모델이 추정한 데이터의 분포 Q(x) 간의 차이를 KLD를 활용해 구할 수 있다.
 
 ![image](https://user-images.githubusercontent.com/13168096/64005685-d3541700-cb4b-11e9-9fd5-bb8cbf4a8288.png)
 
