@@ -69,6 +69,12 @@ noise는 **input에 Gaussian noise를 추가하거나** dropout처럼 **랜덤�
 
 <img width="480" alt="스크린샷 2019-09-12 오후 10 00 16" src="https://user-images.githubusercontent.com/13168096/64786182-da960e80-d5a8-11e9-83d6-1061a5109066.png">
 
+: sparse coding
+
+<img width="602" alt="스크린샷 2019-09-13 오후 10 17 17" src="https://user-images.githubusercontent.com/13168096/64865486-5610c200-d674-11e9-8f5a-fe0de9d0c146.png">
+
+: sparse autoencoder
+
 AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sparsity)** 이 있다.
 * loss function에 적절한 항을 추가하여 AutoEncoder가 가운데 층(coding layer)에서 활성화되는 뉴런 수를 감소시킨다.
   * ex) coding layer에서 평균 5% 뉴런만 활성화되면 AutoEncoder는 5%만의 뉴런을 조합해 input을 재구성 해야하기 때문에 더 유용한 feature를 추출한다.
@@ -81,6 +87,7 @@ AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sp
     * ex) 한 뉴런의 평균 활성화 0.3 / 목표 sparsity 0.1이면 이 뉴런은 **덜** 활성화 되어야 함
   * Sparse-AutoEncoder에서는 KL-divergense를 사용. sparsity loss를 구한다
 * unsupervised learning이다.
+* sparse coding으로 data compression, 잡음 제거 및 color interpolation 해결 가능
 
 #### KLD : KL-Divergense (Kullback-Leibler divergense)
 
@@ -129,3 +136,4 @@ AutoEncoder가 좋은 특성을 추출하게 하는 방법 중에 **희소성(sp
 # Reference
 
 EXCELSIOR-JH의 블로그 : [link](https://excelsior-cjh.tistory.com/187)
+라온피플의 블로그 : [link](http://blog.naver.com/laonple/)
