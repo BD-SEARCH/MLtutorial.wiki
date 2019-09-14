@@ -5,12 +5,13 @@
 
 ## 01. RNN이란?
 
-![image](https://user-images.githubusercontent.com/13168096/64902427-0ff24780-d6e2-11e9-9cc0-6925f6fff6f9.png)
-
 * Sequence data를 모델링하기 위해 등장
 * 다른 NN과는 다르게 hidden state를 가지고 있음 (기억. 지금까지 입력된 데이터의 요약된 집합)
   * 새로 입력이 들어오면 네트워크는 자신의 hidden state를 수정
   * 입력을 모두 처리하고 난 네트워크의 hidden state는 sequence 전체를 요약하는 정보가 됨
+
+![image](https://user-images.githubusercontent.com/13168096/64902427-0ff24780-d6e2-11e9-9cc0-6925f6fff6f9.png)
+
 * 빨강 : 입력 / 노랑 : hidden state(기억) / 파랑 : 출력
   * 첫번째 입력이 들어오면 첫번째 hidden state가 만들어짊
   * 두번째 입력이 들어오면 첫번째 hidden state를 참고하여 두번째 hidden state가 만들어짊
