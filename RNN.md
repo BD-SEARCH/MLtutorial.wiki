@@ -3,7 +3,7 @@
 
 # RNN(Recurrent Neural Network)
 
-## RNN이란?
+## 01. RNN이란?
 
 ![image](https://user-images.githubusercontent.com/13168096/64902427-0ff24780-d6e2-11e9-9cc0-6925f6fff6f9.png)
 
@@ -26,7 +26,7 @@
 
 : Unfold 형태로 바라본 RNN
 
-## Backpropagation Through Time (BPTT)
+## 02. Backpropagation Through Time (BPTT)
 - RNN은 Backprpagation과는 조금 다르게 학습시켜야 한다.
 - RNN에선 현재 step과 이전 step이 연결되어 있기 때문에 시간을 거슬러 올라가며 backpropagation 진행
 - 사용되는 함수
@@ -48,7 +48,7 @@
   - Bidirectional Recurrent Neural Networks (BRNNs): 데이터를 RNN 모델에 넣을 때 정방향/역방향의 두 방향으로 넣는다.
     - [Bidirectional Recurrent Neural Networks (BRNNs) 소개 – 양방향 Recurrent Neural Networks(RNNs)](http://solarisailab.com/archives/1515)
 
-## RNN의 예시
+## 03. RNN의 예시
 
 <img width="437" alt="2018-10-19 9 48 45" src="https://user-images.githubusercontent.com/13168096/47191773-31d53400-d384-11e8-8d0d-2f1c00015bff.png">
 
@@ -56,20 +56,24 @@
   - 고정 input, 고정 output
   - perceptron. 신경망의 기본적인 구조
   - 순환적인 부분이 없기 때문에 rnn이 아니다.
+
 - one to many
   - 고정 input, 시퀀스 output
   - image captioning : 이미지를 가지고 Sequence of words 생산
   - 이미지 -> 들판 위에 구름이 낀 하늘이 있다.
+
 - many to one
   - 시퀀스 input, 고정 output
   - Sentiment analysis
   - sequence of words -> sentiment
   - 주어진 문장의 감정 상태를 분석한다 (afinn, vader)
+
 - many to many
   - 시퀀스 input, 시퀀스 output
   - Machine Translation
   - sequence of words -> sequence of words
-  - 번역기
+  - 번역기 : encoder to decoder라고도 한다
+
 - many to many
   - 동기화된 시퀀스 input, 시퀀스 output
   - Search term autocomplete
@@ -77,6 +81,8 @@
   - 자동 완성 검색어
   
 RNN은 입력된지 시간이 오래 지난 데이터는 잘 보존하지 못하는 문제가 있다. 이 문제를 해결하기 위해 LSTM이 개발되었다.
+
+# Reference
 
 * [RNN과 LSTM을 이해해보자!](https://ratsgo.github.io/natural%20language%20processing/2017/03/09/rnnlstm/)
 * [BRNN](http://solarisailab.com/archives/1515) : 이후의 정보도 기억하는 BRNN
