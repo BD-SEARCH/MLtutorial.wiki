@@ -41,7 +41,7 @@
 * SGD가 지그재그로 움직이며 최적화되는 문제를 해결한 방법. Gradient Descent를 통해 이동하는 과정에 일종의 관성을 준다. 갱신 경로가 공이 그릇 바닥을 구르듯 움직인다.
 * 현재 Gradient를 통해 이동하는 방향과는 별개로 과거에 이동했던 방식을 기억하면서 그 방향으로 일정 정도만큼 추가적으로 이동하는 방식이다.
 
-![image](https://user-images.githubusercontent.com/22881216/65815928-73c35700-e230-11e9-80a1-9260440ec6c9.png)
+![image](https://user-images.githubusercontent.com/22881216/65816936-8a6fab00-e23c-11e9-86c3-86514affa94e.png)
 
 * Momentum을 이용하면 자주 이동하는 방향에 대해 관성이 생기고 진동을 하더라도 중앙으로 가는 방향으로 힘을 갖고 있기 때문에 상대적으로 SGD에 비해 빠르게 움직일 수 있다. 즉, local minima에서 빠져나올 수 있다.
 
