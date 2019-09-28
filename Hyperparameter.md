@@ -20,6 +20,7 @@ Hyperparameter 튜닝을 위한 데이터 분리
 hyperparameter 최적화를 효율적으로 하기 위한 방법이다.
 
 - [Bayesian Optimization 개요: 딥러닝 모델의 효과적인 hyperparameter 탐색 방법론 (1)](http://research.sualab.com/introduction/practice/2019/02/19/bayesian-optimization-overview-1.html)
+- [Practical Bayesian Optimization of Machine Learning Algorithms (NIPS 2012)](http://sanghyukchun.github.io/99/)
 
 ## Reference
 
