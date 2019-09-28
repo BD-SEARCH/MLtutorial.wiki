@@ -33,8 +33,11 @@ AdaGrad는 학습률 감소 기법을 각각의 매개변수에 맞춤형으로 
 
 ## Optimizer 간의 비교
 
+**최적화 기법에 따른 갱신 경로**
 ![image](https://user-images.githubusercontent.com/22881216/65816095-9ce4e700-e232-11e9-8449-8842d3b564c3.png)
 
+
+**MNIST 데이터셋으로 본 loss 값 변화**
 ![image](https://user-images.githubusercontent.com/22881216/65816110-b4bc6b00-e232-11e9-9520-e3abe7064db1.png)
 
 
