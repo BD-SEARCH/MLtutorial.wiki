@@ -2,7 +2,20 @@
 
 ## 01. Batch Normalization?
 
-Batch Normalization(배치 정규화): 미니배치 단위로 데이터 분포를 정규화하여 각 층의 활성화를 적당히 퍼트리도록 강제하는 방법
+* 배치 정규화. 
+* 미니배치 단위로 데이터 분포를 정규화하여 각 층의 활성화를 적당히 퍼트리도록 강제한다.
+* Covariate Shift를 막기 위한 방법
+
+### Covariate Shift
+
+<img width="661" alt="스크린샷 2019-09-28 오후 10 13 57" src="https://user-images.githubusercontent.com/13168096/65817009-48933480-e23d-11e9-96d0-0b8e89d02c55.png">
+
+* 학습하는 도중에 이전 layer의 파라미터 변화로 인해 현재 layer의 입력 분포가 바뀌는 현상.
+* 이를 줄이기 위해서는
+  * 각 layer로 들어가는 input을 whitening(input을 평균0, 분산1로 하는 것)해준다.
+    * backpropagation과 무관하게 진행되기 때문에 특정 파라미터가 계속 커질 수 있다. 
+  * Batch Normalization을 사용
+    * 별도의 process가 아니라 training 시에 평균, 분산 조정 과정이 같이 조절되므로 whitening과 다르다.
 
 ## 02. 배치 정규화의 장점
 
