@@ -50,5 +50,7 @@
 * 학습 데이터가 편향되어 있는 것은 아닌지 확인한다. 특별한 경우의 데이터를 가지고 일반적인 문제를 해결하는 모델을 만드는 것은 거의 불가능하다.
 
 
+# Reference
+* 밑바닥부터 시작하는 딥러닝 6장
 * [딥러닝 학습 기술들](https://ratsgo.github.io/deep%20learning/2017/04/22/NNtricks/): 딥러닝 학습 기법(역전파)나 활성화 함수 설명
 * [Machine Learning 스터디 Overfitting](https://sanghyukchun.github.io/59/)
