@@ -4,7 +4,7 @@
 
 ### 확률적 겅사 하강법 (SGD)
 
-[역전파하강법(https://github.com/BD-SEARCH/MLtutorial/wiki/Backpropagation)을 이용해 매개변수를 최적화하는 방법.
+[역전파하강법](https://github.com/BD-SEARCH/MLtutorial/wiki/Backpropagation)을 이용해 매개변수를 최적화하는 방법.
 ![image](https://user-images.githubusercontent.com/22881216/65815810-1549a900-e22f-11e9-8e8c-12858a1da515.png)
 
 최적화를 할 때 loss function의 최소값으로 곧장 최적화되지 못하고, 지그재그로 이동하면서 최적화되는 단점이 존재한다.
@@ -34,6 +34,8 @@ AdaGrad는 학습률 감소 기법을 각각의 매개변수에 맞춤형으로 
 ## Optimizer 간의 비교
 
 ![image](https://user-images.githubusercontent.com/22881216/65816095-9ce4e700-e232-11e9-8449-8842d3b564c3.png)
+
+![image](https://user-images.githubusercontent.com/22881216/65816110-b4bc6b00-e232-11e9-9520-e3abe7064db1.png)
 
 
 
