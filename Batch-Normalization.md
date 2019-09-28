@@ -13,3 +13,8 @@ Batch Normalization(배치 정규화): 미니배치 단위로 데이터 분포�
 ![image](https://user-images.githubusercontent.com/22881216/65816530-d1a76d00-e237-11e9-89f8-710e7924fca9.png)
 - γ는 데이터의 확대를, β는 데이터의 이동을 담당한다.
 - 초기값은 γ는 1, β은 0으로 지정한다. 학습하면서 적당한 값으로 조정해 나간다.
+
+
+## Reference
+
+- 밑바닥부터 시작하는 딥러닝 6장
