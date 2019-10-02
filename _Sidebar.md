@@ -31,6 +31,7 @@
 * [[Hyperparameter]]
 * [[Batch Normalization]]
 * [[Dropout]]
+* [[Regularization]]
 ### Embedding
 * [[Text Embedding]]
   * [[Word2Vec]]
