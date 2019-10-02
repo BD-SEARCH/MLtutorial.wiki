@@ -2,6 +2,8 @@
 
 paper: https://arxiv.org/abs/1502.03167
 
+repo: https://github.com/shuuki4/Batch-Normalization
+
 Ioffe, S., & Szegedy, C. (2015). Batch normalization: Accelerating deep network training by reducing internal covariate shift. arXiv preprint arXiv:1502.03167.
 
 
@@ -30,7 +32,9 @@ Ioffe, S., & Szegedy, C. (2015). Batch normalization: Accelerating deep network 
 
 ## 03. 배치 정규화 방법
 
-Batch Normalization은 각 feature별로, 어느 layer의 input에 대하여 수행된다.
+![image](https://user-images.githubusercontent.com/22881216/66042303-0c224a00-e557-11e9-9fd2-bd118a49d15f.png)
+
+input으로 들어온 각각의 feature에 대하여 Batch Normalization을 수행한다.
 
 ![image](https://user-images.githubusercontent.com/22881216/66041292-7b4a6f00-e554-11e9-9c95-6b45341dae9f.png)
 
