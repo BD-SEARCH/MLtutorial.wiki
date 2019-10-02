@@ -15,8 +15,8 @@
 
 * 일반적인 해결책
   * 모델이 학습 데이터에 비해 과하게 복잡해서 발생 가능. 모델을 간단하게 만들어 해결 (Hidden layer 크기 줄이기, Input layer 크기 줄이기 등)
-  * Dropout: 학습을 할 때 일부 뉴런을 끄고 학습.
-  * L1/L2 정규화(L1/L2 regularization)
+  * [[Dropout]]: 학습을 할 때 일부 뉴런을 끄고 학습.
+  * L1/L2 정규화(L1/L2 [[regularization]])
 
 * Test Set Accuracy가 증가하다가 감소하는 경우
   * 학습 데이터가 부족한 경우, 학습 데이터를 늘리는 것이 근본적 해결책
