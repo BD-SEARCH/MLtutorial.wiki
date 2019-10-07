@@ -64,7 +64,6 @@ padding, stride에 따른 출력 크기는 아래와 같다.
 - http://cs231n.github.io/convolutional-networks/ 의 중간쯤에 있는 그림을 참고할 수 있다.
 
 
-
 ## (5) Pooling
 
 ![image](https://user-images.githubusercontent.com/22881216/66307538-a4497600-e93f-11e9-9fac-498079b2e02d.png)
@@ -85,12 +84,14 @@ padding, stride에 따른 출력 크기는 아래와 같다.
 
 Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPooling (사이즈를 줄여가며 더욱 추상화한다)
 
-### (6) FC : Fully Connected
+## 2. CNN layer의 응용
+
+### (1) FC : Fully Connected
 - Convolution과 MaxPooling(생략 가능)을 반복하면 반복할수록 추상적인 특징이 남는다. 
 - 제일 마지막에 추상화가 끝난 데이터를 Fully Connected Layer에 넣어 판단하는 경우가 많다.
 
 
-### (7) One-by-One(1X1) Convolution
+### (2) One-by-One(1X1) Convolution
 
 - Channel 수를 조절하기 위한 Convolution
 - 높은 차원을 낮은 차원으로 축소하는 Dimension Reduction에 사용 가능
@@ -101,20 +102,19 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 - 근처의 데이터는 보지 않고 자기 자신의 데이터만 보기 때문에 패턴 인식에 사용하지는 않음
  
 
-## 구현상 유의점
-
+## 3. 구현상 유의점
 
 ![image](https://user-images.githubusercontent.com/22881216/66308049-08206e80-e941-11e9-9e4f-781795889730.png)
 - [코드 보러가기: CNN 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
 - [코드 보러라기: MNIST 데이터셋으로 학습 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
 - `im2col`(image to column): height, width, stride, pad를 고려하여, 데이터를 1차원으로 전개하는 함수. 여러 데이터가 입력으로 들어오면 2차원으로 전개한다.
     - [코드 보러가기: im2col 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/common/util.py#L39)
-    - 행렬 계산에 고도로 최적화된 라이브러리를 이용해 빠른 연산을 하기 위해 사용하는 방법이다.
-    - Convolution: 필터를 1차원으로 전개해서 계속 곱해나가면 Convolution이 수행된다.
+    - stride나 pad 값에 따라 값이 중복되어 메모리 낭비가 발생할 수 있다. 그러나 행렬 계산에 최적화된 라이브러리를 사용할 수 있게 되므로 연산 속도가 빨라진다.
+    - Convolution: 필터를 1차원으로 전개해서 계속 곱해나가면 Convolution이 수행된다. Convolution을 행렬의 곱셈으로 처리한다.
     - Pooling: pooling의 적용 영역 개수마다 하나씩 최댓값을 추출하면 Max Pooling이 수행된다.
 
 
-## 대표적인 CNN 모델
+## 4. 대표적인 CNN 모델
 
 - [[CNN Model]]
 
@@ -136,12 +136,12 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 
 이후 GoogleNet, VGG, ResNet 등 다양한 방면으로 CNN 모델이 발전하고 있다.
 
-## Example
+## 5. Example
 
 * [CNN 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
 
 
-### 참고 자료
+## 6. 참고 자료
 * [컨볼루셔널 네트워크를 이용한 이미지 인식의 개념](http://bcho.tistory.com/1149)
 * [컨볼루션(Convolution) 이해하기](https://brunch.co.kr/@chris-song/24)
 * [Deconvolution 개념](http://3months.tistory.com/209)
@@ -149,6 +149,6 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 * [딥러닝에서 사용되는 여러 유형의 Convolution 소개](https://zzsza.github.io/data/2018/02/23/introduction-convolution/)
 * [눈으로 보는 CNN](http://cs231n.github.io/convolutional-networks/)
 
-## Reference
+## 7. Reference
 
 - 밑바닥부터 시작하는 딥러닝, 7장
