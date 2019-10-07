@@ -116,9 +116,7 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 
 ## 4.  [[CNN Model]]
 
-## 5. Example
-
-* [CNN 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+## 5. [[CNN 만들기]]
 
 
 ## 6. 참고 자료
