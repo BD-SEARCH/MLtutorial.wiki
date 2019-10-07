@@ -114,6 +114,8 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 
 
 ![image](https://user-images.githubusercontent.com/22881216/66308049-08206e80-e941-11e9-9e4f-781795889730.png)
+- [코드 보러가기: CNN 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
+- `im2col`: height, width, stride, pad를 고려하여, 필터를 1차원으로 전개하여 곱하면 convolution을 수행할 수 있는 형태로 변환해 주는 함수
 - 병렬처리를 용이하게 하기 위해 필터를 적용하는 영역(3차원 데이터. 채널 + 가로 + 세로)를 한 줄로 전개(2차원 데이터. 채널 + 가로/세로)한 뒤 필터를 적용 후 다시 3차원 데이터로 변환한다. (위 그림 참고)
     - 선형대수 라이브러리가 행렬계산에 최적화되어 있기 때문에 `im2col`과 같은 함수를 이용하여 전개하는 것이다.
     - im2col 함수 적용을 위해, (N, H, W, C) shape를 (N, C, H, W) shape로 transpose한다. (numpy의 transpose 함수 사용)
