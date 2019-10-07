@@ -33,7 +33,7 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
 
 ### (2) Padding
 
-![image](https://user-images.githubusercontent.com/22881216/66306871-c3df9f00-e93d-11e9-87ca-a962949ecb51.png)
+![image](https://user-images.githubusercontent.com/22881216/66311547-afa19f00-e949-11e9-973c-f609f78081e2.png)
 
 - 입력 데이터 주위에 0을 채우는 것
 - padding은 주로 출력 크기를 조절하기 위해 사용한다.
