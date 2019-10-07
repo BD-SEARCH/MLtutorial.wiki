@@ -114,27 +114,7 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
     - Pooling: pooling의 적용 영역 개수마다 하나씩 최댓값을 추출하면 Max Pooling이 수행된다.
 
 
-## 4. 대표적인 CNN 모델
-
-- [[CNN Model]]
-
-### LeNet
-
-- 손글씨 글자를 인식하는 네트워크.
-- 최초 모델인 LeNet-1은 1990년에 제안되었다. 28X28 크기의 이미지를 인식하는 등 매우 작은 모델이지만 CNN의 개념을 확립한 최초의 모델이다.
-- 여러 발전을 거쳐 최종적으로 LeNet-5가 1998년에 제안되었다.
-- Convolution layer, Pooling layer를 반복한 뒤 마지막에 Fully-connected layer를 거치면서 결과를 출력
-- Activation function으로 ReLU 대신 sigmoid 사용
-
-### AlexNet
-
-![image](https://user-images.githubusercontent.com/22881216/66310342-e88c4480-e946-11e9-9e0a-f2fe2c9345a6.png)
-[mNeuron](http://vision03.csail.mit.edu/cnn_art/index.html)을 이용해 AlexNet을 시각화한 그림이다.
-
-- Convolution layer, Pooling layer를 반복한다는 점에서 LeNet과 유사한 점이 있다.
-- 단, Activation function으로 ReLU를 사용하고, RLN(Local Response Normalization) 계층을 이용하며, Dropout을 이용한다는 차이점이 있다.
-
-이후 GoogleNet, VGG, ResNet 등 다양한 방면으로 CNN 모델이 발전하고 있다.
+## 4.  [[CNN Model]]
 
 ## 5. Example
 
