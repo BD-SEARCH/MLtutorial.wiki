@@ -22,6 +22,7 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
 
 - 입력 함수의 값이 **특징 함수의 값과 얼마나 일치하는지** 알아내는 함수이다.
 - 이미지/음성에서 특정 패턴을 추출할 때 많이 사용한다.
+- 계층이 얕으면 합성곱 계층은 둥근 모양, 날카로운 모양 등 저수준의 정보가, 계층이 깊으면 추상적인 정보가 추출된다.
 - 필터(filter): 입력 데이터와 동일한 차원을 가진 특징을 가진 값. 커널(kernel)이라고 하기도 한다.
     - 필터의 개수와 크기를 정해 주면 모델이 filter를 자동으로 학습한다.
     - 이미지로 예를 들면 이미지에 있는 특징(뾰족함, 부드러움 등)을 필터를 이용해 추출한다고 볼 수 있다.
@@ -78,28 +79,18 @@ padding, stride에 따른 출력 크기는 아래와 같다.
     - 학습해야 할 매개변수가 없다
     - 채널 수가 변하지 않는다
         - 각 채널별로 독집적으로 계산하기 때문이다.
-    - 입력의 변화에 영향을 적게 받는다
+    - 입력의 변화에 영향을 적게 받는다. (융퉁성 확보)
          - 입력 데이터가 조금 움직여도 Pooling을 수행하면 최댓값 하나만 남기 때문에 데이터의 이동을 Pooling이 흡수할 수 있다.
-
-- 사이즈를 점진적으로 줄이는 MaxPooling
-- n*n(pool)을 최댓값 한 개(max)로 줄인다.
-- 선명한 정보만 남겨서 판단과 학습이 쉬워진다. 노이즈가 줄어들어서 노이즈로 인한 잘못된 판단을 줄인다. 덤으로 융퉁성도 확보한다.
+   - 선명한 정보만 남겨서 판단과 학습이 쉬워진다. 노이즈가 줄어들어서 노이즈로 인한 잘못된 판단을 줄인다.
 
 Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPooling (사이즈를 줄여가며 더욱 추상화한다)
 
-### (4) FC : Fully Connected
+### (6) FC : Fully Connected
 - Convolution과 MaxPooling(생략 가능)을 반복하면 반복할수록 추상적인 특징이 남는다. 
 - 제일 마지막에 추상화가 끝난 데이터를 Fully Connected Layer에 넣어 판단하는 경우가 많다.
 
-### 참고 자료
-* [컨볼루셔널 네트워크를 이용한 이미지 인식의 개념](http://bcho.tistory.com/1149)
-* [컨볼루션(Convolution) 이해하기](https://brunch.co.kr/@chris-song/24)
-* [Deconvolution 개념](http://3months.tistory.com/209)
-* 딥러닝 (CNN) 직관적 이해 - [\(1\)](http://hamait.tistory.com/535), [\(2\)](http://hamait.tistory.com/536)
-* [딥러닝에서 사용되는 여러 유형의 Convolution 소개](https://zzsza.github.io/data/2018/02/23/introduction-convolution/)
-* [눈으로 보는 CNN](http://cs231n.github.io/convolutional-networks/)
 
-## (5) One-by-One(1X1) Convolution
+### (7) One-by-One(1X1) Convolution
 
 - Channel 수를 조절하기 위한 Convolution
 - 높은 차원을 낮은 차원으로 축소하는 Dimension Reduction에 사용 가능
@@ -115,15 +106,42 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 
 ![image](https://user-images.githubusercontent.com/22881216/66308049-08206e80-e941-11e9-9e4f-781795889730.png)
 - [코드 보러가기: CNN 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
-- `im2col`: height, width, stride, pad를 고려하여, 필터를 1차원으로 전개하여 곱하면 convolution을 수행할 수 있는 형태로 변환해 주는 함수
-- 병렬처리를 용이하게 하기 위해 필터를 적용하는 영역(3차원 데이터. 채널 + 가로 + 세로)를 한 줄로 전개(2차원 데이터. 채널 + 가로/세로)한 뒤 필터를 적용 후 다시 3차원 데이터로 변환한다. (위 그림 참고)
-    - 선형대수 라이브러리가 행렬계산에 최적화되어 있기 때문에 `im2col`과 같은 함수를 이용하여 전개하는 것이다.
-    - im2col 함수 적용을 위해, (N, H, W, C) shape를 (N, C, H, W) shape로 transpose한다. (numpy의 transpose 함수 사용)
-    - Pooling 구현 시에도 `im2col`을 이용해 행별 최댓값을 구하면 Pooling을 할 수 있도록 구현한다.
+- [코드 보러라기: MNIST 데이터셋으로 학습 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
+- `im2col`(image to column): height, width, stride, pad를 고려하여, 데이터를 1차원으로 전개하는 함수. 여러 데이터가 입력으로 들어오면 2차원으로 전개한다.
+    - [코드 보러가기: im2col 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/common/util.py#L39)
+    - 행렬 계산에 고도로 최적화된 라이브러리를 이용해 빠른 연산을 하기 위해 사용하는 방법이다.
+    - Convolution: 필터를 1차원으로 전개해서 계속 곱해나가면 Convolution이 수행된다.
+    - Pooling: pooling의 적용 영역 개수마다 하나씩 최댓값을 추출하면 Max Pooling이 수행된다.
+
+
+## 대표적인 CNN 모델
+
+### LeNEt
+
+- 손글씨 글자를 인식하는 네트워크로, 1998년에 제안됨.
+- Convolution layer, Pooling layer를 반복한 뒤 마지막에 Fully-connected layer를 거치면서 결과를 출력
+- Activation function으로 ReLU 대신 sigmoid 사용
+
+### AlexNet
+
+![image](https://user-images.githubusercontent.com/22881216/66310342-e88c4480-e946-11e9-9e0a-f2fe2c9345a6.png)
+[mNeuron](http://vision03.csail.mit.edu/cnn_art/index.html)을 이용해 AlexNet을 시각화한 그림이다.
+
+- Convolution layer, Pooling layer를 반복한다는 점에서 LeNet과 유사한 점이 있다.
+- 단, Activation function으로 ReLU를 사용하고, RLN(Local Response Normalization) 계층을 이용하며, Dropout을 이용한다는 차이점이 있다.
 
 ## Example
 
 * [CNN 만들기](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+
+
+### 참고 자료
+* [컨볼루셔널 네트워크를 이용한 이미지 인식의 개념](http://bcho.tistory.com/1149)
+* [컨볼루션(Convolution) 이해하기](https://brunch.co.kr/@chris-song/24)
+* [Deconvolution 개념](http://3months.tistory.com/209)
+* 딥러닝 (CNN) 직관적 이해 - [\(1\)](http://hamait.tistory.com/535), [\(2\)](http://hamait.tistory.com/536)
+* [딥러닝에서 사용되는 여러 유형의 Convolution 소개](https://zzsza.github.io/data/2018/02/23/introduction-convolution/)
+* [눈으로 보는 CNN](http://cs231n.github.io/convolutional-networks/)
 
 ## Reference
 
