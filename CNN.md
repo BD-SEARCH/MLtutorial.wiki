@@ -25,6 +25,7 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
 - 필터(filter): 입력 데이터와 동일한 차원을 가진 특징을 가진 값. 커널(kernel)이라고 하기도 한다.
     - 필터의 개수와 크기를 정해 주면 모델이 filter를 자동으로 학습한다.
     - 이미지로 예를 들면 이미지에 있는 특징(뾰족함, 부드러움 등)을 필터를 이용해 추출한다고 볼 수 있다.
+    - 필터의 개수를 여러 개로 지정하면 여러 특징을 한 번에 추출할 수 있다. 즉, feature map을 여러 개 만들 수 있다.
 - Deconvolution(역합성곱)
   - convolution을 역으로 수행하는 과정으로 feature map의 크기를 늘리는 과정이다.
   - CNN의 결과를 가지고 원래 이미지를 다시 만들고 싶을 때 사용할 수 있다.
@@ -45,25 +46,58 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
 - 필터를 두 칸 건너뛰어 적용하면 stride는 2가 된다.
 
 
-참고 자료
-* [컨볼루셔널 네트워크를 이용한 이미지 인식의 개념](http://bcho.tistory.com/1149)
-* [컨볼루션(Convolution) 이해하기](https://brunch.co.kr/@chris-song/24)
-* [Deconvolution 개념](http://3months.tistory.com/209)
-* 딥러닝 (CNN) 직관적 이해 - [\(1\)](http://hamait.tistory.com/535), [\(2\)](http://hamait.tistory.com/536)
-* [딥러닝에서 사용되는 여러 유형의 Convolution 소개](https://zzsza.github.io/data/2018/02/23/introduction-convolution/)
-* [눈으로 보는 CNN](http://cs231n.github.io/convolutional-networks/)
+padding, stride에 따른 출력 크기는 아래와 같다.
 
-## (3) MaxPooling
+![image](https://user-images.githubusercontent.com/22881216/66307147-9515f880-e93e-11e9-8b54-ad245533163c.png)
+- 입력 크기: (H, W)
+- 필터 크기: (FH, FW)
+- 출력 크기: (OH, OW)
+- padding: P
+- stride: S
+
+### (4) 3차원 데이터
+
+- 데이터를 (height, width, channel)으로 나눠서 생각할 수 있다.
+- (height, width)에 대해 합성곱 연산을 수행하는 것을 channel 번 반복한다. 각 channel별로 다른 필터를 사용한다.
+- 입력 데이터의 채널수와 필터의 채널 수는 동일해야 한다. 또한, 각 채널별 필터의 크기도 동일해야 한다.
+- http://cs231n.github.io/convolutional-networks/ 의 중간쯤에 있는 그림을 참고할 수 있다.
+
+
+
+## (5) Pooling
+
+![image](https://user-images.githubusercontent.com/22881216/66307538-a4497600-e93f-11e9-9fac-498079b2e02d.png)
+
+- 가로/세로 방향의 공간을 줄이는 연산
+- Max Pooling(최대 풀링): 영역 내 최댓값을 취해 Pooling하는 방법
+    - 위 그림은 2X2 Max Pooling을 수행하는 것을 나타낸다. 
+    - 즉, 2X2 영역 중에서 가장 큰 원소 값을 가진다.
+    - 윈도우 크기가 2X2이므로 stride도 2이다. Pooling의 window size와 stride는 같은 값으로 하는 것이 일반적이다.
+- Average Pooling(평균 풀링): 영역 내 값의 평균을 내어 Pooling하는 방법. 
+- Pooling의 특징
+    - 학습해야 할 매개변수가 없다
+    - 채널 수가 변하지 않는다
+        - 각 채널별로 독집적으로 계산하기 때문이다.
+    - 입력의 변화에 영향을 적게 받는다
+         - 입력 데이터가 조금 움직여도 Pooling을 수행하면 최댓값 하나만 남기 때문에 데이터의 이동을 Pooling이 흡수할 수 있다.
+
 - 사이즈를 점진적으로 줄이는 MaxPooling
 - n*n(pool)을 최댓값 한 개(max)로 줄인다.
 - 선명한 정보만 남겨서 판단과 학습이 쉬워진다. 노이즈가 줄어들어서 노이즈로 인한 잘못된 판단을 줄인다. 덤으로 융퉁성도 확보한다.
 
 Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPooling (사이즈를 줄여가며 더욱 추상화한다)
 
-## (4) FC : Fully Connected
+### (4) FC : Fully Connected
 - Convolution과 MaxPooling(생략 가능)을 반복하면 반복할수록 추상적인 특징이 남는다. 
 - 제일 마지막에 추상화가 끝난 데이터를 Fully Connected Layer에 넣어 판단하는 경우가 많다.
 
+### 참고 자료
+* [컨볼루셔널 네트워크를 이용한 이미지 인식의 개념](http://bcho.tistory.com/1149)
+* [컨볼루션(Convolution) 이해하기](https://brunch.co.kr/@chris-song/24)
+* [Deconvolution 개념](http://3months.tistory.com/209)
+* 딥러닝 (CNN) 직관적 이해 - [\(1\)](http://hamait.tistory.com/535), [\(2\)](http://hamait.tistory.com/536)
+* [딥러닝에서 사용되는 여러 유형의 Convolution 소개](https://zzsza.github.io/data/2018/02/23/introduction-convolution/)
+* [눈으로 보는 CNN](http://cs231n.github.io/convolutional-networks/)
 
 ## (5) One-by-One(1X1) Convolution
 
@@ -76,6 +110,14 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 - 근처의 데이터는 보지 않고 자기 자신의 데이터만 보기 때문에 패턴 인식에 사용하지는 않음
  
 
+## 구현상 유의점
+
+
+![image](https://user-images.githubusercontent.com/22881216/66308049-08206e80-e941-11e9-9e4f-781795889730.png)
+- 병렬처리를 용이하게 하기 위해 필터를 적용하는 영역(3차원 데이터. 채널 + 가로 + 세로)를 한 줄로 전개(2차원 데이터. 채널 + 가로/세로)한 뒤 필터를 적용 후 다시 3차원 데이터로 변환한다. (위 그림 참고)
+    - 선형대수 라이브러리가 행렬계산에 최적화되어 있기 때문에 `im2col`과 같은 함수를 이용하여 전개하는 것이다.
+    - im2col 함수 적용을 위해, (N, H, W, C) shape를 (N, C, H, W) shape로 transpose한다. (numpy의 transpose 함수 사용)
+    - Pooling 구현 시에도 `im2col`을 이용해 행별 최댓값을 구하면 Pooling을 할 수 있도록 구현한다.
 
 ## Example
 
