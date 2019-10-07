@@ -1,4 +1,6 @@
 # 0. List
+0) LeNet
+
 1) AlexNet
 
 2) GoogleNet (inception module)
@@ -9,9 +11,20 @@
 
 2012-2015의 ILSVRC(ImageNet Large-Scale Visual Recognition Callenge)에서, 각 모델이 등장함으로써 끼친 영향 및 모델의 대표적 특징을 살펴본다.
 
+# 0. LeNet
+
+- 손글씨 글자를 인식하는 네트워크.
+- 최초 모델인 LeNet-1은 1990년에 제안되었다. 28X28 크기의 이미지를 인식하는 등 매우 작은 모델이지만 CNN의 개념을 확립한 최초의 모델이다.
+- 여러 발전을 거쳐 최종적으로 LeNet-5가 1998년에 제안되었다.
+- Convolution layer, Pooling layer를 반복한 뒤 마지막에 Fully-connected layer를 거치면서 결과를 출력
+- Activation function으로 ReLU 대신 sigmoid 사용
+
 # 1. AlexNet
 
 ## 1) AlexNet의 등장
+
+
+![image](https://user-images.githubusercontent.com/22881216/66310342-e88c4480-e946-11e9-9e0a-f2fe2c9345a6.png)
 
 ### a. AlexNet이란?
 
