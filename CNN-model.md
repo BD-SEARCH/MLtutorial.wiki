@@ -569,3 +569,10 @@ short connection, identity mapping
 ![image](https://user-images.githubusercontent.com/22881216/68543164-d7779d00-03f6-11ea-8c25-766aa8d76f65.png)
 
 Deepwise Separable Convolution을 이용해 연산량을 기존의 1/8\~1/9로 줄이고 VGG16과 비슷한 성능을 내는 모델
+
+
+![image](https://user-images.githubusercontent.com/22881216/68543185-21f91980-03f7-11ea-9821-a0220e976bfc.png)
+- 3x3 Depthwise Convolution를 수행하여 input channel 하나당 하나의 filter를 가지고 convolution을 수행한다.
+- 위의 결과에 output channel 개수만큼의 filter를 가지고, input의 모든 channel에 대하여 1x1 convolution을 수행한다.
+- 3x3 Depthwise Convolution이 차지하는 리소스는 많지 않다. 1x1 Convolution이 차지하는 리소스가 대다수인데, 3x3 Convolution에 비해 연산량이 1/9 정도 적다.
+- CPU에서 리얼타임으로 처리할 수 있는 연산량으로, VGG16과 같은 논문 출시 당시 (2017년) 흔히 쓰인 VGG16 등과 비슷한 성능을 보인다.
