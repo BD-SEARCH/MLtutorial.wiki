@@ -1,7 +1,7 @@
 
 CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이터의 특징을 뽑아 내는** Layer이다. CNN은 위치에 의미가 있는 데이터에 많이 사용한다. 이미지 분석에 사용하는 VGG나 텍스트 분석에 많이 사용하는 TextCNN 등에 많이 사용된다.
 
-## 1. 합성곱 계층
+# 1. 합성곱 계층
 
 - 데이터의 형상을 유지하여 계층의 특징을 유지할 수 있다.
     - 이미지의 경우 3차원(width, height, color) 형상으로 되어 있으므로, 3차원을 입력받아 3차원을 출력한다.
@@ -9,7 +9,7 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
     - 입력 데이터는 입력 특징 맵(input feature map), 출력 데이터는 출력 특징 맵(output feature map)
 
 
-### (1) Convolution(합성곱)
+## (1) Convolution(합성곱)
 
 ![image](https://user-images.githubusercontent.com/22881216/66306413-84fd1980-e93c-11e9-8ce7-259b1f659256.png)
 
@@ -31,7 +31,7 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
   - convolution을 역으로 수행하는 과정으로 feature map의 크기를 늘리는 과정이다.
   - CNN의 결과를 가지고 원래 이미지를 다시 만들고 싶을 때 사용할 수 있다.
 
-### (2) Padding
+## (2) Padding
 
 ![image](https://user-images.githubusercontent.com/22881216/66311547-afa19f00-e949-11e9-973c-f609f78081e2.png)
 
@@ -40,7 +40,7 @@ CNN(Convolution Neural Network)는 **주변의 데이터를 함께 보아 데이
     - 3x3 필터를 적용하는 위 그림의 경우 padding을 적용하지 않으면 가로 크기, 세로 크기 모두 2씩 감소하게 된다.
     - 따라서 폭이 1인 padding을 적용하여, Convolution을 수행해도 데이터의 크기가 동일하도록 하였다.
 
-### (3) Stride
+## (3) Stride
 
 - 필터를 적용하는 위치의 간격
 - 위의 예제는 필터를 오른쪽/아래로 한 칸씩 움직이면서 적용했으므로 stride는 모두 1이다.
@@ -56,7 +56,7 @@ padding, stride에 따른 출력 크기는 아래와 같다.
 - padding: P
 - stride: S
 
-### (4) 3차원 데이터
+## (4) 3차원 데이터
 
 - 데이터를 (height, width, channel)으로 나눠서 생각할 수 있다.
 - (height, width)에 대해 합성곱 연산을 수행하는 것을 channel 번 반복한다. 각 channel별로 다른 필터를 사용한다.
@@ -84,14 +84,14 @@ padding, stride에 따른 출력 크기는 아래와 같다.
 
 Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPooling (사이즈를 줄여가며 더욱 추상화한다)
 
-## 2. CNN layer의 응용
+# 2. CNN layer의 응용
 
-### (1) FC : Fully Connected
+## (1) FC : Fully Connected
 - Convolution과 MaxPooling(생략 가능)을 반복하면 반복할수록 추상적인 특징이 남는다. 
 - 제일 마지막에 추상화가 끝난 데이터를 Fully Connected Layer에 넣어 판단하는 경우가 많다.
 
 
-### (2) One-by-One(1X1) Convolution
+## (2) One-by-One(1X1) Convolution
 
 - Channel 수를 조절하기 위한 Convolution
 - 높은 차원을 낮은 차원으로 축소하는 Dimension Reduction에 사용 가능
@@ -102,7 +102,7 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 - 근처의 데이터는 보지 않고 자기 자신의 데이터만 보기 때문에 패턴 인식에 사용하지는 않음
  
 
-## 3. 구현상 유의점
+# 3. 구현상 유의점
 
 ![image](https://user-images.githubusercontent.com/22881216/66308049-08206e80-e941-11e9-9e4f-781795889730.png)
 - [코드 보러가기: CNN 구현](https://github.com/WegraLee/deep-learning-from-scratch/blob/master/ch07/simple_convnet.py)
@@ -114,12 +114,12 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
     - Pooling: pooling의 적용 영역 개수마다 하나씩 최댓값을 추출하면 Max Pooling이 수행된다.
 
 
-## 4.  [[CNN Model]]
+# 4.  [[CNN Model]]
 
-## 5. [[CNN 만들기]]
+# 5. [[CNN 만들기]]
 
 
-## 6. 참고 자료
+# 6. 참고 자료
 * [컨볼루셔널 네트워크를 이용한 이미지 인식의 개념](http://bcho.tistory.com/1149)
 * [컨볼루션(Convolution) 이해하기](https://brunch.co.kr/@chris-song/24)
 * [Deconvolution 개념](http://3months.tistory.com/209)
@@ -127,6 +127,6 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 * [딥러닝에서 사용되는 여러 유형의 Convolution 소개](https://zzsza.github.io/data/2018/02/23/introduction-convolution/)
 * [눈으로 보는 CNN](http://cs231n.github.io/convolutional-networks/)
 
-## 7. Reference
+# 7. Reference
 
 - 밑바닥부터 시작하는 딥러닝, 7장
