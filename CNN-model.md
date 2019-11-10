@@ -9,6 +9,8 @@
 
 4) ResNet
 
+5) Mobilenet
+
 2012-2015의 ILSVRC(ImageNet Large-Scale Visual Recognition Callenge)에서, 각 모델이 등장함으로써 끼친 영향 및 모델의 대표적 특징을 살펴본다.
 
 # 0. LeNet
@@ -561,3 +563,9 @@ short connection, identity mapping
 - 1000레이어 넘기도 함
   - CIFAR영상크기 작기때문에 feature map크기 조정. filter개수 조정
 - 이모든건 classification이다
+
+## 5) Mobilenet
+
+![image](https://user-images.githubusercontent.com/22881216/68543164-d7779d00-03f6-11ea-8c25-766aa8d76f65.png)
+
+Deepwise Separable Convolution을 이용해 연산량을 기존의 1/8\~1/9로 줄이고 VGG16과 비슷한 성능을 내는 모델
