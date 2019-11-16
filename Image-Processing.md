@@ -10,9 +10,9 @@
 
 홈 페이지: http://www.image-net.org/
 
-ImageNet은 단어 간의 관계를 트리 형태로 나타낸 [WordNet](https://wordnet.princeton.edu/)의 명사들과 관련된 이미지를 모아 두는 프로젝트이다. 각각의 명사와 관련된 이미지를 가지고 있기 때문에 이미지 모델을 만들 때 많이 사용되는 이미지 모음이다. 아래에서 설명할 VGG 모델을 비롯하여 다양한 이미지 모델들이 이 ImageNet 데이터를 기반으로 학습되어 있다.
+ImageNet은 단어 간의 관계를 트리 형태로 나타낸 [WordNet](https://wordnet.princeton.edu/)의 명사들과 관련된 이미지를 모아 두는 프로젝트이다. 총 100만 장이 넘는 이미지로 구성되어 있다. 데이터 양이 상당히 많기 때문에 우선 ImageNet 데이터로 학습을 한 뒤, 비교적 적은 양의 데이터로 다시 학습하는 Transfer Learning(전이학습)에도 많이 사용된다.
 
-[ImageNet Large Scale Visual Recognition Challenge(ILSVRC)](http://image-net.org/challenges/LSVRC/2017/index)라고 해서 이미지 분류를 하는 모델끼리 경쟁하는 대회가 있다. 많이 사용하고 있는 이미지 분석 모델은 이 대회에서 우승했거나 상위권에 오른 모델이 많다.
+[ImageNet Large Scale Visual Recognition Challenge(ILSVRC)](http://image-net.org/challenges/LSVRC/2017/index)라고 해서 이미지 분류를 하는 모델끼리 경쟁하는 대회가 있다. 2014년 Xerox 모델이 Top-5 Error rate가 25%였는데 2015년에 CNN이 적용된 AlexNet이 16.4%, 2014년 VGG가 7.3%로 감소했다.
 
 # 전처리
 
