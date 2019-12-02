@@ -566,13 +566,112 @@ short connection, identity mapping
 
 ## 5) Mobilenet
 
-![image](https://user-images.githubusercontent.com/22881216/68543164-d7779d00-03f6-11ea-8c25-766aa8d76f65.png)
 
-Deepwise Separable Convolution을 이용해 연산량을 기존의 1/8\~1/9로 줄이고 VGG16과 비슷한 성능을 내는 모델
+### MobileNet V1
+Paper: https://arxiv.org/abs/1704.04861 (MobileNet V1)
+
+Depthwise Separable Convolution을 이용해 연산량을 줄이면서, 논문 발표 당시 모델들(VGG16 등)과 비교해 볼 때 1/8에서 1/9 정도의 연산량으로 비슷한 accuracy를 내는 모델이다.
+
+#### Depthwise Separable Convolution
+![image](https://user-images.githubusercontent.com/22881216/69915301-e0f1a380-1490-11ea-9232-11c383082b16.png)
+
+1. 각 input channel별로 각각 다른 filter 하나를 이용해 Convolution 수행
+    - 따라서, input channel 수는, filter 개수와 output channel 개수와 동일하다.
+2. 1에서 출력된 모든 채널에 대해 1x1 convolution을 수행
+    - input channel를 한데 묶어 convolution 수행. output channel 개수는 이 단계의 filter 개수와 동일.
+
+Depthwise Separable Convolution 자체는 Xception에서 제안이 된 방법이다. MobileNet에선 이 방법을, 적은 파라미터로 비슷한 성능을 내기 위해 사용하였다.
+
+참고: http://openresearch.ai/t/mobilenets-efficient-convolutional-neural-networks-for-mobile-vision-applications/20
+
+**일반적인 Convolution과의 비교**
+- 일반적인 Convolution: 각 채널별로 현재 layer의 filter 개수만큼 Convolution을 수행한다.
+    - output channel의 수는 input channel과 filter 개수의 곱이 된다.
+    - layer가 깊어질수록 channel 수가 계속 뻥튀기가 되게 된다.
+- Depthwise Separable Convolution
+    - input channel이 몇 개든 상관없이, output channel 개수는 1x1 Conv 계층의 filter 개수로 고정된다.
+    - layer가 깊어져도 channel 수를 일정하게 유지할 수 있다.
+
+![image](https://user-images.githubusercontent.com/22881216/69915307-ee0e9280-1490-11ea-9aa4-273c6f3beb0d.png)
 
 
-![image](https://user-images.githubusercontent.com/22881216/68543185-21f91980-03f7-11ea-9821-a0220e976bfc.png)
-- 3x3 Depthwise Convolution를 수행하여 input channel 하나당 하나의 filter를 가지고 convolution을 수행한다.
-- 위의 결과에 output channel 개수만큼의 filter를 가지고, input의 모든 channel에 대하여 1x1 convolution을 수행한다.
-- 3x3 Depthwise Convolution이 차지하는 리소스는 많지 않다. 1x1 Convolution이 차지하는 리소스가 대다수인데, 3x3 Convolution에 비해 연산량이 1/9 정도 적다.
-- CPU에서 리얼타임으로 처리할 수 있는 연산량으로, VGG16과 같은 논문 출시 당시 (2017년) 흔히 쓰인 VGG16 등과 비슷한 성능을 보인다.
+#### 성능
+
+![image](https://user-images.githubusercontent.com/22881216/69915311-f6ff6400-1490-11ea-9734-156cf47b2c45.png)
+
+
+**리소스 사용**
+![image](https://user-images.githubusercontent.com/22881216/69915315-0088cc00-1491-11ea-867a-0bc1f66ac973.png)
+
+
+- Deepwise Convolution이 차지하는 리소스 사용은 무시할 만 하다. 1x1 Conv.가 대부분의 연산량을 차지한다.
+- 3x3 Conv에 비해 1x1 Conv의 연산량은 대략 1/9 정도 된다. 즉, 기존 모델에 비해 1/8~1/9 정도의 리소스만 사용하고도 이미지 분류 모델을 돌릴 수 있다.
+
+**Accuracy**
+
+![image](https://user-images.githubusercontent.com/22881216/69915319-07afda00-1491-11ea-8483-8d86765374c6.png)
+
+
+훨씬 적은 연산량으로 (논문 발표 당시의) 다른 모델(VGG16, GoogleNet, Inception V3 등)에 비해 조금 부족한 수준의 accuracy를 보여주었다.
+
+### MobileNet V2
+
+Paper: https://arxiv.org/pdf/1801.04381.pdf
+
+MobileNet V1에서 사용한 Depthwise Separable Convolution에 더하여, Linear Bottlenecks와 Inverted Residuals Block을 추가한 모델이다.
+
+### Linear Bottlenecks
+
+![image](https://user-images.githubusercontent.com/22881216/69915524-72621500-1493-11ea-8456-2c25c7ffacd2.png)
+
+Resnet에서 사용된 기법으로, 위의 우측 그림과 같이, input channel의 개수를 1x1 convolution으로 줄인 뒤, 3x3 convolution으로 수행하고, 다시 1x1 convolution으로 채널 수를 원래대로 복구시켜주는 방법이다.
+
+### Inverted Residual Block
+
+1x1 Convolution으로 채널 수를 늘리고, 3x3 Depthwise Separable Convolution을 수행한 뒤, 다시 1x1 Convolution을 수행하는 layer이다. Linear Bottlenecks와 달리 채널수를 늘렸다가 줄여서 **Inverted Residual Block**이라고 한다.
+
+Depthwise Separable Convolution의 연산량이 적다는 것을 이용해, 3x3 Depthwise Separable Convolution을 수행하는 채널수를 늘려, 더 많은 feature를 추출할 수 있도록 하였다. 또한,  input/output channel 수가 줄었기 때문에 메모리 사용량에 있어서 효율적이라고 할 수 있다.
+
+![image](https://user-images.githubusercontent.com/22881216/69915479-b7d21280-1492-11ea-845b-c237bef924f4.png)
+ 
+위 그림에서, separable convolution block에서,  Inverted Residual Blocks을 만들어 나가는 과정을 보여주고 있다. 이 논문에서 제안한 최종 모델은 (d)에 해당한다. 빗금이 쳐져 있는 부분은 Non-linearity가 없다는 의미로, ReLU 같은 activation function을 사용하지 않은 layer라는 의미이다.
+
+![image](https://user-images.githubusercontent.com/22881216/69962516-8bc99680-1551-11ea-8bc5-4f019fcba31b.png)
+
+low-demensional manifold를 higher-demensional space에 사상한 뒤, ReLU를 적용한 예제이다. 차원 수가 적을수록 원래 데이터의 정보를 잃어버리고, 차원 수가 많을수록 원래 데이터 정보를 보존하게 된다. 
+
+차원 수가 많으면, ReLU를 적용해도 다른 차원 덕분에 정보가 보존된다. 그러나, 차원 수가 적으면 ReLU를 적용할 때 정보 손실이 발생한다. 따라서, Inverted Residual Block에선 채널 수를 증가시키는 1x1 Convolution layer에선 ReLU Activation 함수를 적용하지 않는다.
+
+![image](https://user-images.githubusercontent.com/22881216/69915731-af2f0b80-1495-11ea-8ed1-ee657fec35d3.png)
+
+
+채널 수를 줄였다가 다시 늘리는 Bottleneck Architecture와 달리, 채널 수를 늘렸다가 줄이는 것이 핵심이다.
+
+### 모델 구조
+
+
+![image](https://user-images.githubusercontent.com/22881216/69915627-8bb79100-1494-11ea-9e71-6d5444b06e34.png)
+
+
+![image](https://user-images.githubusercontent.com/22881216/69915659-f1a41880-1494-11ea-8009-7cc930009e2e.png)
+
+(추가설명: t는 expansion factor으로, Inverted Residual Blocks에서 input 채널을 몇 배 늘릴지 결정하는 숫자이다)
+
+### 성능
+
+ImageNet Datasaet을 이용한 Image Classification Task이다.
+
+![image](https://user-images.githubusercontent.com/22881216/69915702-66775280-1495-11ea-8d9a-65e97a337656.png)
+
+같은 연산량을 가진 모델끼리 비교할 때, MobileNet V1보다 더 좋은 성능을 보여주었다.
+
+### 평가
+
+현재(2019년 12월) 기준으로 절대성능이 아주 뛰어나다고 볼 수 없다. 
+- 가장 큰 모델(V2 1.4) 기준 Top-1 Accuracy가 74.8% / 파라미터수: 6.9M
+- [인터넷에 공개된 모델](https://keras.io/applications/#documentation-for-individual-models) 기준 Top-1 Accuracy가 71.3% / 파라미터수: 3.5M
+- VGG16: Top-1 Accuracy 74.4% / 파라미터수: 138M
+- Inception V3: Top-1 Accuracy 78.8% / 파라미터수: 23.8M
+- 2019년 12월 기준 SOTA인 EfficientNet-L2: Top-1 Accuracy 87.4% / 파라미터수: 480M
+
+그러나 연산 효율성까지 따지면 MobileNet이 상당히 강력하다는 것을 알 수 있다.
