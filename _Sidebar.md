@@ -39,7 +39,7 @@
   * [[FastText]]
 * [[Image Embedding]]
 ## [[Machine Learning]]
-### Supervised Learning
+### [[Supervised Learning]]
 * [[Regression]]
 * [[Classification]]
 ### Unsupervised Learning
