@@ -42,7 +42,7 @@
 ### [[Supervised Learning]]
 * [[Regression]]
 * [[Classification]]
-### Unsupervised Learning
+### [[Unsupervised Learning]]
 * [[Clustering]]
 * [[AutoEncoder/VAE]]
 * [[GAN]]
