@@ -74,13 +74,12 @@ HxV -> Hxln(V) : O(NxPxH) = O(250만)
 * input layer에서 hidden layer로 넘어가는 것 : H
 * hidden(t-1)에서 hidden(t)로 넘어가는 vector 계산 : HxH
 * hidden layer에서 output결과를 내기 위해 모든 단어에 대해 확률계산 : HxV
-
-복잡도 : O(HxH + HxV)
+* 복잡도 : O(HxH + HxV)
 
 #### d. 개선
 
 * V -> ln(V).
-  * 복잡도 : O(HxH)
+* 복잡도 : O(HxH)
 * H = 500 -> O(24만)
 * NNLM이 O(250만)이었던 것을 생각하면 1/N배 줄어든 것
 
