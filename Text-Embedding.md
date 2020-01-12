@@ -9,6 +9,8 @@
 
 NNLM -> RNNLM -> CBOW, Skip-gram (2013) -> word2vec
 
+## 1. word2vec 이전의 모델
+
 ### 1) NNLM(Feed-Forward Neural Net Language Model)
 
 ![image](https://user-images.githubusercontent.com/13168096/55790534-849fd500-5af7-11e9-9e1c-bc1d3857fd82.png)
@@ -80,6 +82,47 @@ HxV -> Hxln(V) : O(NxPxH) = O(250만)
 * 복잡도 : O(HxH)
 * H = 500 -> O(24만)
 * NNLM이 O(250만)이었던 것을 생각하면 1/N배 줄어든 것
+
+## 2. word2vec과의 성능 비교
+
+### 1) Analogy Reasoning Task
+
+![image](https://user-images.githubusercontent.com/13168096/55802658-a444f680-5b13-11e9-8537-93a3da136760.png)
+
+- 성능 비교 실험
+- pair / (Athens, Greece) -> Oslo -> 결과 를 주는 방식
+- semantic : 수도, 화폐, 주, 도시에 관련된 것
+- syntactic : 문법에 관련된 것
+
+위의 표에서는 v(Greece)-v(Athens)+v(Oslo) = v(Norway)
+
+### 2) 모델 비교
+
+![image](https://user-images.githubusercontent.com/13168096/55802359-04876880-5b13-11e9-8917-0db296cd6e95.png)
+
+- 단어 벡터 길이 : 640
+
+- RNNLM, NNLM에 비해 CBOW, Skip-gram이 Semantic, Syntactic에 대해 더 좋은 결과
+  - Skip-gram이 Syntactic에 대한 정확도는 낮다
+  - 하지만 Semantic에 대해서는 훨씬 높은 결과
+
+### 3) 모델을 300dimension Skip-gram으로 고정한 결과
+
+![image](https://user-images.githubusercontent.com/13168096/55802415-2aad0880-5b13-11e9-8b34-28b8afa27550.png)
+
+- NEG-k : k개 단어를 선택한 negative sampling
+- HS-Huffman : Huffman Tree를 이용한 Hierarchical Softmax
+- NCE-k : negative sampling과 유사한 방법. Noise Contrastive Estimation
+  - 이 방법을 기초로 하여 목적함수를 조금 바꿔 negative sampling 생성
+
+전체적으로 Hierarchical softmax를 사용한 것보다 negative sampling이 더 좋은 결과
+
+자주 등장하는 단어를 subsampling하면 학습시간이 줄어들고, 성능도 향상
+
+**하지만**, 여기서 Hierarchical softmax가 안좋게 나왔다고 실제 나쁜 방법은 아님!
+
+- phrase에 대해 실험을 하면 Hierarchical softmax >> Negative sampling
+- 어떤 문제에 적용하는지에 따라 성능이 달라진다.
 
 ----
 
