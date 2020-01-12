@@ -7,8 +7,6 @@
   * ex) 'Naive Bayes'를 사용한 스팸 메일 분류기
 * 성능 자체는 좋지만, **단어가 다른 단어와 어떤 차이점을 가지는지는 이해할 수 없다** -> 벡터화 고안
 
-## 1. Word2Vec의 등장
-
 NNLM -> RNNLM -> CBOW, Skip-gram (2013) -> word2vec
 
 ### 1) NNLM(Feed-Forward Neural Net Language Model)
