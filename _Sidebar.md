@@ -65,7 +65,7 @@
 * [[텍스트 분류]]
 #### 관련 개념
 * [[한국어 문법 짚고 넘어가기]]
-* [[Measuring]]
+* [[F1score]]
 * [[토큰화 : tokenize]]
 ### [[Image Processing]]
 * [[이미지 분류]]
