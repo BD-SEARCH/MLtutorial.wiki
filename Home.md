@@ -38,6 +38,10 @@
     * [[Word2Vec 만들어 보기]]
   * [[FastText]]
 * [[Image Embedding]]
+### Measuring
+* [[F1score]]
+* [[mAP]]
+
 ## [[Machine Learning]]
 ### [[Supervised Learning]]
 * [[Regression]]
@@ -50,6 +54,7 @@
 * [[Q-learning]]
 * [[Deep Q-learning]]
 * [[게임에서의 강화학습]]
+
 ## 기법
 ### Layer
 * [[Fine tuning]]
@@ -58,6 +63,7 @@
 * [[Self-Organized Map]]
 ### Network
 * [[One-Shot Learning]]
+
 ## 활용
 ### [[Natural Language Processing]]
 * [[TextCNN]]
@@ -65,7 +71,6 @@
 * [[텍스트 분류]]
 #### 관련 개념
 * [[한국어 문법 짚고 넘어가기]]
-* [[F1score]]
 * [[토큰화 : tokenize]]
 ### [[Image Processing]]
 * [[이미지 분류]]
