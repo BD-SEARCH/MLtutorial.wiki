@@ -23,7 +23,7 @@
 * RGB를 명도/채도/색상으로 변환하여 명도값만 이용할 수도 있다.
 
 
-# Image Classification 주요 모델
+# Image Classification 모델
 
 ImageNet 데이터로 pre-train된 모델을 이용하는 것이 편리하다.
 
@@ -36,16 +36,15 @@ ImageNet 데이터로 pre-train된 모델을 이용하는 것이 편리하다.
 
 
 주로 사용하는 모델
-- VGG16
+- [VGGNet](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-model#3-vggnet)
     - 가장 무난한 선택. 
-    - Top-5 Accuracy 90%, Top-1 Accuracy 71.5% 정도.
+    - VGG16 기준 Top-5 Accuracy 90%, Top-1 Accuracy 71.5% 정도.
     - 구조가 직관적이고 이해하기 쉬우나 old한 모델이라는 단점이 있음. 성능에 비해 파라미터수가 많음.
-- MobileNet
+- [MobileNet](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-model#5-mobilenet)
     - 모델이 가볍다. Top-5 Accuracy가 87%밖에 되지 않지만 모델 용량이 17MB밖에 되지 않음.
     - MobileNet V2, V3 등등 계속 발전하여, VGG와 비슷한 성능을 보이기도 한다.
-- ResNet
-- InceptionV3
-- InceptionResV2
+- [ResNet](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-model#4-resnet)
+- [Inception](https://github.com/BD-SEARCH/MLtutorial/wiki/CNN-model#2-inception-%EA%B0%9C%EC%9A%94)
 
 
 ## VGG
@@ -68,13 +67,16 @@ ImageNet 데이터로 pre-train된 모델을 이용하는 것이 편리하다.
 
 논문: https://arxiv.org/abs/1512.03385
 
-ResNet은 VGG와 마찬가지로 CNN을 통해 이미지의 feature를 추출하는데, residual block을 한 단위로 하는 것이 특징이다. Residual block이라는 개념을 활용해서 Layer 개수가 많아지면 생기는 문제를 해결한 모델이다. Top-5 Accuracy 96.4%를 기록하여 ILSVRC 2015에서 우승한 모델이다.
-
-Residual block은 이미지를 입력을 받아 CNN layer를 두 번 통과시킨 뒤 나온 출력값에다가 원래 입력값을 더해서 출력하는 block이다. 여기서 원래 입력값을 더하는 것을 shortcut을 만든다고 말한다. 그래서 입력값의 정보가 사라지지 않고 출력값에도 남아 있게 된다. 이 Residual block을 상당히 깊게 쌓으면 ResNet이 된다. 계층이 깊으면 역전파가 제대로 되지 않는 gradient vanishing 현상이 일어나지만, 이 shortcut 덕분에 아무리 계층이 깊어도 정보가 소실되지 않는다.
-
-계층이 깊기 때문에 비선형성이 크므로, VGG와 달리 Fully-connected layer가 없다. 그래서 파라미터 개수가 적기 때문에 VGG에 비해 모델 크기도 작고 실행 속도도 조금 빠르다.
+- residual block을 한 단위로 하는 것이 특징이다.
+- Residual block이라는 개념을 활용해서 Layer 개수가 많아지면 생기는 문제를 해결한 모델
+   - 계층이 깊으면 역전파가 제대로 되지 않는 gradient vanishing 현상
+- Top-5 Accuracy 96.4%를 기록하여 ILSVRC 2015에서 우승
+- 계층이 깊기 때문에 비선형성이 크므로, VGG와 달리 Fully-connected layer가 없다. 
+- 파라미터 개수가 적기 때문에 VGG에 비해 모델 크기도 작고 실행 속도도 조금 빠르다.
 
 * [ResNet 소개](https://funmv2013.blogspot.com/2016/09/resnet.html)
+
+
 
 # 재미있는 논문/프로젝트 소개
 
