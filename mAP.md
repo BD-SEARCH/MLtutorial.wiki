@@ -1,6 +1,7 @@
 ## IoU (Intersection over Union)
 - Ground Truth 영역과 Prediction 영역이 있을 때, 아래와 같이 정의한다.
 	- `(두 영역의 교집합) / (두 영역의 합집합)`
+- IoU 값이 0.5 이상일 때 match되었다고 볼 수 있다.
 
 ![image](https://user-images.githubusercontent.com/22881216/73604276-40734900-45d1-11ea-990e-5539efb2dd3b.png)
 
@@ -13,8 +14,13 @@
 
 ## AP (Average Precision)
 - 여러 알고리즘의 성능을 정량적으로 비교하기 위해 사용하는 값.
-- precision-recall 그래프의 아래 부분의 면적을 구하는 식으로 구할 수 있음
 - 컴퓨터 비전의 물체인식 알고리즘의 성능 평가할 때 사용
+- 구하는 법은 아래와 같다.
+
+1. recall-precision 그래프를 그린다.
+2. recall이 증가하면 precision은 항상 감소하도록, 아래 그림과 같이 그래프를 그린다.
+3. 그래프 아래 면적이 AP이다.
+
 
 ![image](https://user-images.githubusercontent.com/22881216/73604348-aca27c80-45d2-11ea-999b-4aaf6bbd4994.png)
 
@@ -22,6 +28,7 @@
 ## mAP (mean Average Precision)
 
 - AP를 물체 class별로 구해서 평균낸 값.
+- example code: https://github.com/Cartucho/mAP
 
 ## reference
 
