@@ -7,7 +7,7 @@
 
 
 ## precision-recall 그래프
- - threshold 조절에 따른 precision과 recall 값의 변화를 표현한 그래프.
+- threshold 조절에 따른 precision과 recall 값의 변화를 표현한 그래프.
 
 ![image](https://user-images.githubusercontent.com/22881216/73604344-9e546080-45d2-11ea-9dd5-6597ae8e6dbb.png)
 
