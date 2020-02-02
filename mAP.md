@@ -15,6 +15,7 @@
 - 여러 알고리즘의 성능을 정량적으로 비교하기 위해 사용하는 값.
 - precision-recall 그래프의 아래 부분의 면적을 구하는 식으로 구할 수 있음
 - 컴퓨터 비전의 물체인식 알고리즘의 성능 평가할 때 사용
+
 ![image](https://user-images.githubusercontent.com/22881216/73604348-aca27c80-45d2-11ea-999b-4aaf6bbd4994.png)
 
  
