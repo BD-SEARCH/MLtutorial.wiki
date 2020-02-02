@@ -39,10 +39,10 @@
   * [[FastText]]
 * [[Image Embedding]]
 ## [[Machine Learning]]
-### Supervised Learning
+### [[Supervised Learning]]
 * [[Regression]]
 * [[Classification]]
-### Unsupervised Learning
+### [[Unsupervised Learning]]
 * [[Clustering]]
 * [[AutoEncoder/VAE]]
 * [[GAN]]
@@ -65,7 +65,7 @@
 * [[텍스트 분류]]
 #### 관련 개념
 * [[한국어 문법 짚고 넘어가기]]
-* [[Measuring]]
+* [[F1score]]
 * [[토큰화 : tokenize]]
 ### [[Image Processing]]
 * [[이미지 분류]]
@@ -73,20 +73,3 @@
   * [[ResNet]]
 * [[Image Retrieval]]
 * [[이미지 with GAN]]
-
-
-공부 : [모두의 머신러닝](https://hunkim.github.io/ml/)
-
-```
-소 부 해 공 영 아
-
-부 해 공 영 아 소
-
-해 공 영 아 소 부
-
-공 영 아 소 부 해
-
-영 아 소 부 해 공
-
-아 소 부 해 공 영
-```
