@@ -23,19 +23,21 @@ Attention Model은 개념적으로 아래와 같이 동작한다.
 3. 상대값 중요도를 가중치로 보고, Sequence에 있는 벡터들을 가중치합한다.
 
 
-![Attention Model의 기본 구조](https://heuritech.files.wordpress.com/2016/01/detail_attentionmodel1.png?w=470)
+Attention Model을 구현하는 방법은 여러 가지가 있으나, 그 중에서 tanh 함수와 내적곱을 이용한 Attention은 아래와 같이 구현할 수 있다.
 
-위 과정을 수학적인 방법으로 설명하면 아래와 같다.
+![Attention Model의 기본 구조](https://heuritech.files.wordpress.com/2016/01/detail_attentionmodel1.png?w=470)
 
 1. State C에 W_c 행렬를 내적한 값과, 각각의 Sequence의 벡터 y_i에 W_y 행렬를 내적한 값을 더한다. 그리고 이 값을 tanh 함수에 통과킨 값을 m_i이라고 한다.
 2. m_i 값을 Softmax 함수에 통과시켜 확률을 구한 값을 s_i라고 한다.
 3. s_i 값과 y_i 값을 내적한다. 이 값을 전부 합친 것이 출력값이 된다.
 
+주의사항
 * 여기서 W_c, W_y 행렬은 학습을 통해 값을 정한다.
 * 1에서 사용한 방법은 y_i 값과 C 값을 하나로 섞는 이상, 어떠한 방법을 사용해도 무방하다. (예: y_i와 C 값을 내적)
 
 
-* 이전 RNN layer의 출력값이 모두 나와야 Attention Model의 출력을 정할 수 있다. (이전 layer의 모든 Output을 Input으로 받기 때문)
+이전 RNN layer의 출력값이 모두 나와야 Attention Model의 출력을 정할 수 있다. (이전 layer의 모든 Output을 Input으로 받기 때문)
+
 
 ## Encoder/Decoder와 Attention Machanism
 
@@ -104,6 +106,7 @@ output_attention_mul = merge([inputs, a_probs], name='attention_mul', mode='mul'
 
 * Output이 Sequence 형태라면, Input이 어떤 형태든 간에, Input의 특정 부분을 강조해서 보는 형태로 Attention Mechanism을 사용할 수 있다.
 * Long-Term Dependency를 해결할 때, 혹은 딥러닝 모델의 학습 상황을 점검할 때 활용 가능하다.
+* Transformer, BERT 등에선 CNN/RNN 사용 없이 Attention만으로 모델이 구성되어 있다.
 
 
 ## RNN의 Long-Term Dependency 해결
