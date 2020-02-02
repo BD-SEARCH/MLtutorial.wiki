@@ -88,7 +88,6 @@ Bayes Theorem은 아래와 같이 사전 확률과 사후 확률을 서로 바�
 
 * [네이버 영화 리뷰 감정 분석](http://hero4earth.com/blog/projects/2018/01/21/naver_movie_review/): gensim 라이브러리를 이용해서 Doc2Vec + CNN으로 영화 리뷰가 긍정적인지 부정적인지 판단하는 예제
 * [hoho0443/classify_comment_emotion](https://github.com/hoho0443/classify_comment_emotion): Naive Bayes Classifier나 Doc2Vec을 이용하여 리뷰를 긍정, 부정으로 분류하는 예제 (한국어)
-
 * [한국어와 NLTK, Gensim의 만남 - PyCon KR 2015](https://www.pycon.kr/2015/program/36): nltk, gensim 라이브러리로 단어를 vector화하고 문장을 분류/군집화 하는 예제
 * [추천시스템이 word2vec을 만났을때  - PyCon KR 2015](https://www.pycon.kr/2015/program/58): word2vec 등으로 영화 추천 시스템을 만드는 예제
 
