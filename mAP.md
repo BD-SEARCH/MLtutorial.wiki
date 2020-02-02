@@ -2,12 +2,11 @@
 
 - Ground Truth 영역과 Prediction 영역이 있을 때, 아래와 같이 정의한다.
 	- `(두 영역의 교집합) / (두 영역의 합집합)`
-- IoU 값이 0.5 이상일 때 match되었다고 볼 수 있다.
 
 ![image](https://user-images.githubusercontent.com/22881216/73604276-40734900-45d1-11ea-990e-5539efb2dd3b.png)
 
 
-## precision-recall 그래프
+## precision-recall curve (PR curve)
 
 - threshold 조절에 따른 precision과 recall 값의 변화를 표현한 그래프.
 
@@ -18,7 +17,8 @@
 
 - 여러 알고리즘의 성능을 정량적으로 비교하기 위해 사용하는 값.
 - threshold에 따라 precision과 recall은 변하게 되는데, threshold와 상관 없이 둘 다 좋으면 이 모델의 성능이 좋다는 것을 의미한다.
-- 주로 컴퓨터 비전의 물체인식 알고리즘의 성능 평가할 때 사용한다.
+- 주로 컴퓨터 비전의 object detection의 성능 평가에 사용한다.
+    - IoU가 0.5 이상이면 물체가 검출되었다고 본다.
 
 
 구하는 방법
