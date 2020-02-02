@@ -18,7 +18,11 @@
 
 ![image](https://user-images.githubusercontent.com/22881216/73604348-aca27c80-45d2-11ea-999b-4aaf6bbd4994.png)
 
- 
+
+## mAP (mean Average Precision)
+
+- AP를 물체 class별로 구해서 평균낸 값.
+
 ## reference
 
 - https://medium.com/@jonathan_hui/map-mean-average-precision-for-object-detection-45c121a31173
