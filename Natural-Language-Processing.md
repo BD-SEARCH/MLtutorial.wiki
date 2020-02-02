@@ -3,7 +3,10 @@
 
 ## Language Model
 
-Language Model은 k개의 단어 배열이 나왔을 때 실제로 그런 배열이 나올 확률을 의미한다. 즉, 단어 시퀀스에 대한 확률 분포이다. 예를 들어, P(I am a boy) = 0.001, P(I a boy am) = 0.000000000001 과 같이 나타낼 수 있다. Language Model은 모델을 만들 때 사용한 문서들에 따라 크게 달라진다. IT 블로그의 글을 중심으로 학습을 했다면 IT 용어들이 많이 쓰인 시퀀스의 확률이 높게 나올 것이다.
+- Language Model: 단어 시퀀스에 대한 확률 분포. k개의 단어 배열이 나왔을 때 실제로 그런 배열이 나올 확률을 의미한다.
+    - example: P(I am a boy) = 0.001, P(I a boy am) = 0.000000000001
+- 모델을 학습할 때 사용한 데이터에 따라 다른 language model이 나온다.
+
 
 Language Model에는 unigram model과 n-gram model이 있다. unigram model은 단어 시퀀스의 확률을 계산할 때 단순히 각각의 단어가 나올 확률을 곱해서 계산한다. n-gram model은 단어 시퀀스 확률을 계산할 때, 앞에 n-1개의 단어 시퀀스가 나올 때 그 다음에 나온 단어가 나올 확률의 곱으로 계산한다. 자세한 내용은 아래 블로그에 설명이 되어 있다.
 
@@ -16,11 +19,19 @@ Language Model에는 unigram model과 n-gram model이 있다. unigram model은 �
 
 ## TF-IDF
 
-TF-IDF(Term Frequency-Inverse Document Frequency)는 문서 내에서 가장 **비중있게 다루는 단어**가 무엇인지 나타내는 지표이다. 특정 단어가 문서에서 나오는 빈도가 높으면서, 나오는 문서 수가 적을수록 값이 크다. 여러 문서에서 골고루 나오는 단어(있습니다, 입니다 등)는 별 의미가 없다고 간주하고, 한 문서에서만 자주 나오는 단어(키워드, 전문 용어, 고유 명사 등)는 많은 의미가 있다고 간주한다.
+TF-IDF(Term Frequency-Inverse Document Frequency)
+- 문서 내에서 가장 **비중있게 다루는 단어**가 무엇인지 나타내는 지표이다. 
+- 특정 단어가 문서에서 나오는 빈도가 높으면서, 나오는 문서 수가 적을수록 값이 크다. 
+    - 여러 문서에서 골고루 나오는 단어(있습니다, 입니다 등)는 별 의미가 없다고 간주한다.
+    - 한 문서에서만 자주 나오는 단어(키워드, 전문 용어, 고유 명사 등)는 많은 의미가 있다고 간주한다.
 
 <img width="617" alt="2018-10-14 6 35 38" src="https://user-images.githubusercontent.com/13168096/46914961-0519c900-cfe0-11e8-97ce-66578f74547e.png">
 
-TF-IDF는 TF(Term Frequency)와 IDF(Inverse Frequency)의 곱으로 나타낸다. TF는 단어가 많이 나올수록 값이 커지고 IDF는 단어가 나온 문서가 적을수록 값이 커진다. 두 문서 간의 유사도를 계산할 때 TF-IDF 값이 큰 단어를 중심으로 비교할 수도 있다. 자세한 내용은 아래 참고 링크에서 확인할 수 있다.
+TF-IDF는 TF(Term Frequency)와 IDF(Inverse Frequency)의 곱으로 나타낸다. 
+- TF (Term Frequency): 문서 내에 특정 단어가 나오는 빈도수. 빈도수가 클수록 값이 커진다.
+- IDF(Inverse Frequency): 특정 단어가 나온 문서 개수의 역수. 특정 단어가 나온 문서 수가 적을수록 값이 작아진다.
+
+TF-IDF 값이 큰 단어는 그 문서에서 중요한 단어라고 볼 수 있다. 자세한 내용은 아래 참고 링크에서 확인할 수 있다.
 
 * [언론사가 알아야 할 알고리즘③ TF-IDF](https://www.bloter.net/archives/264262)
 * [TFIDF – Term Frequency Inverse Document Frequency](http://euriion.com/?p=411929): tf-idf 개념을 설명하는 한글 문서.
@@ -47,13 +58,7 @@ Bayes Theorem은 아래와 같이 사전 확률과 사후 확률을 서로 바�
 
 텍스트는 Sequence가 있는 데이터라서 분석할 때 RNN이나 CNN이 많이 쓰인다.
 
-## TextCNN
-
-논문 링크: http://www.aclweb.org/anthology/D14-1181
-
-이미지의 한 픽셀과 그 주변에 있는 픽셀을 보고 feature를 뽑아 내는 것에 착안하여, 벡터로 된 연속된 n개의 단어를 보아 feature를 뽑아 내는 방식. 문장 분류 등에 사용 가능하다. 기존 텍스트 분석은 RNN만을 사용했으나 RNN 대신 CNN도 텍스트 처리에 사용할 수 있음을 보여 주는 논문이다. 벡터는 Word2Vec을 이용할 수도 있지만 one-hot encoding을 활용할 수도 있다. 그러나 잘 만들어진 Word2Vec을 이용하는 편이 더 좋다.
-
-한국어 자연어 처리를 할 때 CNN에서 Word2Vec만 쓰면 성능이 좋지 않고, Doc2Vec도 같이 써야 성능이 좋아진다는 연구 결과가 존재한다. ([논문 링크](www.dbpia.co.kr/Journal/ArticleDetail/NODE07203570))
+## [[TextCNN]]
 
 * [CNN으로 문장 분류하기](https://ratsgo.github.io/natural%20language%20processing/2017/03/19/CNN/)
 * [CNN을 이용한 한국어 문장 분류](http://docs.likejazz.com/cnn-text-classification-tf/)
@@ -103,21 +108,22 @@ seq2seq를 활용해 기계 학습 시스템을 tensorflow를 이용해 만들 �
 
 * 한국어 문법 짚고 넘어가기: [link](https://github.com/BD-SEARCH/MLtutorial/wiki/%ED%95%9C%EA%B5%AD%EC%96%B4-%EB%AC%B8%EB%B2%95-%EC%A7%9A%EA%B3%A0-%EB%84%98%EC%96%B4%EA%B0%80%EA%B8%B0)
 
+
 ## 주의점
 
-**형태소 분석이 필수**이다. 영어와 달리 한국어는 단어의 활용이 다양해서 같은 단어라도 여러 형태로 표현할 수 있다. (예: 바꾸다, 바꾸니, 바꿔, 바꿉니다, ...) 또한, 별도의 단어인 조사는 앞 단어와 붙여 쓰기 때문에 띄워쓰기만으로 단어를 구분하는 것도 불가능하다. 그나마 형태소 분석기를 통해 형태소 단위로 분석하거나, 아니면 조사를 떼어 낸 단어 단위로 분석하는 것이 바람직하다. 같은 단어라면 같은 단어로 인식하고 학습을 해야 텍스트 분석 성능이 잘 나온다.
+영어와 달리 한국어는 같은 어근을 여러 형태로 나타낼 수 있어, 형태소 분석이 필요할 수 있다. (예: 바꾸다, 바꾸니, 바꿔, 바꿉니다, ...) TextCNN 같은 경우 형태소 분석 결과를 이용하기도 하나, BERT와 같이 통계 기반의 Tokenizer를 이용하는 모델도 있다.
 
-형태소 분석기 중 가장 유명한 것은 [KoNLPy](https://konlpy-ko.readthedocs.io/ko/v0.4.3/) (Python)이나 [꼬꼬마 한글 형태소 분석기](http://kkma.snu.ac.kr/documents/) (Java)가 있다. 형태소 분석은 사전에 미리 정의된 규칙에 따라 단어를 나누고 품사를 태깅하는 방식으로 동작한다. 그래서 사전에 없는 단어는 정상적으로 형태소 분석을 하지 못할 수도 있다.
+형태소 분석기 종류는 아래와 같다.
+- [KoNLPy](https://konlpy-ko.readthedocs.io/ko/v0.4.3/) (Python): Java로 된 형태소 분석기를 Python에서 쓸 수 있도록 wrapping
+- [꼬꼬마 한글 형태소 분석기](http://kkma.snu.ac.kr/documents/) (Java)
 
-다만 데이터가 매우 많으면 형태소 분석 없이 조사 제거만 해도 잘 동작할 것이다.
 
 ## 한국어 말뭉치
 
-한국어 말뭉치란 한국어로 된 말이나 글을 모아, 문장, 어절, 형태소 별로 분석한 데이터를 의미한다. 자연어 처리의 기본이 되는 데이터이다. 당장 Word2Vec을 만들려고 해도 상당한 양의 텍스트가 필요할텐데, 이럴 때 말뭉치를 사용할 수 있다.
-
-주요 말뭉치로는 아래와 같은 것이 있다.
+한국어 말뭉치란 한국어로 된 말이나 글을 모아, 문장, 어절, 형태소 별로 분석한 데이터를 의미한다. 자연어 처리의 기본이 되는 데이터이다. 주요 말뭉치로는 아래와 같은 것이 있다.
 
 * [국립국어원 말뭉치](https://ithub.korean.go.kr/user/guide/corpus/guide1.do): 국립국어원에서 제공하는 한국어 말뭉치. 다운로드(내려받기)를 하려면 로그인(들어가기)이 필요하다.
+
 
 ### 참고자료
 
