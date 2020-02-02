@@ -74,6 +74,10 @@ padding, stride에 따른 출력 크기는 아래와 같다.
     - 즉, 2X2 영역 중에서 가장 큰 원소 값을 가진다.
     - 윈도우 크기가 2X2이므로 stride도 2이다. Pooling의 window size와 stride는 같은 값으로 하는 것이 일반적이다.
 - Average Pooling(평균 풀링): 영역 내 값의 평균을 내어 Pooling하는 방법. 
+- Global Average Pooling(GAP)
+    - 기존의 max pooling은 2*2 max pooling을 함으로써 H*W*C 차원을 H*(2xW)*(2xC), 1/4로 만듦
+    - global pooling은 H*W pooling이라는 뜻
+    - 하나의 feature map (H*W*C)를 전부 pooling하여 하나의 뉴런(1*1*C)으로 mapping하는 것
 - Pooling의 특징
     - 학습해야 할 매개변수가 없다
     - 채널 수가 변하지 않는다
@@ -130,3 +134,4 @@ Convolution (패턴을 쌓아가며 점차 복잡한 패턴을 인식) + MaxPool
 # 7. Reference
 
 - 밑바닥부터 시작하는 딥러닝, 7장
+- [Weakly supervised Learning으로 Object localization하기](http://tmmse.xyz/2016/04/10/object-localization-with-weakly-supervised-learning/)
