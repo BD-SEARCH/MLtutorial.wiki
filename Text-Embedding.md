@@ -4,15 +4,14 @@
 
 # 통계 기반 단어 임베딩
 
-분포 가설(distributional hypothesis)
+### 분포 가설(distributional hypothesis)
 * 단어의 의미는 주변 단어에 의해 형성된다
 * 단어를 벡터로 표현하는 최근 연구도 대부분 이 가설을 따라 형성됨
 
-분산 표현(distributional representation)
+### 분산 표현(distributional representation)
 * 단어의 의미를 정확하게 파악할 수 있는 벡터 표현
 
-
-동시발생 행렬
+### 동시발생 행렬
 * 어떤 단어에 주목했을 때 그 주변에 단어가 몇 번 등장하는지를 세어 집계하는 방법
 * `you say goodbye and I say hello.`라는 문장이 있을 때, window size=1인 경우 동시발생 행렬은 아래와 나타낼 수 있다.
 * 벡터 간 유사도는 코사인 유사도를 이용해 계산할 수 있다.
@@ -23,7 +22,8 @@ you | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0
 say | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0
 
 
-점별 상호정보량(Pointwise Mutual Information, PMI)
+### 점별 상호정보량(Pointwise Mutual Information, PMI)
+
 ![image](https://user-images.githubusercontent.com/22881216/74096113-c5181700-4b3d-11ea-9875-cba3d5443be9.png)
 
 
