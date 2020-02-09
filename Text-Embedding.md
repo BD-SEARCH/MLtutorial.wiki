@@ -1,6 +1,46 @@
 
 인공신경망 모델의 입력값은 숫자이다. 텍스트를 딥러닝에 이용하려면 숫자 형태로 되어 있는 Vector 형태로 바꿔주어야 한다. 이 것을 단어/문장/글을 임베딩(Embedding)한다고 부른다. 
 
+
+# 통계 기반 단어 임베딩
+
+분포 가설(distributional hypothesis)
+* 단어의 의미는 주변 단어에 의해 형성된다
+* 단어를 벡터로 표현하는 최근 연구도 대부분 이 가설을 따라 형성됨
+
+분산 표현(distributional representation)
+* 단어의 의미를 정확하게 파악할 수 있는 벡터 표현
+
+
+동시발생 행렬
+* 어떤 단어에 주목했을 때 그 주변에 단어가 몇 번 등장하는지를 세어 집계하는 방법
+* `you say goodbye and I say hello.`라는 문장이 있을 때, window size=1인 경우 동시발생 행렬은 아래와 나타낼 수 있다.
+* 벡터 간 유사도는 코사인 유사도를 이용해 계산할 수 있다.
+
+  | you | say | goodbye | and | I | say | hello | .
+-- | -- | -- | -- | -- | -- | -- | -- | --
+you | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0
+say | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0
+
+
+점별 상호정보량(Pointwise Mutual Information, PMI)
+![image](https://user-images.githubusercontent.com/22881216/74096113-c5181700-4b3d-11ea-9875-cba3d5443be9.png)
+
+
+
+## 차원 감소
+
+- 중요한 정보는 최대한 유지하면서 벡터의 차원을 줄이는 기법
+
+특이값분해(Singular Value Decomposition, SVD)
+- `X = USV^T)`
+- U, V는 직교행렬(orthogonal matrix)이고, 그 열벡터는 서로 직교한다.
+- S는 대각행렬(digonal matix). 해당 축의 중요도로 간주할 수 있는 특잇값(singular value)이 큰 순서대로 나영되어 있음.
+- S 행렬에서, 특잇값이 적은 원소를 잘라내는 방식으로 벡터 차원을 감소시킬 수 있다.
+
+
+
+
 # Word2vec의 등장
 
 * NLP (Natural Language Processing, 자연어처리) : 컴퓨터가 인간이 사용하는 언어를 이해하고 분석할 수 있게 하는 분야
