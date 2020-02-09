@@ -17,7 +17,7 @@
 * `you say goodbye and I say hello.`라는 문장이 있을 때, window size=1인 경우 동시발생 행렬은 아래와 나타낼 수 있다.
 * 벡터 간 유사도는 코사인 유사도를 이용해 계산할 수 있다.
 
-  | you | say | goodbye | and | I | say | hello | .
+word | you | say | goodbye | and | I | say | hello | . 
 -- | -- | -- | -- | -- | -- | -- | -- | --
 you | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0
 say | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0
