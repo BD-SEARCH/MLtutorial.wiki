@@ -1,6 +1,13 @@
 
 # 기초 개념
 
+## Language understanding
+
+- NLU : 작성된 텍스트의 의미를 이해 (text -> meaning)
+  - ex) named-entity recognition, question answering, sentiment analysis
+- NLG : 특정한 입력을 조건으로 텍스트 생성 (meaning -> text)
+  - ex) machine translation, conversational response generation
+
 ## Language Model
 
 - Language Model: 단어 시퀀스에 대한 확률 분포. k개의 단어 배열이 나왔을 때 실제로 그런 배열이 나올 확률을 의미한다.
