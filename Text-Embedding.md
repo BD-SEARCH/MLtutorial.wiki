@@ -2,16 +2,16 @@
 인공신경망 모델의 입력값은 숫자이다. 텍스트를 딥러닝에 이용하려면 숫자 형태로 되어 있는 Vector 형태로 바꿔주어야 한다. 이 것을 단어/문장/글을 임베딩(Embedding)한다고 부른다. 
 
 
-# 통계 기반 단어 임베딩
+# 1. 통계 기반 단어 임베딩
 
-### 분포 가설(distributional hypothesis)
+## 1-1. 분포 가설(distributional hypothesis)
 * 단어의 의미는 주변 단어에 의해 형성된다
 * 단어를 벡터로 표현하는 최근 연구도 대부분 이 가설을 따라 형성됨
 
-### 분산 표현(distributional representation)
+## 1-2. 분산 표현(distributional representation)
 * 단어의 의미를 정확하게 파악할 수 있는 벡터 표현
 
-### 동시발생 행렬
+## 1-3. 동시발생 행렬
 * 어떤 단어에 주목했을 때 그 주변에 단어가 몇 번 등장하는지를 세어 집계하는 방법
 * `you say goodbye and I say hello.`라는 문장이 있을 때, window size=1인 경우 동시발생 행렬은 아래와 나타낼 수 있다.
 * 벡터 간 유사도는 코사인 유사도를 이용해 계산할 수 있다.
@@ -22,17 +22,15 @@ you | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0
 say | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0
 
 
-### 점별 상호정보량(Pointwise Mutual Information, PMI)
+## 1-4. 점별 상호정보량(Pointwise Mutual Information, PMI)
 
 ![image](https://user-images.githubusercontent.com/22881216/74096113-c5181700-4b3d-11ea-9875-cba3d5443be9.png)
 
-
-
-## 차원 감소
+## 1-5. 차원 감소
 
 - 중요한 정보는 최대한 유지하면서 벡터의 차원을 줄이는 기법
 
-특이값분해(Singular Value Decomposition, SVD)
+### 1) 특이값분해(Singular Value Decomposition, SVD)
 - `X = USV^T)`
 - U, V는 직교행렬(orthogonal matrix)이고, 그 열벡터는 서로 직교한다.
 - S는 대각행렬(digonal matix). 해당 축의 중요도로 간주할 수 있는 특잇값(singular value)이 큰 순서대로 나영되어 있음.
@@ -41,7 +39,7 @@ say | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0
 
 
 
-# Word2vec의 등장
+# 2. Word2vec의 등장
 
 * NLP (Natural Language Processing, 자연어처리) : 컴퓨터가 인간이 사용하는 언어를 이해하고 분석할 수 있게 하는 분야
   * ex) 'Naive Bayes'를 사용한 스팸 메일 분류기
@@ -49,7 +47,7 @@ say | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 0
 
 NNLM -> RNNLM -> CBOW, Skip-gram (2013) -> word2vec
 
-## 1. word2vec 이전의 모델
+## 2-1. word2vec 이전의 모델
 
 ### 1) NNLM(Feed-Forward Neural Net Language Model)
 
@@ -123,7 +121,7 @@ HxV -> Hxln(V) : O(NxPxH) = O(250만)
 * H = 500 -> O(24만)
 * NNLM이 O(250만)이었던 것을 생각하면 1/N배 줄어든 것
 
-## 2. word2vec과의 성능 비교
+## 2-2. word2vec과의 성능 비교
 
 ### 1) Analogy Reasoning Task
 
@@ -169,7 +167,7 @@ HxV -> Hxln(V) : O(NxPxH) = O(250만)
 * NNLM, RNNLM 은 단어를 벡터화하는 데 좋은 방법이지만, **학습이 너무 느리다.**
 * 이걸 해결하기 위해 word2vec이 등장하였다.
 
-# Word Embedding model
+# 3. Word Embedding model
 
 * 제한된 차원으로 단어를 vector로 나타내는 방법
   * 장점
@@ -184,7 +182,7 @@ HxV -> Hxln(V) : O(NxPxH) = O(250만)
 * [딥러닝 기반 자연어처리 기법의 최근 연구 동향](https://ratsgo.github.io/natural%20language%20processing/2017/08/16/deepNLP/): 2017년 8월 기준.
 * [Cosine Similarity - 코사인 유사도](http://euriion.com/?p=548)
 
-## Word2Vec
+## 3-1. Word2Vec
 
 단어를 하나의 벡터로 임베딩하는 방법 중 하나이다. 임의의 차원(128차원 등)을 가진 벡터 공간의 한 점이 하나의 단어를 의미한다. 한 단어가 있을 때 주변에 나온 단어와의 거리를 좁히고, 주변에 안 나온 단어와의 거리는 넓히는 방식으로 학습한다.
 
@@ -194,7 +192,7 @@ HxV -> Hxln(V) : O(NxPxH) = O(250만)
 * [단어들의 벡터 표현 (텐서플로우 문서 한글 번역본)](https://tensorflowkorea.gitbooks.io/tensorflow-kr/content/g3doc/tutorials/word2vec/)
 * The backpropagation algorithm for Word2Vec : [link](http://www.claudiobellei.com/2018/01/06/backprop-word2vec/)
 
-### 한국어 Word2Vec
+### 1) 한국어 Word2Vec
 
 word2vector는 bin 형식이나 tsv 형식으로 되어 있다. gensim 라이브러리를 이용해서 쉽게 로딩할 수 있다.
 
@@ -226,8 +224,7 @@ array([-0.06324194, -0.6008734 , -0.26231512,  1.3287116 , -0.32701576,
 # 한국-한국어 간의 similarity가 한국-영어 간의 similarity보다 큰 것에 주목.
 0.08317596
 
-# 미국과 영어와의 similarity는 낮은데 영국과 영어의 similarity는 높음. 미
-국의 공용어도 영어인데 similarity가 낮게 나왔음. 
+# 미국과 영어와의 similarity는 낮은데 영국과 영어의 similarity는 높음. 미국의 공용어도 영어인데 similarity가 낮게 나왔음. 
 이와 같이 word2vec이 잘 학습되지 않은 사례가 있을 수 있음.
 >>> model.n_similarity('미국', '영어')
 0.11053801
@@ -240,7 +237,7 @@ array([-0.06324194, -0.6008734 , -0.26231512,  1.3287116 , -0.32701576,
 * [한국어 Word2Vec](http://blog.theeluwin.kr/post/146591096133/%ED%95%9C%EA%B5%AD%EC%96%B4-word2vec): 한국어 word2vec 모델을 만드는 방법을 설명한 글.
 * [한국어 Word2Vec 데모](http://w.elnn.kr/search/): 단어 벡터 간의 연산(덧셈, 뺄셈)을 해서 가장 가까운 단어를 찾아 주는 데모. 꽤 쓸만한 품질을 보여준다.
 
-# Doc2Vec
+## 3-2. Doc2Vec
 
 한 문장이나 문단, 문서를 하나의 Vector로 임베딩하는 방법이다. Word2Vec을 확장한 개념으로, document vector가 각 문장/문단/문서에 나온 단어 vector들과 가까워지도록 학습을 시킨다. word2vec과 마찬가지로 doc2vec도 gensim에서 구현이 되어 있기 때문에 라이브러리로 바로 쓸 수 있다.
 
@@ -249,7 +246,7 @@ array([-0.06324194, -0.6008734 , -0.26231512,  1.3287116 , -0.32701576,
 * [Doc2Vec 시작하기](http://www.engear.net/wp/doc2vec-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0/)
 * [Word / Document embedding (Word2Vec / Doc2Vec) ](https://lovit.github.io/nlp/representation/2018/03/26/word_doc_embedding/)
 
-# Sent2Vec
+## 3-3. Sent2Vec
 
 * 문장 하나를 하나의 벡터로 임베딩하는 방법
 * 학습 방법
@@ -262,7 +259,8 @@ array([-0.06324194, -0.6008734 , -0.26231512,  1.3287116 , -0.32701576,
 
 
 
-관련 논문
+# 관련 논문
+
 * [Sent2Vec 문장 임베딩을 통한 한국어 유사 문장 판별 구현](http://docs.likejazz.com/paper/kaonpark-sent2vec-2018.pdf)
 
 # 문자 단위 인코딩
