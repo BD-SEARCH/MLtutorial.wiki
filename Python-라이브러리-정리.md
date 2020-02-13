@@ -23,12 +23,12 @@ CPU만 사용하면 일반 tensorflow 라이브러리를 설치하면 되는데 
 
 공식 홈 페이지: https://pytorch.org/
 
-직관적으로 딥러닝 모델을 만들 수 있는 라이브러리. [Facebook Open Source](https://opensource.fb.com/) 후원으로 개발 중이다. 아직 정식 버전(1.0)이 나오지 않아서 API가 바뀔 수도 있음.
+직관적으로 딥러닝 모델을 만들 수 있는 라이브러리. [Facebook Open Source](https://opensource.fb.com/) 후원으로 개발 중이다. Tensorflow와 달리 Define-by-Run 패러다임을 사용하여 코드가 간결하고 이해하기 쉽다. 
 
 ## Scikit-Learn  
 공식 홈 페이지: http://scikit-learn.org/
 
-Classification(SVM, kNN, Decision Tree 등), Regression, Clustering(K-Means 등)을 비롯하여 주요 머신러닝 기법들이 전부 구현되어 있는 라이브러리. 딥러닝이 아닌 Machine Learning을 다룰 때 추천하는 라이브러리이다. 간단한 인공신경망도 구현되어 있지만 인공신경망은 tensorflow나 keras 이용을 추천한다. Tensorflow 등장 이전에는 Python 머신러닝 라이브러리 중에서 가장 많이 쓰였다. 이 영향으로 tensorflow에서도 scikit-learn 형식의 API를 지원한다.
+Classification(SVM, kNN, Decision Tree 등), Regression, Clustering(K-Means 등)을 비롯하여 주요 머신러닝 기법들이 전부 구현되어 있는 라이브러리. 딥러닝이 아닌 Machine Learning을 다룰 때 추천하는 라이브러리이다. 간단한 인공신경망도 구현되어 있지만, 인공신경망은 다른 라이브러리 이용을 추천한다. Tensorflow 등장 이전에는 Python 머신러닝 라이브러리 중에서 가장 많이 쓰였다. 이 영향으로 tensorflow에서도 scikit-learn 형식의 API를 지원한다.
 
 ## GluonCV
 
@@ -54,8 +54,8 @@ Numpy는 인공지능 뿐만 아니라 수학/과학/공학에서 널리 쓰이�
 * [Scipy](https://scipy.org/scipylib/index.html): 과학 연산을 위한 라이브러리. 고급 수학 함수, 수치적 미적분, 미분방정식, 최적화, 신호 처리 등 수학과 과학, 공학에 필수적인 연산을 제공한다. 데이터를 담는 용도로 Numpy를 사용한다. Numpy에서 할 수 없는 복잡한 연산을 처리할 수 있다.
 * [Matplotlib](https://matplotlib.org/): 도표를 그리기 위한 라이브러리. 복잡한 그래프와 도표를 쉽게 그릴 수 있게 해 준다.
 * [IPython](https://ipython.org/): Python Shell 중 하나로 사용하기 편리하다. Jupyter에서 내부적으로 IPython을 사용한다.
-* [SymPy](https://www.sympy.org/en/index.html): 기호 수학을 하기 위한 라이브러리. 즉, 수치해석적 방법으로 식을 계산하는 것이 아니라 사람이 손으로 풀듯이 식을 계산하는 라이브러리이다.
-* [Pandas](https://pandas.pydata.org/): 데이터 분석을 위한 라이브러리
+* [SymPy](https://www.sympy.org/en/index.html): 기호 수학을 하기 위한 라이브러리. 수치해석적 방법으로 식을 계산하는 것이 아니라 사람이 손으로 풀듯이 식을 계산하는 라이브러리이다.
+* [Pandas](https://pandas.pydata.org/): 데이터 분석을 위한 라이브러리. Dataframe 자료구조를 사용하고, 통계 분석을 위한 다양한 기능을 지원한다.
 
 이 중에서 특히 Numpy가 많이 쓰인다. Tensorflow나 Scikit-Learn 등 기계학습 라이브러리에서도 행렬 입출력을 위해 Numpy를 사용한다. 단순히 숫자를 담고 있는 배열일 경우 Numpy를 쓰면 Python List보다 속도도 빠르고 기능도 많아 편리하다. 다만 연산량이 적은 경우 Python에서 C로 데이터를 변환하고 넘겨주는 오버헤드 때문에 속도가 느려질 수도 있따.
 
@@ -172,6 +172,16 @@ html/xml 문서를 파싱하는 라이브러리로 속도가 매우 빠르다. l
 홈페이지: https://scrapy.org/
 
 Python으로 웹 크롤링을 하기 위한 프레임워크.
+
+
+# 시각화
+
+## seaborn
+
+공식 홈 페이지: https://seaborn.pydata.org/
+
+
+Matplotlib을 이용해 통계 시각화를 쉽고 보기 좋게 만들어 주는 라이브러리. 일반적인 막대 그래프, 히스토그램, 밀집도 그래프, heatmap 등을 지원한다.
 
 
 # 기타
