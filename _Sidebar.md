@@ -29,9 +29,9 @@
 ### Tuning
 * [[Overfitting]]
 * [[Hyperparameter]]
-* [[Batch Normalization]]
-* [[Dropout]]
 * [[Regularization]]
+  * [[Dropout]]
+  * [[Batch Normalization]]
 ### Embedding
 * [[Text Embedding]]
   * [[Word2Vec]]
