@@ -2,6 +2,7 @@
 
 * 모델에서 생성된 값과 실제 데이터의 값이 차이나는 정도를 나타내는 함수
 * loss function의 값을 최소화하는 방식으로 딥러닝 모델 학습
+* neural network에서의 최적화 : **output과 label 차이를 Error로 정의한 후, 이 값을 줄이도록** parameter를 바꾸어 나가는 것
 
 
 # 2. 종류
@@ -13,7 +14,7 @@
 
 ## 2-2. Cross-Entropy Error (CEE)
 
-### 정의
+### (1) 정의
 
 주어진 확률 변수 X에 대해, 확률 분포 p를 찾아보자. 확률 분포 p를 알 수 없기 때문에 p를 예측한 근사 분포 q를 생각한다. 정확한 확률 분포를 얻기 위해 q의 parameter들을 update하면서 q를 p에 근사할 것이다. 즉 두 분포의 차이를 측정하는 KL(p|q)가 최소가 되는 q를 찾는 문제가 된다. 
 
@@ -26,9 +27,48 @@
 * `p_i`: 실제 확률 분포
 * `q_i`: p를 근사한 분포
 
-### 특징
+### (2) 특징
 
-* classification(분류문제)에 사용한다.
+* classification(분류문제)에는 ACE(Average cross-entropy)를 사용한다.
+
+### (3) classification에 ACE(Average cross-entropy)를 사용하는 이유
+
+Model X, Y가 있고, class는 A,B,C 3개가 있다.
+
+#### Model X의 output
+
+|output||||label|A|B|C|correct?|
+|---|---|---|---|---|---|---|---|---|
+||0.3|0.3|0.4||0|0|1|Y|
+||0.3|0.4|0.3||0|1|0|Y|
+||0.1|0.2|0.7||1|0|0|N|
+
+* 1,2는 겨우 맞췄고 3은 완전히 틀렸다.
+
+#### Model Y의 output
+
+|output||||label|A|B|C|correct?|
+|---|---|---|---|---|---|---|---|---|
+||0.1|0.2|0.7||0|0|1|Y|
+||0.1|0.7|0.2||0|1|0|Y|
+||0.3|0.4|0.3||1|0|0|N|
+
+* 1,2는 확실히 맞췄으나 3은 아쉽게 틀렸다.
+
+```
+[단순 분류 오차]
+* model X : 1/3 = 0.33
+* model Y : 1/3 = 0.33
+[분류 정확도]
+* model X : 2/3 = 0.67
+* model Y : 2/3 = 0.67
+```
+
+* 단순 분류 오차 계산은 틀린 개수에 대한 결과만 있을 뿐, **label과 비교하여 얼마나 많이 틀렸는 지**는 제공하지 않는다.
+
+#### 
+
+
 
 ## 2-3. Logistic regression (binary cross-entropy)
 
@@ -44,4 +84,6 @@ SVM 등에서 Maximum-margin classification에 사용하기 위한 Loss function
 
 
 # Reference
+
 * https://icim.nims.re.kr/post/easyMath/550
+* http://funmv2013.blogspot.com/2017/01/cross-entropy.html
