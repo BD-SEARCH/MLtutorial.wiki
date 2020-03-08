@@ -9,8 +9,20 @@
 
 ## 2-1. Linear regression (MSE, Mean Square Error)
 
-* regression(회귀분석)에 사용
+### (1) 정의 
+![image](https://user-images.githubusercontent.com/22881216/76160471-e1739780-616d-11ea-9bca-56a607b2b7ef.png)
 
+### (2) 특징
+
+* 주로 regression 문제에 사용한다.
+
+### (3) MSE loss를 쓰는 이유
+
+- 전통적으로 가장 많이 쓰였고, 미분 가능하기 때문이다.
+- MSE 값이 작은 바람직한 추정량이란, 불편성과 효율성을 만족하는 값을 의미한다.
+	- 불편성(unbiasedness): 추정량의 평균이 가능한 한 모수의 평균에 근접
+	- 효율성(efficiency): 추정량의 분산이 동시에 작아야 함.
+- 즉, MSE loss는 정답셋과의 평균적인 차이 뿐만 아니라, 각각의 출력값이 정답과 얼마나 차이가 크게 나는지도 반영하는 loss 함수이다.
 
 ## 2-2. Cross-Entropy Error (CEE)
 
