@@ -78,9 +78,45 @@ Model X, Y가 있고, class는 A,B,C 3개가 있다.
 
 * 단순 분류 오차 계산은 틀린 개수에 대한 결과만 있을 뿐, **label과 비교하여 얼마나 많이 틀렸는 지**는 제공하지 않는다.
 
-#### 
 
+#### cross entropy로 계산할 경우
 
+```
+model X
+* 첫번째 sample : -( (ln(0.3)*0) + (ln(0.3)*0) + (ln(0.4)*1) ) = -ln(0.4)
+* 3개 sample 모두에 대한 계산 및 ACE (Average cross-entropy)
+  * -(ln(0.4) + ln(0.4) + ln(0.1)) / 3 = 1.38
+model Y
+* 3개 sample 모두에 대한 계산 및 ACE (Average cross-entropy)
+  * -(ln(0.7) + ln(0.7) + ln(0.3)) / 3 = 0.64
+```
+
+Model X보다 Y가 오차가 더 작다. 즉 어떤 model이 더 잘 학습 되었는 지를 알 수 있다.
+
+#### MSE로 계산할 경우
+
+```
+model X
+* 첫번째 sample : (0.3 - 0)^2 + (0.3 - 0)^2 + (0.4 - 1)^2 = 0.09 + 0.09 + 0.36 = 0.54
+* 3개 sample 모두에 대한 계산 및 MSE(Mean squared error)
+  * (0.54 + 0.54 + 1.34) / 3 = 0.81
+model Y
+* (0.14 + 0.14 + 0.74) / 3 = 0.34
+```
+
+MSE는 틀린 sample에 대해 더 집중한다. 맞은 것과 틀린 것 모두에 똑같이 focus해야 하는데 여기서는 그렇지 않다.
+
+#### ACE와 MSE 비교 (activation을 softmax로 했을 경우)
+
+* background : backpropagation 중에 label에 따라 output을 1.0 또는 0.0으로 설정하려고 한다.
+* MSE를 사용할 경우
+  * 가중치 계산에서 기울기 값에 (output) * (1 - output)이라는 조정 요소가 포함된다.
+  * 계산 된 출력이 0.0 또는 1.0에 가깝거나 가까워짐에 따라 (output) * (1 - output)의 값은 점점 작아진다.
+  * 예를 들어 output = 0.6이라면 (output) * (1 - output) = 0.24이지만 출력이 0.95이면 (output) * (1 - output) = 0.0475이다. 
+  * 조정 요소가 점점 작아지면서 가중치 변화도 점점 작아지고 학습 진행이 멈출 수 있다.
+* ACE를 사용할 경우
+  * (output) * (1 - output) 항이 사라진다.
+  * 따라서 가중치 변화는 점점 작아지거나 하지 않으므로 학습이 멈추거나 하지 않는다.
 
 ## 2-3. Logistic regression (binary cross-entropy)
 
@@ -99,3 +135,4 @@ SVM 등에서 Maximum-margin classification에 사용하기 위한 Loss function
 
 * https://icim.nims.re.kr/post/easyMath/550
 * http://funmv2013.blogspot.com/2017/01/cross-entropy.html
+* https://jamesmccaffrey.wordpress.com/2013/11/05/why-you-should-use-cross-entropy-error-instead-of-classification-error-or-mean-squared-error-for-neural-network-classifier-training/
