@@ -1,3 +1,7 @@
+Machine Learning을 공부하면서 간단히 넘어갔지만 사실은 중요한 개념들을 짚고 넘어가기 위해 기록합니다.
+
+
+
 ## TODO
 * [[Python 라이브러리 정리]]
 * [[해보면 좋을 프로젝트들]]
@@ -29,9 +33,9 @@
 ### Tuning
 * [[Overfitting]]
 * [[Hyperparameter]]
-* [[Batch Normalization]]
-* [[Dropout]]
 * [[Regularization]]
+  * [[Dropout]]
+  * [[Batch Normalization]]
 ### Embedding
 * [[Text Embedding]]
   * [[Word2Vec]]
