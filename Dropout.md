@@ -71,7 +71,7 @@ hidden 뉴런들의 활성도(activation)가 sparse해지는 경향이 생김. d
 
 ### 3-1. Dropout Rate
 
-- rate가 낮다? training할 때 **적은 unit이 학습**된다
+- rate가 높다? training할 때 **적은 unit이 학습**된다
   - rate가 너무 낮으면 underfitting이 발생한다.
   - rate가 너무 높으면, Training Error는 낮아지지만 Test Error가 높아지는 현상이 발생한다.
 
