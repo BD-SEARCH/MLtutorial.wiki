@@ -7,9 +7,9 @@
 
 ![image](https://user-images.githubusercontent.com/22881216/76693782-4cf9bf80-66ae-11ea-8548-f68a4c5df3e0.png)
 
-- overfitting을 방지하기 위해
+- feature를 버리지 않고 모두 사용하면서 overfitting을 방지하기 위해
 - 구체적으로, 모델이 과하게 복잡해지지 않으면서 데이터셋에 대한 모델의 설명도를 유지하기 위해
-
+- local noise가 학습에 큰 영향을 미치지 않게 하여, outlier(특이점)의 영향을 적게 받도록 하기 위해
 
 위 예시의 경우 1차함수는 모델이 너무 간단하고, 4차함수는 모델이 너무 복잡하다.
 
@@ -22,18 +22,24 @@ loss = (원래 loss 함수) + 1000c + 1000d
 
 - 이런 식으로 c, d에 패널티를 먼저 부여할 수 있다.
 - 각 항의 계수에 패널티 값을 부여하면, 그 항의 계수가 적은 방향으로 학습이 된다. 
+- `1000c + 1000d`와 같이, regularization을 위해 더해 준 항을 regularizer하고 한다.
 - 즉, 각 weight에 패널티 값을 부여하면 그 weight 또한 적은 방향으로 학습이 될 것이다.
 
 ## 1-2. Regularization의 효과
 
+- 모델을 일반화할 수 있다.
 - 모델의 bias를 크게 증가시키지 않으면서 variance를 크게 줄일 수 있다.
 - data에 있는 중요한 property들을 빼먹지 않으면서, variance를 줄여서 overfitting을 방지하는 효과
+    - underfit 상태의 모델: bias가 크고 variance가 작은 모델
+    - overfit 상태의 모델: variance가 크가 bias가 작은 모델
+    - "Bias-variance tradeoff" 때문에, 일반적으로 bias와 variance를 동시에 최소화할 수는 없다.
 
 ## 1-3. Regularization의 특성
 
 ### (1) Weight size penalty
 
 - weight를 작게 유지하는 방식으로 네트워크를 학습하는 방법
+- 오컴의 면도날에 의해, 같은 기능을 하는 모델이면 간단한 모델이 더 좋다.
 
 ### (2) variable selection
 
@@ -59,9 +65,9 @@ loss = (원래 loss 함수) + 1000c + 1000d
 - [[Batch Normalization]]
 - [[Weight Normalization]]
 - [[Layer Normalization]]
-- [[Dropout]]
+- [[Dropout]]: 학습 시 뉴런을 임의로 삭제하여 학습하는 방법.
 - [[pruning]]
-- [[Early Stopping]]
+- [[Early Stopping]]: step 수가 늘어날수록, validation set의 loss가 증가하면 train을 종료하는 방법.
 
 
 # reference
@@ -73,4 +79,4 @@ loss = (원래 loss 함수) + 1000c + 1000d
 - http://dmqm.korea.ac.kr/activity/seminar/273
 - https://www.kaggle.com/harangdev/feature-selection
 - https://towardsdatascience.com/regularization-in-machine-learning-76441ddcf99a
-
+- https://untitledtblog.tistory.com/143
