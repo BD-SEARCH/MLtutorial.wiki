@@ -32,6 +32,7 @@
 * [[Regularization]]
   * [[Dropout]]
   * [[Batch Normalization]]
+  * [[L1,L2 regularization]]
 ### Embedding
 * [[Text Embedding]]
   * [[Word2Vec]]
