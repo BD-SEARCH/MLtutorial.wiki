@@ -1,20 +1,74 @@
-# Regularization?
+# Regularization
 
-## weight size penalty
+모델의 설명도를 유지하면서 모델의 복잡도를 낮추는 방법
 
-## variable selection
 
-## Ensemble
+## Regularization의 목적
+
+![image](https://user-images.githubusercontent.com/22881216/76693782-4cf9bf80-66ae-11ea-8548-f68a4c5df3e0.png)
+
+- overfitting을 방지하기 위해
+- 구체적으로, 모델이 과하게 복잡해지지 않으면서 데이터셋에 대한 모델의 설명도를 유지하기 위해
+
+
+위 예시의 경우 1차함수는 모델이 너무 간단하고, 4차함수는 모델이 너무 복잡하다.
+
+`y = ax + bx^2 + cx^3 + dx^4` 함수로 구성된 모델이 있을 때, 2차함수처럼 학습하려면 loss 함수를 아래와 같이 변경한다.
+
+```
+loss = (원래 loss 함수) + 1000c + 1000d
+```
+
+
+- 이런 식으로 c, d에 패널티를 먼저 부여할 수 있다.
+- 각 항의 계수에 패널티 값을 부여하면, 그 항의 계수가 적은 방향으로 학습이 된다. 
+- 즉, 각 weight에 패널티 값을 부여하면 그 weight 또한 적은 방향으로 학습이 될 것이다.
+
+
+## Regularization의 종류
+
+### Weight size penalty
+
+- weight를 작게 유지하는 방식으로 네트워크를 학습하는 방법
+
+#### 종류
+
+- [[L1,L2 regularization]]
+- Batch Normalization
+- Weight Normalization
+- Layer Normalization
+	
+	
+### variable selection
+
+- variable 중 일부만 선택하는 방식으로 네트워크를 학습하는 방법
+- variable selection, feature selection 등으로 불림
+- feature가 너무 많을 경우 overfitting 위험이 있기 때문에 필요하다.
+
+
+#### 종류
+
+- [[Dropout]]
+- pruning
+
+
+### Ensemble
+
 
 ![image](https://user-images.githubusercontent.com/13168096/66041495-f0b63f80-e554-11e9-9b96-622198c29a87.png)
 
-- 앙상블 학습
 - 데이터를 여러 개의 training set으로 나누어서 동시에 학습을 진행해서 모든 training set에 대한 학습이 끝나면 결과를 통합하는 방법
-  - 통합? : 같은 모델을 여러 개 학습시킨 뒤, 각 모델의 출력값을 평균내어 결과로 사용한다.
-- 인공신경망에서도 정확도가 최소 2~4% 개선되는 효과를 보인다
+  - 통합 : 같은 모델을 여러 개 학습시킨 뒤, 각 모델의 출력값을 평균내어 결과로 사용한다.
+- Neural Network에서도, 정확도가 최소 2~4% 개선되는 효과를 보인다
 - Dropout 또한 앙상블 학습과 비슷한 효과를 줄 수 있다.
-# Ex
 
-## Dropout
+## reference
 
-## normalization
+- https://light-tree.tistory.com/125
+- https://en.wikipedia.org/wiki/Taxicab_geometry
+- https://bahnsville.tistory.com/1140
+- https://mangkyu.tistory.com/37
+- http://dmqm.korea.ac.kr/activity/seminar/273
+- https://www.kaggle.com/harangdev/feature-selection
+
+
