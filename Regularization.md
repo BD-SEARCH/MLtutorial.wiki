@@ -38,8 +38,14 @@ loss = (원래 loss 함수) + 1000c + 1000d
 
 ### (1) Weight size penalty
 
+![image](https://user-images.githubusercontent.com/22881216/76694536-52a7d300-66b7-11ea-9f7c-4262c47b4e8d.png)
+
 - weight를 작게 유지하는 방식으로 네트워크를 학습하는 방법
-- 오컴의 면도날에 의해, 같은 기능을 하는 모델이면 간단한 모델이 더 좋다.
+- weight 값이 크면 클수록, loss 함수에 패널티 값을 추가하여, weight가 작아지는 방식으로 학습이 진행된다.
+- Regularization Strength(λ): weight 값이 커서 받는 penalty 값의 강도를 의미한다.
+    - 이 값이 너무 크면, bias가 커져서 모델이 너무 간단해지므로, underfitting이 발생한다.
+    - 이 값이 너무 작으면, variance가 커져서 모델이 과하게 복잡해지므로, overfitting이 발생한다.
+
 
 ### (2) variable selection
 
@@ -80,3 +86,4 @@ loss = (원래 loss 함수) + 1000c + 1000d
 - https://www.kaggle.com/harangdev/feature-selection
 - https://towardsdatascience.com/regularization-in-machine-learning-76441ddcf99a
 - https://untitledtblog.tistory.com/143
+- https://www.geeksforgeeks.org/underfitting-and-overfitting-in-machine-learning/
