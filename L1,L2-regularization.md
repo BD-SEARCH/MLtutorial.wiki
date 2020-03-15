@@ -1,3 +1,7 @@
+본문을 읽기 전에 [[regularization]]을 읽고 오시면 좋습니다.
+
+------
+
 # 1. L1, L2 norm
 
 ## 1-1. Norm?
@@ -81,9 +85,7 @@ norm? 벡터의 크기(길이)를 측정하는 방법. 두 벡터 사이의 거�
 
 # 2. L1, L2 regularization
 
-regularization? [link](https://github.com/BD-SEARCH/MLtutorial/wiki/Regularization) 참고
-
-## 2-1. L1 regularization
+## 2-1. L1 regularization (Lasso)
 
 ### (1) 수식
 
@@ -92,9 +94,18 @@ regularization? [link](https://github.com/BD-SEARCH/MLtutorial/wiki/Regularizati
 - 실험 case에 따라 앞의 1/n/ 1/2가 달라지는 경우가 있다.
 - λ : 상수. 0에 가까울 수록 정규화의 효과는 없어진다
 
+### 
+
+<img width="274" alt="스크린샷 2020-03-15 오후 12 09 15" src="https://user-images.githubusercontent.com/13168096/76694423-d1037580-66b5-11ea-8643-244673030640.png">
+
+- C_0 : 원래의 cost function
+
 ### (2) 특징
 
 - cost function에 가중치의 절대값을 더해준다는 것이 중요
+  - 가중치 w에 대해 편미분을 하면
+  - <img width="496" alt="스크린샷 2020-03-15 오후 12 09 17" src="https://user-images.githubusercontent.com/13168096/76694422-cfd24880-66b5-11ea-9953-5a9bec6b8966.png">
+  - w값 자체를 줄이는 것이 아닌 **w의 부호에 따라 상수값을 빼주는 방식**으로 regularization 수행
 
 - 기존의 cost function 에 가중치의 크기가 포함되면서 **가중치가 너무 크지 않은 방향으로 학습**
 
@@ -102,7 +113,7 @@ regularization? [link](https://github.com/BD-SEARCH/MLtutorial/wiki/Regularizati
 
   : Least Absolute Shrinkage and Selection Operater(Lasso) Regression
 
-## 2-2. L2 regularization
+## 2-2. L2 regularization (Lidge)
 
 ### (1) 수식
 
@@ -111,11 +122,23 @@ regularization? [link](https://github.com/BD-SEARCH/MLtutorial/wiki/Regularizati
 ![image](https://user-images.githubusercontent.com/13168096/76694013-95b27800-66b0-11ea-89a1-198799e13c2e.png)
 
 - 실험 case에 따라 앞의 1/n/ 1/2가 달라지는 경우가 있다.
-- λ : 상수. 0에 가까울 수록 정규화의 효과는 없어진다
+- L : 기존의 cost function
+- n : train data의 수
+- λ : regularization 변수. 상수. 0에 가까울 수록 정규화의 효과는 없어진다
+- w : 가중치
+
+<img width="261" alt="스크린샷 2020-03-15 오후 12 08 25" src="https://user-images.githubusercontent.com/13168096/76694402-b16c4d00-66b5-11ea-9a8c-ba9a074ed8ed.png">
+
+- C_0 : 원래의 cost function
 
 ### (2) 특징
 
-- 기존의 cost function 에 가중치의 제곱을 포함하여 더함으로써 **가중치가 너무 크지 않은 방향으로 학습** : Weight decay
+- L(기존의 cost function)에 가중치를 포함하여 더함으로써
+  - L이 작아지는 방향으로 학습
+  - w이 작아지는 방향으로 학습
+    - w에 대해 편미분하면 값이 작아지는 방향으로 진행하게 된다 : Weight decay
+    - <img width="309" alt="스크린샷 2020-03-15 오후 12 07 45" src="https://user-images.githubusercontent.com/13168096/76694401-af09f300-66b5-11ea-84c8-cb8c3bedf71c.png">
+    - weight decay에 의해 특정 가중치가 비이상적으로 커지고 학습에 큰 영향을 끼치는 것을 방지
 
 - L2 Regularization 을 사용하는 Regression model 
 
@@ -163,6 +186,7 @@ regularization? [link](https://github.com/BD-SEARCH/MLtutorial/wiki/Regularizati
 
 # reference
 
+- https://m.blog.naver.com/laonple/220527647084
 - https://light-tree.tistory.com/125
 - https://en.wikipedia.org/wiki/Taxicab_geometry
 - https://towardsdatascience.com/regularization-the-path-to-bias-variance-trade-off-b7a7088b4577
