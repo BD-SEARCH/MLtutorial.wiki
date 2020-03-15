@@ -1,9 +1,9 @@
-# Regularization
+# 1. Regularization
 
 모델의 설명도를 유지하면서 모델의 복잡도를 낮추는 방법
 
 
-## Regularization의 목적
+## 1-1. Regularization의 목적
 
 ![image](https://user-images.githubusercontent.com/22881216/76693782-4cf9bf80-66ae-11ea-8548-f68a4c5df3e0.png)
 
@@ -24,35 +24,25 @@ loss = (원래 loss 함수) + 1000c + 1000d
 - 각 항의 계수에 패널티 값을 부여하면, 그 항의 계수가 적은 방향으로 학습이 된다. 
 - 즉, 각 weight에 패널티 값을 부여하면 그 weight 또한 적은 방향으로 학습이 될 것이다.
 
+## 1-2. Regularization의 효과
 
-## Regularization의 종류
+- 모델의 bias를 크게 증가시키지 않으면서 variance를 크게 줄일 수 있다.
+- data에 있는 중요한 property들을 빼먹지 않으면서, variance를 줄여서 overfitting을 방지하는 효과
 
-### Weight size penalty
+## 1-3. Regularization의 특성
+
+### (1) Weight size penalty
 
 - weight를 작게 유지하는 방식으로 네트워크를 학습하는 방법
 
-#### 종류
-
-- [[L1,L2 regularization]]
-- [[Batch Normalization]]
-- [[Weight Normalization]]
-- [[Layer Normalization]]
-	
-	
-### variable selection
+### (2) variable selection
 
 - variable 중 일부만 선택하는 방식으로 네트워크를 학습하는 방법
 - variable selection, feature selection 등으로 불림
-- feature가 너무 많을 경우 overfitting 위험이 있기 때문에 필요하다.
+- feature가 너무 많을 경우 overfitting 위험이 있기 때문에 필요하다
 
 
-#### 종류
-
-- [[Dropout]]
-- [[pruning]]
-
-
-### Ensemble
+### (3) Ensemble
 
 
 ![image](https://user-images.githubusercontent.com/13168096/66041495-f0b63f80-e554-11e9-9b96-622198c29a87.png)
@@ -62,7 +52,19 @@ loss = (원래 loss 함수) + 1000c + 1000d
 - Neural Network에서도, 정확도가 최소 2~4% 개선되는 효과를 보인다
 - Dropout 또한 앙상블 학습과 비슷한 효과를 줄 수 있다.
 
-## reference
+
+## 1-4. 종류
+
+- [[L1,L2 regularization]]
+- [[Batch Normalization]]
+- [[Weight Normalization]]
+- [[Layer Normalization]]
+- [[Dropout]]
+- [[pruning]]
+- [[Early Stopping]]
+
+
+# reference
 
 - https://light-tree.tistory.com/125
 - https://en.wikipedia.org/wiki/Taxicab_geometry
@@ -70,5 +72,5 @@ loss = (원래 loss 함수) + 1000c + 1000d
 - https://mangkyu.tistory.com/37
 - http://dmqm.korea.ac.kr/activity/seminar/273
 - https://www.kaggle.com/harangdev/feature-selection
-
+- https://towardsdatascience.com/regularization-in-machine-learning-76441ddcf99a
 
