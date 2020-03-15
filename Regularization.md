@@ -34,9 +34,9 @@ loss = (원래 loss 함수) + 1000c + 1000d
 #### 종류
 
 - [[L1,L2 regularization]]
-- Batch Normalization
-- Weight Normalization
-- Layer Normalization
+- [[Batch Normalization]]
+- [[Weight Normalization]]
+- [[Layer Normalization]]
 	
 	
 ### variable selection
@@ -49,7 +49,7 @@ loss = (원래 loss 함수) + 1000c + 1000d
 #### 종류
 
 - [[Dropout]]
-- pruning
+- [[pruning]]
 
 
 ### Ensemble
